@@ -62,7 +62,7 @@ class SubstitutionCiphersFragment : Fragment() {
     }
 
     private fun navigateToHillCipher() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_substitution_to_hill)
     }
 
     private fun navigateToBinaryOneTimePad() {

@@ -64,4 +64,14 @@
     <string name="error_no_binary_input">Please enter binary input first</string>
     <string name="error_invalid_binary">Invalid binary! Please use only 0s and 1s</string>
     <string name="binary_key_generated">New binary key generated</string>
+    <!-- Hill Cipher -->
+    <string name="hill_cipher_title">Hill Cipher</string>
+    <string name="enter_key_matrix">Enter 2x2 Key Matrix (in Letters)</string>
+    <string name="generate_key_matrix">Generate Key Matrix</string>
+    <string name="enter_hill_plaintext">Enter Plaintext (in multiples of 2 characters)</string>
+    <string name="enter_hill_ciphertext">Enter Ciphertext (in multiples of 2 characters)</string>
+    <string name="error_invalid_matrix">Invalid matrix! Matrix must be invertible modulo 26.</string>
+    <string name="error_invalid_input_length">Input length must be a multiple of 2.</string>
+    <string name="error_invalid_characters">Please use only uppercase letters (A-Z).</string>
+    <string name="matrix_generated">New key matrix generated</string>
 </resources>

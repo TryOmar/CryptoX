@@ -64,6 +64,10 @@
         <action
             android:id="@+id/action_substitution_to_binary_one_time_pad"
             app:destination="@id/binaryOneTimePadFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_hill"
+            app:destination="@id/hillCipherFragment" />
     </fragment>
 
     <fragment
@@ -113,5 +117,11 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.BinaryOneTimePadFragment"
         android:label="@string/binary_one_time_pad_title"
         tools:layout="@layout/fragment_binary_one_time_pad" />
+
+    <fragment
+        android:id="@+id/hillCipherFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.HillCipherFragment"
+        android:label="@string/hill_cipher_title"
+        tools:layout="@layout/fragment_hill_cipher" />
 
 </navigation> 
