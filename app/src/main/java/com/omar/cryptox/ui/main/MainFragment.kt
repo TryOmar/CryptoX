@@ -28,17 +28,18 @@ class MainFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
-        binding.btnCryptography.setOnClickListener {
-            findNavController().navigate(R.id.action_main_to_cryptography)
+        binding.apply {
+            btnCryptography.setOnClickListener { navigateToCryptography() }
+            btnSteganography.setOnClickListener { navigateToSteganography() }
         }
-        
-        binding.btnSteganography.setOnClickListener {
-            findNavController().navigate(R.id.action_main_to_steganography)
-        }
-        
-        binding.btnSettings.setOnClickListener {
-            findNavController().navigate(R.id.action_main_to_settings)
-        }
+    }
+
+    private fun navigateToCryptography() {
+        findNavController().navigate(R.id.action_main_to_cryptography)
+    }
+
+    private fun navigateToSteganography() {
+        findNavController().navigate(R.id.action_main_to_steganography)
     }
 
     override fun onDestroyView() {

@@ -123,4 +123,12 @@
     <string name="error_permissions">Camera and storage permissions are required</string>
     <!-- Permission Messages -->
     <string name="success_permissions_granted">Permissions granted successfully</string>
+    <!-- Add these strings -->
+    <string name="app_description">Welcome to CryptoX - Your comprehensive toolkit for classical cryptography and modern steganography. Explore secure message encryption and innovative data hiding techniques in images.</string>
+    
+    <string name="cryptography_description">Discover various encryption methods including substitution and transposition ciphers. From simple Caesar cipher to advanced Hill cipher, secure your messages with classical cryptographic techniques.</string>
+    <string name="explore_cryptography">Explore Cryptography</string>
+    
+    <string name="steganography_description">Hide your secret messages within images using LSB and PVD techniques. Capture or select images, embed your data securely, and share the results while maintaining image quality.</string>
+    <string name="explore_steganography">Explore Steganography</string>
 </resources>
