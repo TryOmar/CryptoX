@@ -45,7 +45,7 @@ class SubstitutionCiphersFragment : Fragment() {
     }
 
     private fun navigateToCaesarCipher() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_substitution_to_caesar)
     }
 
     private fun navigateToMonoalphabeticCipher() {

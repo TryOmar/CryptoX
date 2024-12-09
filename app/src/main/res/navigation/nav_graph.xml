@@ -48,6 +48,10 @@
         <action
             android:id="@+id/action_substitution_to_simple_substitution"
             app:destination="@id/simpleSubstitutionFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_caesar"
+            app:destination="@id/caesarCipherFragment" />
     </fragment>
 
     <fragment
@@ -73,5 +77,11 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.SimpleSubstitutionFragment"
         android:label="@string/simple_substitution_title"
         tools:layout="@layout/fragment_simple_substitution" />
+
+    <fragment
+        android:id="@+id/caesarCipherFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.CaesarCipherFragment"
+        android:label="@string/caesar_cipher_title"
+        tools:layout="@layout/fragment_caesar_cipher" />
 
 </navigation> 

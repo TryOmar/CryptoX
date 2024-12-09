@@ -31,4 +31,8 @@
     <string name="invalid_key">Invalid key! Key must contain all 26 letters.</string>
     <string name="key_generated">New key generated</string>
     <string name="fields_cleared">All fields cleared</string>
+    <!-- Caesar Cipher -->
+    <string name="caesar_cipher_title">Caesar Cipher</string>
+    <string name="enter_shift_value">Enter Shift Value (0-25)</string>
+    <string name="invalid_shift">Invalid shift value! Please enter a number between 0 and 25.</string>
 </resources>
