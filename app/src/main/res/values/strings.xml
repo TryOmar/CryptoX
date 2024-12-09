@@ -131,4 +131,5 @@
     
     <string name="steganography_description">Hide your secret messages within images using LSB and PVD techniques. Capture or select images, embed your data securely, and share the results while maintaining image quality.</string>
     <string name="explore_steganography">Explore Steganography</string>
+    <string name="theme">Theme</string>
 </resources>

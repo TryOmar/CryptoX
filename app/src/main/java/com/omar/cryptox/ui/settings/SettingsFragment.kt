@@ -29,20 +29,17 @@ class SettingsFragment : Fragment() {
     }
 
     private fun setupThemeSwitch() {
-        // Set initial state
         binding.switchTheme.apply {
             isChecked = ThemeManager.isDarkMode(requireContext())
-            text = if (isChecked) getString(R.string.dark_mode) else getString(R.string.light_mode)
-            
-            setOnCheckedChangeListener { buttonView, isChecked ->
-                text = if (isChecked) getString(R.string.dark_mode) else getString(R.string.light_mode)
+            setOnCheckedChangeListener { _, isChecked ->
                 ThemeManager.setDarkMode(requireContext(), isChecked)
-                showThemeChangeMessage()
+                showThemeChangedMessage()
+                requireActivity().recreate()
             }
         }
     }
 
-    private fun showThemeChangeMessage() {
+    private fun showThemeChangedMessage() {
         Snackbar.make(
             binding.root,
             getString(R.string.theme_changed),

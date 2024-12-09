@@ -31,6 +31,7 @@ class MainFragment : Fragment() {
         binding.apply {
             btnCryptography.setOnClickListener { navigateToCryptography() }
             btnSteganography.setOnClickListener { navigateToSteganography() }
+            btnSettings.setOnClickListener { navigateToSettings() }
         }
     }
 
@@ -40,6 +41,10 @@ class MainFragment : Fragment() {
 
     private fun navigateToSteganography() {
         findNavController().navigate(R.id.action_main_to_steganography)
+    }
+
+    private fun navigateToSettings() {
+        findNavController().navigate(R.id.action_main_to_settings)
     }
 
     override fun onDestroyView() {
