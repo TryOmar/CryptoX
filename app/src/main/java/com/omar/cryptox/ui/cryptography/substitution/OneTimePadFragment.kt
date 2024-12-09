@@ -1,0 +1,158 @@
+package com.omar.cryptox.ui.cryptography.substitution
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.widget.doAfterTextChanged
+import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
+import com.omar.cryptox.R
+import com.omar.cryptox.databinding.FragmentOneTimePadBinding
+import kotlin.random.Random
+
+class OneTimePadFragment : Fragment() {
+    private var _binding: FragmentOneTimePadBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentOneTimePadBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setupListeners()
+    }
+
+    private fun setupListeners() {
+        with(binding) {
+            btnEncrypt.setOnClickListener { encryptText() }
+            btnDecrypt.setOnClickListener { decryptText() }
+            btnClear.setOnClickListener { clearFields() }
+            btnGenerateKey.setOnClickListener { generateKey() }
+
+            // Validate key length when plaintext changes
+            etPlaintext.doAfterTextChanged { text ->
+                if (!text.isNullOrEmpty()) {
+                    validateKeyLength(text.toString(), etKey.text?.toString())
+                }
+            }
+
+            // Validate key when it changes
+            etKey.doAfterTextChanged { text ->
+                if (!text.isNullOrEmpty()) {
+                    validateKey(text.toString())
+                    validateKeyLength(etPlaintext.text?.toString(), text.toString())
+                }
+            }
+        }
+    }
+
+    private fun validateKey(key: String): Boolean {
+        if (!key.all { it.isLetter() && it.isUpperCase() }) {
+            showError(getString(R.string.error_invalid_key))
+            return false
+        }
+        return true
+    }
+
+    private fun validateKeyLength(plaintext: String?, key: String?): Boolean {
+        if (plaintext.isNullOrEmpty() || key.isNullOrEmpty()) return false
+        
+        val plaintextLength = plaintext.count { it.isLetter() }
+        val keyLength = key.length
+        
+        if (plaintextLength != keyLength) {
+            showError(getString(R.string.error_key_length))
+            return false
+        }
+        return true
+    }
+
+    private fun generateKey() {
+        val plaintext = binding.etPlaintext.text?.toString()
+        if (plaintext.isNullOrEmpty()) {
+            showError(getString(R.string.error_no_plaintext))
+            return
+        }
+
+        val length = plaintext.count { it.isLetter() }
+        val key = generateRandomKey(length)
+        binding.etKey.setText(key)
+        showMessage(getString(R.string.key_generated))
+    }
+
+    private fun generateRandomKey(length: Int): String {
+        return buildString {
+            repeat(length) {
+                append((Random.nextInt(26) + 'A'.code).toChar())
+            }
+        }
+    }
+
+    private fun encryptText() {
+        val plaintext = binding.etPlaintext.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString() ?: ""
+
+        if (!validateKey(key) || !validateKeyLength(plaintext, key)) {
+            return
+        }
+
+        val encryptedText = xorOperation(plaintext, key)
+        binding.etEncryptedText.setText(encryptedText)
+    }
+
+    private fun decryptText() {
+        val ciphertext = binding.etCiphertext.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString() ?: ""
+
+        if (!validateKey(key) || !validateKeyLength(ciphertext, key)) {
+            return
+        }
+
+        val decryptedText = xorOperation(ciphertext, key)
+        binding.etDecryptedText.setText(decryptedText)
+    }
+
+    private fun xorOperation(text: String, key: String): String {
+        val processedText = text.uppercase().filter { it.isLetter() }
+        return processedText.mapIndexed { index, char ->
+            val textByte = char.code - 'A'.code
+            val keyByte = key[index].code - 'A'.code
+            val xorResult = textByte xor keyByte
+            ((xorResult + 'A'.code) % 26 + 'A'.code).toChar()
+        }.joinToString("")
+    }
+
+    private fun clearFields() {
+        with(binding) {
+            etKey.text?.clear()
+            etPlaintext.text?.clear()
+            etEncryptedText.text?.clear()
+            etCiphertext.text?.clear()
+            etDecryptedText.text?.clear()
+        }
+        showMessage(getString(R.string.fields_cleared))
+    }
+
+    private fun showError(message: String) {
+        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+            .setBackgroundTint(resources.getColor(R.color.md_theme_light_error, null))
+            .setTextColor(resources.getColor(R.color.white, null))
+            .show()
+    }
+
+    private fun showMessage(message: String) {
+        Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+} 
