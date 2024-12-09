@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentTranspositionCiphersBinding
 
 class TranspositionCiphersFragment : Fragment() {
@@ -34,15 +36,15 @@ class TranspositionCiphersFragment : Fragment() {
     }
 
     private fun navigateToSimpleTransposition() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_transposition_to_simple)
     }
 
     private fun navigateToRailFence() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_transposition_to_rail_fence)
     }
 
     private fun navigateToRowColumn() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_transposition_to_row_column)
     }
 
     override fun onDestroyView() {

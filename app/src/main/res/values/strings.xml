@@ -74,4 +74,53 @@
     <string name="error_invalid_input_length">Input length must be a multiple of 2.</string>
     <string name="error_invalid_characters">Please use only uppercase letters (A-Z).</string>
     <string name="matrix_generated">New key matrix generated</string>
+    <!-- Transposition Ciphers -->
+    <string name="simple_transposition_title">Simple Transposition Cipher</string>
+    <string name="rail_fence_title">Rail Fence Cipher</string>
+
+    <!-- Simple Transposition -->
+    <string name="enter_key_length">Enter Key Length (2 or greater)</string>
+    <string name="error_invalid_key_length">Invalid key length! Must be 2 or greater.</string>
+    
+    <!-- Rail Fence -->
+    <string name="enter_rails">Enter Number of Rails (2-5)</string>
+    <string name="error_invalid_rails">Invalid number of rails! Must be between 2 and 5.</string>
+    
+    <!-- Row-Column -->
+    <string name="enter_rows">Enter Number of Rows</string>
+    <string name="enter_columns">Enter Number of Columns</string>
+    <string name="error_invalid_dimensions">Invalid dimensions! Both rows and columns must be greater than 1.</string>
+    <!-- Row/Column Transposition -->
+    <string name="row_column_title">Row/Column Transposition</string>
+    <string name="enter_row_column_key">Enter Key (Comma-separated integers)</string>
+    <string name="row_column_key_helper">e.g., 3,1,4,2</string>
+    <string name="error_invalid_row_column_key">Invalid key! Numbers must be unique and greater than 0</string>
+    <string name="error_invalid_key_format">Invalid key format! Use comma-separated numbers</string>
+    <!-- Steganography Section -->
+    <string name="steganography_title">Steganography</string>
+    <string name="lsb_steganography">LSB Steganography</string>
+    <string name="pvd_steganography">PVD Steganography</string>
+    
+    <!-- Common Steganography Strings -->
+    <string name="upload_image">Upload Image</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="enter_text_to_hide">Enter Text to Hide</string>
+    <string name="hide_data">Hide Data</string>
+    <string name="extract_data">Extract Data</string>
+    <string name="save_image">Save Image</string>
+    <string name="share_image">Share Image</string>
+    <string name="extracted_text">Extracted Text</string>
+    <string name="preview">Image Preview</string>
+    
+    <!-- Messages -->
+    <string name="error_no_image">Please select an image first</string>
+    <string name="error_no_text">Please enter text to hide</string>
+    <string name="error_image_too_small">Image is too small to hide this message</string>
+    <string name="error_invalid_image">Invalid or unsupported image format</string>
+    <string name="success_data_hidden">Data hidden successfully</string>
+    <string name="success_data_extracted">Data extracted successfully</string>
+    <string name="success_image_saved">Image saved successfully</string>
+    <string name="error_permissions">Camera and storage permissions are required</string>
+    <!-- Permission Messages -->
+    <string name="success_permissions_granted">Permissions granted successfully</string>
 </resources>

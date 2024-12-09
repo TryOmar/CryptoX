@@ -74,13 +74,35 @@
         android:id="@+id/transpositionCiphersFragment"
         android:name="com.omar.cryptox.ui.cryptography.transposition.TranspositionCiphersFragment"
         android:label="@string/transposition_ciphers"
-        tools:layout="@layout/fragment_transposition_ciphers" />
+        tools:layout="@layout/fragment_transposition_ciphers">
+        
+        <action
+            android:id="@+id/action_transposition_to_simple"
+            app:destination="@id/simpleTranspositionFragment" />
+        
+        <action
+            android:id="@+id/action_transposition_to_rail_fence"
+            app:destination="@id/railFenceFragment" />
+        
+        <action
+            android:id="@+id/action_transposition_to_row_column"
+            app:destination="@id/rowColumnFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/steganographyFragment"
         android:name="com.omar.cryptox.ui.steganography.SteganographyFragment"
         android:label="@string/steganography"
-        tools:layout="@layout/fragment_steganography" />
+        tools:layout="@layout/fragment_steganography">
+        
+        <action
+            android:id="@+id/action_steganography_to_lsb"
+            app:destination="@id/lsbSteganographyFragment" />
+        
+        <action
+            android:id="@+id/action_steganography_to_pvd"
+            app:destination="@id/pvdSteganographyFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"
@@ -123,5 +145,35 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.HillCipherFragment"
         android:label="@string/hill_cipher_title"
         tools:layout="@layout/fragment_hill_cipher" />
+
+    <fragment
+        android:id="@+id/simpleTranspositionFragment"
+        android:name="com.omar.cryptox.ui.cryptography.transposition.SimpleTranspositionFragment"
+        android:label="@string/simple_transposition_title"
+        tools:layout="@layout/fragment_simple_transposition" />
+
+    <fragment
+        android:id="@+id/railFenceFragment"
+        android:name="com.omar.cryptox.ui.cryptography.transposition.RailFenceFragment"
+        android:label="@string/rail_fence_title"
+        tools:layout="@layout/fragment_rail_fence" />
+
+    <fragment
+        android:id="@+id/rowColumnFragment"
+        android:name="com.omar.cryptox.ui.cryptography.transposition.RowColumnFragment"
+        android:label="@string/row_column_title"
+        tools:layout="@layout/fragment_row_column" />
+
+    <fragment
+        android:id="@+id/lsbSteganographyFragment"
+        android:name="com.omar.cryptox.ui.steganography.LSBSteganographyFragment"
+        android:label="@string/lsb_steganography"
+        tools:layout="@layout/fragment_lsb_steganography" />
+
+    <fragment
+        android:id="@+id/pvdSteganographyFragment"
+        android:name="com.omar.cryptox.ui.steganography.PVDSteganographyFragment"
+        android:label="@string/pvd_steganography"
+        tools:layout="@layout/fragment_pvd_steganography" />
 
 </navigation> 
