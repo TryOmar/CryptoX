@@ -1,0 +1,67 @@
+package com.omar.cryptox.ui.cryptography.substitution
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.omar.cryptox.databinding.FragmentSubstitutionCiphersBinding
+
+class SubstitutionCiphersFragment : Fragment() {
+    private var _binding: FragmentSubstitutionCiphersBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentSubstitutionCiphersBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setupClickListeners()
+    }
+
+    private fun setupClickListeners() {
+        binding.apply {
+            btnSimpleSubstitution.setOnClickListener { navigateToSubstitutionCipher() }
+            btnCaesarCipher.setOnClickListener { navigateToCaesarCipher() }
+            btnMonoalphabetic.setOnClickListener { navigateToMonoalphabeticCipher() }
+            btnPolyalphabetic.setOnClickListener { navigateToPolyalphabeticCipher() }
+            btnOneTimePad.setOnClickListener { navigateToOneTimePad() }
+            btnHillCipher.setOnClickListener { navigateToHillCipher() }
+        }
+    }
+
+    private fun navigateToSubstitutionCipher() {
+        // Will implement navigation later
+    }
+
+    private fun navigateToCaesarCipher() {
+        // Will implement navigation later
+    }
+
+    private fun navigateToMonoalphabeticCipher() {
+        // Will implement navigation later
+    }
+
+    private fun navigateToPolyalphabeticCipher() {
+        // Will implement navigation later
+    }
+
+    private fun navigateToOneTimePad() {
+        // Will implement navigation later
+    }
+
+    private fun navigateToHillCipher() {
+        // Will implement navigation later
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+} 

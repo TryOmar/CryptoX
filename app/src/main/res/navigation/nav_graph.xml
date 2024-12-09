@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainFragment">
+
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.omar.cryptox.ui.main.MainFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_main">
+        
+        <action
+            android:id="@+id/action_main_to_cryptography"
+            app:destination="@id/cryptographyFragment" />
+        
+        <action
+            android:id="@+id/action_main_to_steganography"
+            app:destination="@id/steganographyFragment" />
+            
+        <action
+            android:id="@+id/action_main_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cryptographyFragment"
+        android:name="com.omar.cryptox.ui.cryptography.CryptographyFragment"
+        android:label="@string/cryptography"
+        tools:layout="@layout/fragment_cryptography">
+        
+        <action
+            android:id="@+id/action_cryptography_to_substitution"
+            app:destination="@id/substitutionCiphersFragment" />
+            
+        <action
+            android:id="@+id/action_cryptography_to_transposition"
+            app:destination="@id/transpositionCiphersFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/substitutionCiphersFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.SubstitutionCiphersFragment"
+        android:label="@string/substitution_ciphers"
+        tools:layout="@layout/fragment_substitution_ciphers" />
+
+    <fragment
+        android:id="@+id/transpositionCiphersFragment"
+        android:name="com.omar.cryptox.ui.cryptography.transposition.TranspositionCiphersFragment"
+        android:label="@string/transposition_ciphers"
+        tools:layout="@layout/fragment_transposition_ciphers" />
+
+    <fragment
+        android:id="@+id/steganographyFragment"
+        android:name="com.omar.cryptox.ui.steganography.SteganographyFragment"
+        android:label="@string/steganography"
+        tools:layout="@layout/fragment_steganography" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.omar.cryptox.ui.settings.SettingsFragment"
+        android:label="@string/settings"
+        tools:layout="@layout/fragment_settings" />
+
+</navigation> 

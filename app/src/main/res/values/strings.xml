@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">CryptoX</string>
+    <string name="cryptography">Cryptography</string>
+    <string name="steganography">Steganography</string>
+    <string name="settings">Settings</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="light_mode">Light Mode</string>
+    <string name="theme_changed">Theme updated</string>
+    <string name="substitution_ciphers">Substitution Ciphers</string>
+    <string name="transposition_ciphers">Transposition Ciphers</string>
+    <string name="simple_substitution">Simple Substitution Cipher</string>
+    <string name="caesar_cipher">Caesar Cipher</string>
+    <string name="monoalphabetic_cipher">Monoalphabetic Cipher</string>
+    <string name="polyalphabetic_cipher">Polyalphabetic Cipher</string>
+    <string name="one_time_pad">One-Time Pad</string>
+    <string name="hill_cipher">Hill Cipher</string>
+    <string name="simple_transposition">Simple Transposition Cipher</string>
+    <string name="rail_fence">Rail Fence Cipher</string>
+    <string name="row_column">Row-Column Transposition</string>
+</resources>
