@@ -49,7 +49,7 @@ class SubstitutionCiphersFragment : Fragment() {
     }
 
     private fun navigateToMonoalphabeticCipher() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_substitution_to_simple_substitution)
     }
 
     private fun navigateToPolyalphabeticCipher() {
