@@ -43,7 +43,12 @@
         android:id="@+id/substitutionCiphersFragment"
         android:name="com.omar.cryptox.ui.cryptography.substitution.SubstitutionCiphersFragment"
         android:label="@string/substitution_ciphers"
-        tools:layout="@layout/fragment_substitution_ciphers" />
+        tools:layout="@layout/fragment_substitution_ciphers">
+        
+        <action
+            android:id="@+id/action_substitution_to_simple_substitution"
+            app:destination="@id/simpleSubstitutionFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/transpositionCiphersFragment"
@@ -62,5 +67,11 @@
         android:name="com.omar.cryptox.ui.settings.SettingsFragment"
         android:label="@string/settings"
         tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/simpleSubstitutionFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.SimpleSubstitutionFragment"
+        android:label="@string/simple_substitution_title"
+        tools:layout="@layout/fragment_simple_substitution" />
 
 </navigation> 

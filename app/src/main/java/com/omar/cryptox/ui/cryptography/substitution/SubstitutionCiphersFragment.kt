@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentSubstitutionCiphersBinding
 
 class SubstitutionCiphersFragment : Fragment() {
@@ -27,7 +29,9 @@ class SubstitutionCiphersFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.apply {
-            btnSimpleSubstitution.setOnClickListener { navigateToSubstitutionCipher() }
+            btnSimpleSubstitution.setOnClickListener {
+                findNavController().navigate(R.id.action_substitution_to_simple_substitution)
+            }
             btnCaesarCipher.setOnClickListener { navigateToCaesarCipher() }
             btnMonoalphabetic.setOnClickListener { navigateToMonoalphabeticCipher() }
             btnPolyalphabetic.setOnClickListener { navigateToPolyalphabeticCipher() }
