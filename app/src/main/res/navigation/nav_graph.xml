@@ -56,6 +56,14 @@
         <action
             android:id="@+id/action_substitution_to_polyalphabetic"
             app:destination="@id/polyalphabeticCipherFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_one_time_pad"
+            app:destination="@id/oneTimePadFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_binary_one_time_pad"
+            app:destination="@id/binaryOneTimePadFragment" />
     </fragment>
 
     <fragment
@@ -93,5 +101,17 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.PolyalphabeticCipherFragment"
         android:label="@string/polyalphabetic_cipher_title"
         tools:layout="@layout/fragment_polyalphabetic_cipher" />
+
+    <fragment
+        android:id="@+id/oneTimePadFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.OneTimePadFragment"
+        android:label="@string/one_time_pad_title"
+        tools:layout="@layout/fragment_one_time_pad" />
+
+    <fragment
+        android:id="@+id/binaryOneTimePadFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.BinaryOneTimePadFragment"
+        android:label="@string/binary_one_time_pad_title"
+        tools:layout="@layout/fragment_binary_one_time_pad" />
 
 </navigation> 

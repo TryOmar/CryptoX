@@ -46,7 +46,22 @@
     <string name="invalid_shifts">Invalid shifts! Please enter valid numbers between 0-25.</string>
     <string name="generate_shifts">Generate Random Shifts</string>
     <string name="shifts_generated">New shifts generated</string>
-    <string name="enter_key">Enter Key</string>
+    <string name="polyalphabetic_enter_key">Enter Key</string>
     <string name="polyalphabetic_key_helper">Enter a key using letters A-Z only</string>
     <string name="invalid_polyalphabetic_key">Invalid key! Please use letters A-Z only.</string>
+    <!-- One-Time Pad Cipher -->
+    <string name="one_time_pad_title">One-Time Pad Cipher</string>
+    <string name="otp_enter_key">Enter Key (Same Length as Plaintext)</string>
+    <string name="generate_key">Generate Key</string>
+    <string name="error_key_length">Key length must match plaintext length</string>
+    <string name="error_no_plaintext">Please enter plaintext first</string>
+    <string name="error_invalid_key">Invalid key! Please use only uppercase letters (A-Z)</string>
+    <!-- Binary One-Time Pad Cipher -->
+    <string name="binary_one_time_pad_title">Binary One-Time Pad</string>
+    <string name="binary_otp_enter_key">Enter Binary Key (Same Length as Input)</string>
+    <string name="binary_generate_key">Generate Binary Key</string>
+    <string name="error_binary_key_length">Key length must match input length</string>
+    <string name="error_no_binary_input">Please enter binary input first</string>
+    <string name="error_invalid_binary">Invalid binary! Please use only 0s and 1s</string>
+    <string name="binary_key_generated">New binary key generated</string>
 </resources>

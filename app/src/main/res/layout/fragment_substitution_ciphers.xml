@@ -62,6 +62,16 @@
             app:layout_constraintTop_toBottomOf="@id/btnPolyalphabetic" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBinaryOneTimePad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/binary_one_time_pad_title"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnOneTimePad" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHillCipher"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -69,7 +79,7 @@
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnOneTimePad" />
+            app:layout_constraintTop_toBottomOf="@id/btnBinaryOneTimePad" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 

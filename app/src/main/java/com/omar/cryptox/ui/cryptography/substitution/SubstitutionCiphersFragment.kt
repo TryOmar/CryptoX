@@ -37,6 +37,7 @@ class SubstitutionCiphersFragment : Fragment() {
             btnPolyalphabetic.setOnClickListener { navigateToPolyalphabeticCipher() }
             btnOneTimePad.setOnClickListener { navigateToOneTimePad() }
             btnHillCipher.setOnClickListener { navigateToHillCipher() }
+            btnBinaryOneTimePad.setOnClickListener { navigateToBinaryOneTimePad() }
         }
     }
 
@@ -57,11 +58,15 @@ class SubstitutionCiphersFragment : Fragment() {
     }
 
     private fun navigateToOneTimePad() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_substitution_to_one_time_pad)
     }
 
     private fun navigateToHillCipher() {
         // Will implement navigation later
+    }
+
+    private fun navigateToBinaryOneTimePad() {
+        findNavController().navigate(R.id.action_substitution_to_binary_one_time_pad)
     }
 
     override fun onDestroyView() {
