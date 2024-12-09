@@ -53,7 +53,7 @@ class SubstitutionCiphersFragment : Fragment() {
     }
 
     private fun navigateToPolyalphabeticCipher() {
-        // Will implement navigation later
+        findNavController().navigate(R.id.action_substitution_to_polyalphabetic)
     }
 
     private fun navigateToOneTimePad() {

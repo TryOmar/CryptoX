@@ -39,4 +39,14 @@
     <string name="enter_substitution_key">Enter Substitution Key</string>
     <string name="key_helper_text">Key must contain all 26 letters (A-Z) exactly once</string>
     <string name="invalid_monoalphabetic_key">Invalid key! Key must contain all 26 letters exactly once.</string>
+    <!-- Polyalphabetic Cipher -->
+    <string name="polyalphabetic_cipher_title">Polyalphabetic Cipher</string>
+    <string name="enter_shifts">Enter Shift Values (Comma Separated)</string>
+    <string name="shifts_helper_text">Enter numbers between 0-25, separated by commas (e.g., 3,5,7)</string>
+    <string name="invalid_shifts">Invalid shifts! Please enter valid numbers between 0-25.</string>
+    <string name="generate_shifts">Generate Random Shifts</string>
+    <string name="shifts_generated">New shifts generated</string>
+    <string name="enter_key">Enter Key</string>
+    <string name="polyalphabetic_key_helper">Enter a key using letters A-Z only</string>
+    <string name="invalid_polyalphabetic_key">Invalid key! Please use letters A-Z only.</string>
 </resources>

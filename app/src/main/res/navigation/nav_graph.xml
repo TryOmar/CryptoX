@@ -52,6 +52,10 @@
         <action
             android:id="@+id/action_substitution_to_caesar"
             app:destination="@id/caesarCipherFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_polyalphabetic"
+            app:destination="@id/polyalphabeticCipherFragment" />
     </fragment>
 
     <fragment
@@ -83,5 +87,11 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.CaesarCipherFragment"
         android:label="@string/caesar_cipher_title"
         tools:layout="@layout/fragment_caesar_cipher" />
+
+    <fragment
+        android:id="@+id/polyalphabeticCipherFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.PolyalphabeticCipherFragment"
+        android:label="@string/polyalphabetic_cipher_title"
+        tools:layout="@layout/fragment_polyalphabetic_cipher" />
 
 </navigation> 
