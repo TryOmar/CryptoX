@@ -1,4 +1,4 @@
-# CryptoX 
+# CryptoX
 
 CryptoX is a modern Android application that combines classical cryptography with digital steganography. It provides a comprehensive suite of encryption tools and image-based data hiding techniques in a clean, Material Design 3 interface.
 
