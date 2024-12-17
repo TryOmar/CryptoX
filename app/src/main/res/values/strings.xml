@@ -104,10 +104,13 @@
     <string name="upload_image">Upload Image</string>
     <string name="take_photo">Take Photo</string>
     <string name="enter_text_to_hide">Enter Text to Hide</string>
+    <string name="text_to_hide">Enter text to hide</string>
     <string name="hide_data">Hide Data</string>
     <string name="extract_data">Extract Data</string>
     <string name="save_image">Save Image</string>
     <string name="share_image">Share Image</string>
+    <string name="save">Save</string>
+    <string name="share">Share</string>
     <string name="extracted_text">Extracted Text</string>
     <string name="preview">Image Preview</string>
     
@@ -183,4 +186,13 @@
     <string name="psnr_good_values">A PSNR value above 30 dB indicates minimal visible distortion. Values between 20-30 dB can have noticeable but acceptable distortion. Below 20 dB, the image quality may degrade noticeably.</string>
     <string name="psnr_info_icon">PSNR Information Icon</string>
     <string name="image_quality">Image Quality</string>
+    <!-- LSB with DES -->
+    <string name="lsb_with_des">LSB with DES</string>
+    <string name="des_key_hint">Enter 8-character DES key</string>
+    <string name="lsb_des_generate_key">Generate Key</string>
+    <string name="error_processing">Error processing the data</string>
+    <string name="lsb_des_psnr_info">PSNR Information</string>
+    <string name="lsb_des_psnr_definition">Peak Signal-to-Noise Ratio (PSNR) is a quality metric that measures the difference between the original and modified images.</string>
+    <string name="lsb_des_psnr_calculation">PSNR is calculated using the formula:\nPSNR = 10 * log₁₀((MAX_I²) / MSE)\nwhere MAX_I is the maximum pixel value (255 for 8-bit images) and MSE is the Mean Square Error between the images.</string>
+    <string name="lsb_des_psnr_good_values">PSNR Values:\n• 30+ dB: Good quality\n• 40+ dB: Excellent quality\n• 50+ dB: Nearly identical images</string>
 </resources>

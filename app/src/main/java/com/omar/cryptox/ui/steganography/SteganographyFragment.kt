@@ -28,6 +28,10 @@ class SteganographyFragment : Fragment() {
         binding.btnLSB.setOnClickListener {
             findNavController().navigate(R.id.action_steganography_to_lsb)
         }
+
+        binding.btnLSBWithDES.setOnClickListener {
+            findNavController().navigate(R.id.action_steganography_to_lsb_with_des)
+        }
     }
 
     override fun onDestroyView() {
