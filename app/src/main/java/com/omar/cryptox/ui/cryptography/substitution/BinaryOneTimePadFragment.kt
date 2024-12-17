@@ -1,5 +1,8 @@
 package com.omar.cryptox.ui.cryptography.substitution
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -33,8 +36,20 @@ class BinaryOneTimePadFragment : Fragment() {
         with(binding) {
             btnEncrypt.setOnClickListener { encryptText() }
             btnDecrypt.setOnClickListener { decryptText() }
-            btnClear.setOnClickListener { clearFields() }
             btnGenerateKey.setOnClickListener { generateKey() }
+            btnClear.setOnClickListener { clearFields() }
+            
+            btnCopyEncrypted.setOnClickListener {
+                etEncryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
+            
+            btnCopyDecrypted.setOnClickListener {
+                etDecryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
 
             // Validate input as user types
             etPlaintext.doAfterTextChanged { text ->
@@ -68,6 +83,24 @@ class BinaryOneTimePadFragment : Fragment() {
         return true
     }
 
+    private fun validateInput(text: String, key: String): Boolean {
+        if (!validateBinary(text)) {
+            showError(getString(R.string.error_invalid_binary))
+            return false
+        }
+
+        if (!validateBinary(key)) {
+            showError(getString(R.string.error_invalid_binary))
+            return false
+        }
+
+        if (!validateKeyLength(text, key)) {
+            return false
+        }
+
+        return true
+    }
+
     private fun generateKey() {
         val plaintext = binding.etPlaintext.text?.toString()
         if (plaintext.isNullOrEmpty()) {
@@ -97,44 +130,24 @@ class BinaryOneTimePadFragment : Fragment() {
         val plaintext = binding.etPlaintext.text?.toString() ?: ""
         val key = binding.etKey.text?.toString() ?: ""
 
-        if (!validateBinary(plaintext)) {
-            showError(getString(R.string.error_invalid_binary))
-            return
-        }
-
-        if (!validateBinary(key)) {
-            showError(getString(R.string.error_invalid_binary))
-            return
-        }
-
-        if (!validateKeyLength(plaintext, key)) {
+        if (!validateInput(plaintext, key)) {
             return
         }
 
         val encryptedText = xorOperation(plaintext, key)
-        binding.etEncryptedText.setText(encryptedText)
+        binding.etEncryptionResult.setText(encryptedText)
     }
 
     private fun decryptText() {
         val ciphertext = binding.etCiphertext.text?.toString() ?: ""
         val key = binding.etKey.text?.toString() ?: ""
 
-        if (!validateBinary(ciphertext)) {
-            showError(getString(R.string.error_invalid_binary))
-            return
-        }
-
-        if (!validateBinary(key)) {
-            showError(getString(R.string.error_invalid_binary))
-            return
-        }
-
-        if (!validateKeyLength(ciphertext, key)) {
+        if (!validateInput(ciphertext, key)) {
             return
         }
 
         val decryptedText = xorOperation(ciphertext, key)
-        binding.etDecryptedText.setText(decryptedText)
+        binding.etDecryptionResult.setText(decryptedText)
     }
 
     private fun xorOperation(text: String, key: String): String {
@@ -147,9 +160,9 @@ class BinaryOneTimePadFragment : Fragment() {
         with(binding) {
             etKey.text?.clear()
             etPlaintext.text?.clear()
-            etEncryptedText.text?.clear()
+            etEncryptionResult.text?.clear()
             etCiphertext.text?.clear()
-            etDecryptedText.text?.clear()
+            etDecryptionResult.text?.clear()
         }
         showMessage(getString(R.string.fields_cleared))
     }
@@ -163,6 +176,13 @@ class BinaryOneTimePadFragment : Fragment() {
 
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Cipher Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     override fun onDestroyView() {

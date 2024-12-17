@@ -1,15 +1,16 @@
 package com.omar.cryptox.ui.cryptography.substitution
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentSimpleSubstitutionBinding
-import java.util.*
 
 class SimpleSubstitutionFragment : Fragment() {
     private var _binding: FragmentSimpleSubstitutionBinding? = null
@@ -31,28 +32,28 @@ class SimpleSubstitutionFragment : Fragment() {
 
     private fun setupListeners() {
         with(binding) {
-            // Sync encryption and decryption keys
-            etEncryptionKey.doAfterTextChanged { text ->
-                if (etDecryptionKey.text?.toString() != text?.toString()) {
-                    etDecryptionKey.setText(text)
-                }
-            }
-            etDecryptionKey.doAfterTextChanged { text ->
-                if (etEncryptionKey.text?.toString() != text?.toString()) {
-                    etEncryptionKey.setText(text)
-                }
-            }
-
             btnEncrypt.setOnClickListener { encryptText() }
             btnDecrypt.setOnClickListener { decryptText() }
-            btnGenerateKey.setOnClickListener { generateRandomKey() }
+            btnGenerateKey.setOnClickListener { generateKey() }
             btnClear.setOnClickListener { clearFields() }
+            
+            btnCopyEncrypted.setOnClickListener {
+                etEncryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
+            
+            btnCopyDecrypted.setOnClickListener {
+                etDecryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
         }
     }
 
     private fun encryptText() {
         val plaintext = binding.etPlaintext.text?.toString() ?: ""
-        val key = binding.etEncryptionKey.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString() ?: ""
 
         if (!isValidKey(key)) {
             showError(getString(R.string.invalid_key))
@@ -60,12 +61,13 @@ class SimpleSubstitutionFragment : Fragment() {
         }
 
         val encryptedText = encrypt(plaintext, key)
-        binding.etEncryptedText.setText(encryptedText)
+        binding.etEncryptionResult.setText(encryptedText)
+        showMessage(getString(R.string.des_success_encryption))
     }
 
     private fun decryptText() {
         val ciphertext = binding.etCiphertext.text?.toString() ?: ""
-        val key = binding.etDecryptionKey.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString() ?: ""
 
         if (!isValidKey(key)) {
             showError(getString(R.string.invalid_key))
@@ -73,25 +75,25 @@ class SimpleSubstitutionFragment : Fragment() {
         }
 
         val decryptedText = decrypt(ciphertext, key)
-        binding.etDecryptedText.setText(decryptedText)
+        binding.etDecryptionResult.setText(decryptedText)
+        showMessage(getString(R.string.des_success_decryption))
     }
 
-    private fun generateRandomKey() {
+    private fun generateKey() {
         val alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray()
         alphabet.shuffle()
         val randomKey = String(alphabet)
-        binding.etEncryptionKey.setText(randomKey)
-        showMessage(getString(R.string.key_generated))
+        binding.etKey.setText(randomKey)
+        showMessage(getString(R.string.des_success_key_generated))
     }
 
     private fun clearFields() {
         with(binding) {
+            etKey.text?.clear()
             etPlaintext.text?.clear()
-            etEncryptionKey.text?.clear()
-            etEncryptedText.text?.clear()
+            etEncryptionResult.text?.clear()
             etCiphertext.text?.clear()
-            etDecryptionKey.text?.clear()
-            etDecryptedText.text?.clear()
+            etDecryptionResult.text?.clear()
         }
         showMessage(getString(R.string.fields_cleared))
     }
@@ -118,6 +120,13 @@ class SimpleSubstitutionFragment : Fragment() {
                 alphabet[key.indexOf(char)]
             } else char
         }.joinToString("")
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Cipher Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     private fun showError(message: String) {

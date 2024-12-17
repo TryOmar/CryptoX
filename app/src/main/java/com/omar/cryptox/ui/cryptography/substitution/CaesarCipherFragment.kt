@@ -1,5 +1,8 @@
 package com.omar.cryptox.ui.cryptography.substitution
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -38,6 +41,18 @@ class CaesarCipherFragment : Fragment() {
             etShiftValue.doAfterTextChanged { text ->
                 validateShiftValue(text?.toString())
             }
+
+            btnCopyEncrypted.setOnClickListener {
+                etEncryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
+            
+            btnCopyDecrypted.setOnClickListener {
+                etDecryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
         }
     }
 
@@ -62,7 +77,7 @@ class CaesarCipherFragment : Fragment() {
         }
 
         val encryptedText = encrypt(plaintext, shift)
-        binding.etEncryptedText.setText(encryptedText)
+        binding.etEncryptionResult.setText(encryptedText)
     }
 
     private fun decryptText() {
@@ -75,7 +90,7 @@ class CaesarCipherFragment : Fragment() {
         }
 
         val decryptedText = decrypt(ciphertext, shift)
-        binding.etDecryptedText.setText(decryptedText)
+        binding.etDecryptionResult.setText(decryptedText)
     }
 
     private fun encrypt(text: String, shift: Int): String {
@@ -99,11 +114,18 @@ class CaesarCipherFragment : Fragment() {
         with(binding) {
             etShiftValue.text?.clear()
             etPlaintext.text?.clear()
-            etEncryptedText.text?.clear()
+            etEncryptionResult.text?.clear()
             etCiphertext.text?.clear()
-            etDecryptedText.text?.clear()
+            etDecryptionResult.text?.clear()
         }
         showMessage(getString(R.string.fields_cleared))
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Cipher Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     private fun showError(message: String) {

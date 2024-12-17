@@ -45,17 +45,6 @@ class PVDSteganographyFragment : Fragment() {
         }
     }
 
-    private val takePhotoLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            currentPhotoPath?.let { path ->
-                hideImageBitmap = BitmapFactory.decodeFile(path)
-                binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
-            }
-        }
-    }
-
     private val pickImageHideLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -96,7 +85,6 @@ class PVDSteganographyFragment : Fragment() {
     private fun setupListeners() {
         with(binding) {
             btnUploadImageHide.setOnClickListener { pickImageForHiding() }
-            btnTakePhotoHide.setOnClickListener { takePhoto() }
             btnHideData.setOnClickListener { hideData() }
             btnSave.setOnClickListener { saveImage() }
             btnShare.setOnClickListener { shareImage() }
@@ -130,23 +118,6 @@ class PVDSteganographyFragment : Fragment() {
     private fun pickImageForExtracting() {
         val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         pickImageExtractLauncher.launch(intent)
-    }
-
-    private fun takePhoto() {
-        Intent(MediaStore.ACTION_IMAGE_CAPTURE).also { intent ->
-            intent.resolveActivity(requireActivity().packageManager)?.also {
-                val photoFile = createImageFile()
-                photoFile?.also {
-                    val photoURI: Uri = FileProvider.getUriForFile(
-                        requireContext(),
-                        "com.omar.cryptox.fileprovider",
-                        it
-                    )
-                    intent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI)
-                    takePhotoLauncher.launch(intent)
-                }
-            }
-        }
     }
 
     private fun createImageFile(): File? {

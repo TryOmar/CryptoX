@@ -11,6 +11,37 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <!-- Key Section -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilKey"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            android:hint="@string/enter_substitution_key"
+            app:helperText="@string/key_helper_text"
+            app:layout_constraintEnd_toStartOf="@id/btnGenerateKey"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textVisiblePassword"
+                android:maxLength="26" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGenerateKey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/generate_key"
+            app:icon="@drawable/ic_generate"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tilKey"
+            app:layout_constraintBottom_toBottomOf="@id/tilKey" />
+
         <!-- Encryption Section -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPlaintext"
@@ -18,162 +49,136 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:hint="@string/enter_plaintext"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/tilKey">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPlaintext"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textMultiLine"
-                android:minLines="2" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilEncryptionKey"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/substitution_key"
-            app:layout_constraintTop_toBottomOf="@id/tilPlaintext">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEncryptionKey"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textCapCharacters"
-                android:maxLength="26" />
+                android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEncrypt"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/encrypt"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilEncryptionKey" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilEncryptedText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/encrypted_text"
+            android:layout_marginTop="8dp"
+            android:text="@string/encrypt"
+            app:icon="@drawable/ic_encrypt"
+            app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEncryptionResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:hint="@string/encryption_result"
+            app:layout_constraintEnd_toStartOf="@id/btnCopyEncrypted"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnEncrypt">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEncryptedText"
+                android:id="@+id/etEncryptionResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textMultiLine"
-                android:minLines="2"
+                android:minLines="3"
                 android:focusable="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <View
-            android:id="@+id/divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="32dp"
-            android:background="?android:attr/listDivider"
-            app:layout_constraintTop_toBottomOf="@id/tilEncryptedText" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopyEncrypted"
+            style="?attr/materialIconButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_copy"
+            android:contentDescription="@string/copy_to_clipboard"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tilEncryptionResult"
+            app:layout_constraintBottom_toBottomOf="@id/tilEncryptionResult" />
 
         <!-- Decryption Section -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCiphertext"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:hint="@string/enter_ciphertext"
-            app:layout_constraintTop_toBottomOf="@id/divider">
+            app:layout_constraintTop_toBottomOf="@id/tilEncryptionResult">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etCiphertext"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textMultiLine"
-                android:minLines="2" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilDecryptionKey"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/substitution_key"
-            app:layout_constraintTop_toBottomOf="@id/tilCiphertext">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDecryptionKey"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textCapCharacters"
-                android:maxLength="26" />
+                android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDecrypt"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/decrypt"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilDecryptionKey" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilDecryptedText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/decrypted_text"
+            android:layout_marginTop="8dp"
+            android:text="@string/decrypt"
+            app:icon="@drawable/ic_decrypt"
+            app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDecryptionResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:hint="@string/decryption_result"
+            app:layout_constraintEnd_toStartOf="@id/btnCopyDecrypted"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnDecrypt">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDecryptedText"
+                android:id="@+id/etDecryptionResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textMultiLine"
-                android:minLines="2"
+                android:minLines="3"
                 android:focusable="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Additional Options -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGenerateKey"
-            android:layout_width="0dp"
+            android:id="@+id/btnCopyDecrypted"
+            style="?attr/materialIconButtonStyle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:layout_marginEnd="8dp"
-            android:text="@string/generate_random_key"
-            app:layout_constraintEnd_toStartOf="@id/btnClear"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilDecryptedText" />
+            app:icon="@drawable/ic_copy"
+            android:contentDescription="@string/copy_to_clipboard"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tilDecryptionResult"
+            app:layout_constraintBottom_toBottomOf="@id/tilDecryptionResult" />
 
+        <!-- Action Buttons -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClear"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginTop="24dp"
             android:text="@string/clear"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/btnGenerateKey"
-            app:layout_constraintTop_toTopOf="@id/btnGenerateKey" />
+            app:icon="@drawable/ic_clear"
+            app:layout_constraintTop_toBottomOf="@id/tilDecryptionResult" />
 
         <!-- Footer -->
         <TextView
             android:id="@+id/tvFooter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:text="@string/created_by"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnGenerateKey" />
+            app:layout_constraintTop_toBottomOf="@id/btnClear" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 

@@ -161,4 +161,20 @@
     <string name="des_decryption_result">Decryption Result</string>
     <string name="des_enter_ciphertext">Enter Ciphertext</string>
     <string name="back_to_substitution">Back to Substitution</string>
+    <!-- Add these strings -->
+    <string name="copy_to_clipboard">Copy to clipboard</string>
+    <string name="text_copied">Text copied to clipboard</string>
+    <string name="encryption_section">Encryption</string>
+    <string name="decryption_section">Decryption</string>
+    <string name="result_section">Result</string>
+    <string name="clear_all">Clear All</string>
+    <string name="back">Back</string>
+    <!-- Common Result Strings -->
+    <string name="encryption_result">Encryption Result</string>
+    <string name="decryption_result">Decryption Result</string>
+    <!-- Simple Substitution Cipher -->
+    <string name="enter_key">Enter Substitution Key</string>
+    <!-- LSB Steganography -->
+    <string name="hide_data_section">Hide Data</string>
+    <string name="extract_data_section">Extract Data</string>
 </resources>

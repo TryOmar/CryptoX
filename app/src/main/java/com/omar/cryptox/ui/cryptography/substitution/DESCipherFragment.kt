@@ -1,5 +1,8 @@
 package com.omar.cryptox.ui.cryptography.substitution
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -39,7 +42,16 @@ class DESCipherFragment : Fragment() {
             btnDecrypt.setOnClickListener { decryptText() }
             btnGenerateKey.setOnClickListener { generateKey() }
             btnClear.setOnClickListener { clearFields() }
-            btnBack.setOnClickListener { findNavController().navigateUp() }
+            btnCopyEncrypted.setOnClickListener {
+                etEncryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
+            btnCopyDecrypted.setOnClickListener {
+                etDecryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
 
             // Validate key length as user types
             etKey.doAfterTextChanged { text ->
@@ -141,6 +153,13 @@ class DESCipherFragment : Fragment() {
 
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Cipher Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     override fun onDestroyView() {

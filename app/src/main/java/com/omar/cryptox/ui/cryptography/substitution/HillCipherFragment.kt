@@ -1,5 +1,8 @@
 package com.omar.cryptox.ui.cryptography.substitution
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -33,8 +36,20 @@ class HillCipherFragment : Fragment() {
         with(binding) {
             btnEncrypt.setOnClickListener { encryptText() }
             btnDecrypt.setOnClickListener { decryptText() }
+            btnGenerateKey.setOnClickListener { generateKeyMatrix() }
             btnClear.setOnClickListener { clearFields() }
-            btnGenerateMatrix.setOnClickListener { generateKeyMatrix() }
+            
+            btnCopyEncrypted.setOnClickListener {
+                etEncryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
+            
+            btnCopyDecrypted.setOnClickListener {
+                etDecryptionResult.text?.toString()?.let { text ->
+                    copyToClipboard(text)
+                }
+            }
 
             // Validate matrix elements as user types
             etMatrix00.doAfterTextChanged { validateMatrixInput() }
@@ -108,7 +123,7 @@ class HillCipherFragment : Fragment() {
 
         val paddedText = padText(plaintext)
         val encryptedText = encrypt(paddedText, matrix)
-        binding.etEncryptedText.setText(encryptedText)
+        binding.etEncryptionResult.setText(encryptedText)
     }
 
     private fun decryptText() {
@@ -119,7 +134,7 @@ class HillCipherFragment : Fragment() {
         if (!validateMatrixInput()) return
 
         val decryptedText = decrypt(ciphertext, matrix)
-        binding.etDecryptedText.setText(decryptedText)
+        binding.etDecryptionResult.setText(decryptedText)
     }
 
     private fun validateInput(text: String): Boolean {
@@ -203,9 +218,9 @@ class HillCipherFragment : Fragment() {
             etMatrix10.text?.clear()
             etMatrix11.text?.clear()
             etPlaintext.text?.clear()
-            etEncryptedText.text?.clear()
+            etEncryptionResult.text?.clear()
             etCiphertext.text?.clear()
-            etDecryptedText.text?.clear()
+            etDecryptionResult.text?.clear()
         }
         showMessage(getString(R.string.fields_cleared))
     }
@@ -219,6 +234,13 @@ class HillCipherFragment : Fragment() {
 
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Cipher Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     override fun onDestroyView() {
