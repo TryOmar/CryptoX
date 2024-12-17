@@ -1,10 +1,7 @@
 package com.omar.cryptox.ui.steganography
 
-import android.Manifest
-import android.app.Activity
 import android.content.ContentValues
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -15,7 +12,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -25,13 +21,10 @@ import com.omar.cryptox.databinding.FragmentLsbSteganographyBinding
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.*
 
 class LSBSteganographyFragment : Fragment() {
     private var _binding: FragmentLsbSteganographyBinding? = null
     private val binding get() = _binding!!
-
     private var hideImageBitmap: Bitmap? = null
     private var extractImageBitmap: Bitmap? = null
 
@@ -110,12 +103,13 @@ class LSBSteganographyFragment : Fragment() {
         }
 
         try {
-            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, text)
+            // Convert text to bytes and hide in image
+            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, text.toByteArray())
             hideImageBitmap = resultBitmap
             binding.ivPreviewHide.setImageBitmap(resultBitmap)
             binding.layoutResultButtons.visibility = View.VISIBLE
             
-            // Show PSNR value and info
+            // Show PSNR value
             binding.tvImageQuality.visibility = View.VISIBLE
             binding.layoutPsnr.visibility = View.VISIBLE
             binding.tvPsnrValue.text = getString(R.string.psnr_value, psnr)
@@ -125,7 +119,7 @@ class LSBSteganographyFragment : Fragment() {
             binding.layoutResultButtons.visibility = View.GONE
             binding.tvImageQuality.visibility = View.GONE
             binding.layoutPsnr.visibility = View.GONE
-            showError(e.message ?: getString(R.string.error_image_too_small))
+            showError(e.message ?: getString(R.string.error_processing))
         }
     }
 
@@ -136,7 +130,10 @@ class LSBSteganographyFragment : Fragment() {
         }
 
         try {
-            val extractedText = LSBEncoder.decode(bitmap)
+            // Extract bytes from image and convert to text
+            val extractedBytes = LSBEncoder.decode(bitmap)
+            val extractedText = String(extractedBytes)
+            
             binding.etExtractedText.setText(extractedText)
             showMessage(getString(R.string.success_data_extracted))
         } catch (e: Exception) {
@@ -146,7 +143,7 @@ class LSBSteganographyFragment : Fragment() {
 
     private fun saveImage() {
         val bitmap = hideImageBitmap ?: run {
-            showError("No image to save")
+            showError(getString(R.string.error_no_image))
             return
         }
         
@@ -176,7 +173,7 @@ class LSBSteganographyFragment : Fragment() {
 
     private fun shareImage() {
         val bitmap = hideImageBitmap ?: run {
-            showError("No image to share")
+            showError(getString(R.string.error_no_image))
             return
         }
         

@@ -31,6 +31,26 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnLSB" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLSBFiles"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/lsb_files"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLSBWithDES" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLSBFilesWithDES"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/lsb_files_with_des"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLSBFiles" />
+
         <!-- Footer -->
         <TextView
             android:id="@+id/tvFooter"
@@ -43,7 +63,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnLSBWithDES" />
+            app:layout_constraintTop_toBottomOf="@id/btnLSBFilesWithDES" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 

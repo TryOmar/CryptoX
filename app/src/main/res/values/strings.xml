@@ -195,4 +195,26 @@
     <string name="lsb_des_psnr_definition">Peak Signal-to-Noise Ratio (PSNR) is a quality metric that measures the difference between the original and modified images.</string>
     <string name="lsb_des_psnr_calculation">PSNR is calculated using the formula:\nPSNR = 10 * log₁₀((MAX_I²) / MSE)\nwhere MAX_I is the maximum pixel value (255 for 8-bit images) and MSE is the Mean Square Error between the images.</string>
     <string name="lsb_des_psnr_good_values">PSNR Values:\n• 30+ dB: Good quality\n• 40+ dB: Excellent quality\n• 50+ dB: Nearly identical images</string>
+
+    <!-- LSB Files -->
+    <string name="lsb_files">Hide/Extract Files (Without DES)</string>
+    <string name="lsb_files_with_des">Hide/Extract Files (With DES)</string>
+    <string name="upload_file">Upload File</string>
+    <string name="hide_file">Hide File</string>
+    <string name="extract_file">Extract File</string>
+    <string name="download_file">Download File</string>
+    <string name="file_hidden">File hidden successfully</string>
+    <string name="file_extracted">File extracted successfully</string>
+    <string name="error_no_file">Please select a file first</string>
+    <string name="error_file_too_large">File is too large to hide in this image</string>
+    <string name="error_invalid_file">Invalid or unsupported file format</string>
+    <string name="file_saved">File saved successfully</string>
+    <string name="select_file">Select File</string>
+    <string name="selected_file">Selected File: %s</string>
+    <string name="file_size">File Size: %s</string>
+    <string name="file_type">File Type: %s</string>
+    <string name="file_details">File Details</string>
+    <string name="host_image">Host Image</string>
+    <string name="file_to_hide">File to Hide</string>
+    <string name="extracted_file">Extracted File</string>
 </resources>

@@ -106,6 +106,14 @@
         <action
             android:id="@+id/action_steganography_to_lsb_with_des"
             app:destination="@id/lsbWithDESFragment" />
+
+        <action
+            android:id="@+id/action_steganography_to_lsb_files"
+            app:destination="@id/lsbFilesFragment" />
+
+        <action
+            android:id="@+id/action_steganography_to_lsb_files_with_des"
+            app:destination="@id/lsbFilesWithDESFragment" />
     </fragment>
 
     <fragment
@@ -185,5 +193,17 @@
         android:name="com.omar.cryptox.ui.steganography.LSBWithDESFragment"
         android:label="@string/lsb_with_des"
         tools:layout="@layout/fragment_lsb_with_des" />
+
+    <fragment
+        android:id="@+id/lsbFilesFragment"
+        android:name="com.omar.cryptox.ui.steganography.LSBFilesFragment"
+        android:label="@string/lsb_files"
+        tools:layout="@layout/fragment_lsb_files" />
+
+    <fragment
+        android:id="@+id/lsbFilesWithDESFragment"
+        android:name="com.omar.cryptox.ui.steganography.LSBFilesWithDESFragment"
+        android:label="@string/lsb_files_with_des"
+        tools:layout="@layout/fragment_lsb_files_with_des" />
 
 </navigation> 
