@@ -2,6 +2,7 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:colorBackground">
@@ -65,13 +66,53 @@
             app:icon="@drawable/ic_hide"
             app:layout_constraintTop_toBottomOf="@id/tilHideText" />
 
+        <!-- Image Quality Section -->
+        <TextView
+            android:id="@+id/tvImageQuality"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/image_quality"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnHideData" />
+
+        <LinearLayout
+            android:id="@+id/layoutPsnr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvImageQuality">
+
+            <TextView
+                android:id="@+id/tvPsnrValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                tools:text="PSNR: 45.32 dB" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPsnrInfo"
+                style="?attr/materialIconButtonStyle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/psnr_info_icon"
+                app:icon="@drawable/ic_info" />
+        </LinearLayout>
+
         <LinearLayout
             android:id="@+id/layoutResultButtons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/btnHideData">
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/layoutPsnr">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSave"

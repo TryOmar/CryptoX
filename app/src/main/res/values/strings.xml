@@ -176,4 +176,11 @@
     <!-- LSB Steganography -->
     <string name="hide_data_section">Hide Data</string>
     <string name="extract_data_section">Extract Data</string>
+    <string name="psnr_value">PSNR: %.2f dB</string>
+    <string name="psnr_info">PSNR Information</string>
+    <string name="psnr_definition">PSNR (Peak Signal-to-Noise Ratio) is a measure of the quality of the image after data has been hidden in it. A higher PSNR indicates better quality, as less noise is added.</string>
+    <string name="psnr_calculation">PSNR is calculated using the formula:\n\nPSNR = 10 * log₁₀(MAX² / MSE)\n\nWhere:\n• MAX is the maximum pixel value of the image (e.g., 255 for an 8-bit image)\n• MSE (Mean Squared Error) is the average squared difference between the original and the modified image</string>
+    <string name="psnr_good_values">A PSNR value above 30 dB indicates minimal visible distortion. Values between 20-30 dB can have noticeable but acceptable distortion. Below 20 dB, the image quality may degrade noticeably.</string>
+    <string name="psnr_info_icon">PSNR Information Icon</string>
+    <string name="image_quality">Image Quality</string>
 </resources>

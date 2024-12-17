@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentLsbSteganographyBinding
@@ -75,6 +76,7 @@ class LSBSteganographyFragment : Fragment() {
             btnShare.setOnClickListener { shareImage() }
             btnUploadImageExtract.setOnClickListener { pickImageForExtracting() }
             btnExtractData.setOnClickListener { extractData() }
+            btnPsnrInfo.setOnClickListener { showPsnrInfoDialog() }
         }
     }
 
@@ -108,13 +110,21 @@ class LSBSteganographyFragment : Fragment() {
         }
 
         try {
-            val resultBitmap = LSBEncoder.encode(bitmap, text)
+            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, text)
             hideImageBitmap = resultBitmap
             binding.ivPreviewHide.setImageBitmap(resultBitmap)
             binding.layoutResultButtons.visibility = View.VISIBLE
+            
+            // Show PSNR value and info
+            binding.tvImageQuality.visibility = View.VISIBLE
+            binding.layoutPsnr.visibility = View.VISIBLE
+            binding.tvPsnrValue.text = getString(R.string.psnr_value, psnr)
+            
             showMessage(getString(R.string.success_data_hidden))
         } catch (e: Exception) {
             binding.layoutResultButtons.visibility = View.GONE
+            binding.tvImageQuality.visibility = View.GONE
+            binding.layoutPsnr.visibility = View.GONE
             showError(e.message ?: getString(R.string.error_image_too_small))
         }
     }
@@ -210,6 +220,20 @@ class LSBSteganographyFragment : Fragment() {
 
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+    }
+
+    private fun showPsnrInfoDialog() {
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.psnr_info))
+            .setMessage(
+                getString(R.string.psnr_definition) + "\n\n" +
+                getString(R.string.psnr_calculation) + "\n\n" +
+                getString(R.string.psnr_good_values)
+            )
+            .setPositiveButton("OK", null)
+            .create()
+        
+        dialog.show()
     }
 
     override fun onDestroyView() {
