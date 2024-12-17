@@ -31,41 +31,24 @@ class LSBSteganographyFragment : Fragment() {
     private var _binding: FragmentLsbSteganographyBinding? = null
     private val binding get() = _binding!!
 
-    private var currentPhotoPath: String? = null
     private var hideImageBitmap: Bitmap? = null
     private var extractImageBitmap: Bitmap? = null
 
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { permissions ->
-        if (permissions.all { it.value }) {
-            // All permissions granted
-            showMessage(getString(R.string.success_permissions_granted))
-        } else {
-            showError(getString(R.string.error_permissions))
-        }
-    }
-
-
     private val pickImageHideLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            result.data?.data?.let { uri ->
-                hideImageBitmap = loadBitmapFromUri(uri)
-                binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
-            }
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        uri?.let {
+            hideImageBitmap = loadBitmapFromUri(it)
+            binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
         }
     }
 
     private val pickImageExtractLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            result.data?.data?.let { uri ->
-                extractImageBitmap = loadBitmapFromUri(uri)
-                binding.ivPreviewExtract.setImageBitmap(extractImageBitmap)
-            }
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        uri?.let {
+            extractImageBitmap = loadBitmapFromUri(it)
+            binding.ivPreviewExtract.setImageBitmap(extractImageBitmap)
         }
     }
 
@@ -81,7 +64,7 @@ class LSBSteganographyFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupListeners()
-        checkPermissions()
+        binding.layoutResultButtons.visibility = View.GONE
     }
 
     private fun setupListeners() {
@@ -95,44 +78,12 @@ class LSBSteganographyFragment : Fragment() {
         }
     }
 
-    private fun checkPermissions() {
-        val permissions = arrayOf(
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE
-        )
-
-        if (permissions.any { permission ->
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                permission
-            ) != PackageManager.PERMISSION_GRANTED
-        }) {
-            requestPermissionLauncher.launch(permissions)
-        }
-    }
-
     private fun pickImageForHiding() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        pickImageHideLauncher.launch(intent)
+        pickImageHideLauncher.launch("image/*")
     }
 
     private fun pickImageForExtracting() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        pickImageExtractLauncher.launch(intent)
-    }
-
-
-    private fun createImageFile(): File? {
-        return try {
-            val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-            val storageDir = requireContext().getExternalFilesDir(null)
-            File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir).apply {
-                currentPhotoPath = absolutePath
-            }
-        } catch (e: Exception) {
-            showError("Error creating image file")
-            null
-        }
+        pickImageExtractLauncher.launch("image/*")
     }
 
     private fun loadBitmapFromUri(uri: Uri): Bitmap? {
@@ -163,6 +114,7 @@ class LSBSteganographyFragment : Fragment() {
             binding.layoutResultButtons.visibility = View.VISIBLE
             showMessage(getString(R.string.success_data_hidden))
         } catch (e: Exception) {
+            binding.layoutResultButtons.visibility = View.GONE
             showError(e.message ?: getString(R.string.error_image_too_small))
         }
     }
@@ -219,29 +171,24 @@ class LSBSteganographyFragment : Fragment() {
         }
         
         try {
-            // Create directory if it doesn't exist
             val cachePath = File(requireContext().cacheDir, "shared_images").apply {
                 mkdirs()
             }
             
-            // Create temporary file
             val file = File(cachePath, "shared_image_${System.currentTimeMillis()}.png")
             
-            // Save bitmap to file
             FileOutputStream(file).use { outputStream ->
                 if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)) {
                     throw IOException("Failed to save bitmap")
                 }
             }
 
-            // Get content URI using FileProvider
             val contentUri = FileProvider.getUriForFile(
                 requireContext(),
                 "${requireContext().packageName}.fileprovider",
                 file
             )
 
-            // Create and start share intent
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, contentUri)

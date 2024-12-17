@@ -120,7 +120,7 @@
     <string name="success_data_hidden">Data hidden successfully</string>
     <string name="success_data_extracted">Data extracted successfully</string>
     <string name="success_image_saved">Image saved successfully</string>
-    <string name="error_permissions">Camera and storage permissions are required</string>
+    <string name="error_permissions">Storage permission is required to select images</string>
     <!-- Permission Messages -->
     <string name="success_permissions_granted">Permissions granted successfully</string>
     <!-- Add these strings -->
