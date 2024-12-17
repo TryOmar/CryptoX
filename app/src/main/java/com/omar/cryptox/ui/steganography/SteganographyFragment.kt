@@ -24,22 +24,10 @@ class SteganographyFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupClickListeners()
-    }
-
-    private fun setupClickListeners() {
-        binding.apply {
-            btnLSB.setOnClickListener { navigateToLSB() }
-            btnPVD.setOnClickListener { navigateToPVD() }
+        
+        binding.btnLSB.setOnClickListener {
+            findNavController().navigate(R.id.action_steganography_to_lsb)
         }
-    }
-
-    private fun navigateToLSB() {
-        findNavController().navigate(R.id.action_steganography_to_lsb)
-    }
-
-    private fun navigateToPVD() {
-        findNavController().navigate(R.id.action_steganography_to_pvd)
     }
 
     override fun onDestroyView() {

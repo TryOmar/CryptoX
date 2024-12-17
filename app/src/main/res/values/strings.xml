@@ -99,7 +99,6 @@
     <!-- Steganography Section -->
     <string name="steganography_title">Steganography</string>
     <string name="lsb_steganography">LSB Steganography</string>
-    <string name="pvd_steganography">PVD Steganography</string>
     
     <!-- Common Steganography Strings -->
     <string name="upload_image">Upload Image</string>
@@ -129,7 +128,7 @@
     <string name="cryptography_description">Discover various encryption methods including substitution and transposition ciphers. From simple Caesar cipher to advanced Hill cipher, secure your messages with classical cryptographic techniques.</string>
     <string name="explore_cryptography">Explore Cryptography</string>
     
-    <string name="steganography_description">Hide your secret messages within images using LSB and PVD techniques. Capture or select images, embed your data securely, and share the results while maintaining image quality.</string>
+    <string name="steganography_description">Hide your secret messages within images using LSB technique. Capture or select images, embed your data securely, and share the results while maintaining image quality.</string>
     <string name="explore_steganography">Explore Steganography</string>
     <string name="theme">Theme</string>
     <!-- DES Cipher -->

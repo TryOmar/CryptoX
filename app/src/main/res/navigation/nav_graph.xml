@@ -102,10 +102,6 @@
         <action
             android:id="@+id/action_steganography_to_lsb"
             app:destination="@id/lsbSteganographyFragment" />
-        
-        <action
-            android:id="@+id/action_steganography_to_pvd"
-            app:destination="@id/pvdSteganographyFragment" />
     </fragment>
 
     <fragment
@@ -179,11 +175,5 @@
         android:name="com.omar.cryptox.ui.steganography.LSBSteganographyFragment"
         android:label="@string/lsb_steganography"
         tools:layout="@layout/fragment_lsb_steganography" />
-
-    <fragment
-        android:id="@+id/pvdSteganographyFragment"
-        android:name="com.omar.cryptox.ui.steganography.PVDSteganographyFragment"
-        android:label="@string/pvd_steganography"
-        tools:layout="@layout/fragment_pvd_steganography" />
 
 </navigation> 

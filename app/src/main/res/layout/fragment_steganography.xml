@@ -21,16 +21,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPVD"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/pvd_steganography"
-            android:layout_marginTop="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnLSB" />
-
         <!-- Footer -->
         <TextView
             android:id="@+id/tvFooter"
@@ -43,7 +33,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnPVD" />
+            app:layout_constraintTop_toBottomOf="@id/btnLSB" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 
