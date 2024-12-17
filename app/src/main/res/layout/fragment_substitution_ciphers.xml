@@ -81,6 +81,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnBinaryOneTimePad" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDES"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/des_title"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnHillCipher" />
+
         <TextView
             android:id="@+id/tvFooter"
             android:layout_width="wrap_content"
@@ -92,7 +102,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnHillCipher" />
+            app:layout_constraintTop_toBottomOf="@id/btnDES" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 

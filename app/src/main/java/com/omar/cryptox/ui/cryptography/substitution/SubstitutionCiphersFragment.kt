@@ -38,6 +38,7 @@ class SubstitutionCiphersFragment : Fragment() {
             btnOneTimePad.setOnClickListener { navigateToOneTimePad() }
             btnHillCipher.setOnClickListener { navigateToHillCipher() }
             btnBinaryOneTimePad.setOnClickListener { navigateToBinaryOneTimePad() }
+            btnDES.setOnClickListener { navigateToDES() }
         }
     }
 
@@ -67,6 +68,10 @@ class SubstitutionCiphersFragment : Fragment() {
 
     private fun navigateToBinaryOneTimePad() {
         findNavController().navigate(R.id.action_substitution_to_binary_one_time_pad)
+    }
+
+    private fun navigateToDES() {
+        findNavController().navigate(R.id.action_substitution_to_des)
     }
 
     override fun onDestroyView() {

@@ -132,4 +132,33 @@
     <string name="steganography_description">Hide your secret messages within images using LSB and PVD techniques. Capture or select images, embed your data securely, and share the results while maintaining image quality.</string>
     <string name="explore_steganography">Explore Steganography</string>
     <string name="theme">Theme</string>
+    <!-- DES Cipher -->
+    <string name="des_title">Data Encryption Standard (DES)</string>
+    <string name="des_subtitle">Secure your data with block-based encryption</string>
+    <string name="des_breadcrumb">Main Screen > Cryptography Section > Substitution > DES</string>
+    <string name="des_enter_plaintext">Enter text to encrypt</string>
+    <string name="des_enter_key">Enter 8-character key</string>
+    <string name="des_generate_key">Generate Key</string>
+    <string name="des_output">Result</string>
+    <string name="des_how_it_works_title">How It Works</string>
+    <string name="des_how_it_works_content">DES encrypts 64-bit blocks of data using a 56-bit key (8 characters). It performs 16 rounds of encryption for strong security.</string>
+    <string name="des_footer">Powered by CipherVault - Created by Omar Abbas</string>
+    
+    <!-- Error Messages -->
+    <string name="des_error_key_length">Key must be exactly 8 characters long</string>
+    <string name="des_error_empty_input">Please enter text to process</string>
+    <string name="des_error_invalid_key">Invalid key format</string>
+    
+    <!-- Success Messages -->
+    <string name="des_success_key_generated">New key generated successfully</string>
+    <string name="des_success_encryption">Text encrypted successfully</string>
+    <string name="des_success_decryption">Text decrypted successfully</string>
+    <!-- DES Cipher Updated -->
+    <string name="des_title_full">Data Encryption Standard (DES) Cipher</string>
+    <string name="des_subtitle_new">Secure data with block-based encryption and decryption</string>
+    <string name="des_key_helper">Key must be exactly 8 characters</string>
+    <string name="des_encryption_result">Encryption Result</string>
+    <string name="des_decryption_result">Decryption Result</string>
+    <string name="des_enter_ciphertext">Enter Ciphertext</string>
+    <string name="back_to_substitution">Back to Substitution</string>
 </resources>

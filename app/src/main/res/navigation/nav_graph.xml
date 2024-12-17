@@ -68,6 +68,10 @@
         <action
             android:id="@+id/action_substitution_to_hill"
             app:destination="@id/hillCipherFragment" />
+        
+        <action
+            android:id="@+id/action_substitution_to_des"
+            app:destination="@id/desCipherFragment" />
     </fragment>
 
     <fragment
@@ -145,6 +149,12 @@
         android:name="com.omar.cryptox.ui.cryptography.substitution.HillCipherFragment"
         android:label="@string/hill_cipher_title"
         tools:layout="@layout/fragment_hill_cipher" />
+
+    <fragment
+        android:id="@+id/desCipherFragment"
+        android:name="com.omar.cryptox.ui.cryptography.substitution.DESCipherFragment"
+        android:label="@string/des_title"
+        tools:layout="@layout/fragment_des_cipher" />
 
     <fragment
         android:id="@+id/simpleTranspositionFragment"
