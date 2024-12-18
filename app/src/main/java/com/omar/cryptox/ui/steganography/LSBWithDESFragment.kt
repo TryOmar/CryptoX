@@ -19,6 +19,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentLsbWithDesBinding
+import com.omar.cryptox.utils.DESHandler
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException

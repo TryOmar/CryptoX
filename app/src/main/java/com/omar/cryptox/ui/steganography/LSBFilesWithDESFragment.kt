@@ -18,6 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentLsbFilesWithDesBinding
+import com.omar.cryptox.utils.DESHandler
 import java.io.*
 
 class LSBFilesWithDESFragment : Fragment() {
@@ -179,22 +180,36 @@ class LSBFilesWithDESFragment : Fragment() {
             val fileBytes = requireContext().contentResolver.openInputStream(fileUri)?.use { it.readBytes() }
                 ?: throw IOException("Failed to read file")
 
-            // Check if file is too large
-            if (fileBytes.size > bitmap.width * bitmap.height / 8) {
+            // Check if file is too large (accounting for encryption overhead)
+            val maxBytes = (bitmap.width * bitmap.height * 3) / 8 // Each pixel can store 3 bits
+            if (fileBytes.size > maxBytes - 2048) { // Reserve 2KB for metadata and encryption overhead
                 showError(getString(R.string.error_file_too_large))
                 return
             }
 
-            // Add file metadata (name, size, type) to the bytes
-            val metadata = "$selectedFileName|$selectedFileSize|$selectedFileType"
+            // Create metadata with exact file size and encryption flag
+            val metadata = buildString {
+                append(fileBytes.size.toString()) // Original file size before encryption
+                append("|")
+                append(selectedFileName ?: "unknown")
+                append("|")
+                append(selectedFileType ?: "application/octet-stream")
+                append("|")
+                append("DES") // Add encryption flag
+            }
+            
             val metadataBytes = metadata.toByteArray()
 
             // Encrypt the file bytes using DES
             val encryptedBytes = DESHandler.encrypt(fileBytes, key)
             
-            // Combine metadata and encrypted file bytes
-            val allBytes = metadataBytes.size.toString().padStart(8, '0').toByteArray() +
-                    metadataBytes + encryptedBytes
+            // Format: [metadata_length (8 bytes)][metadata][encrypted_content]
+            val metadataLengthBytes = metadataBytes.size.toString().padStart(8, '0').toByteArray()
+            val allBytes = ByteArray(metadataLengthBytes.size + metadataBytes.size + encryptedBytes.size).apply {
+                metadataLengthBytes.copyInto(this, 0)
+                metadataBytes.copyInto(this, metadataLengthBytes.size)
+                encryptedBytes.copyInto(this, metadataLengthBytes.size + metadataBytes.size)
+            }
 
             // Hide the bytes in the image
             val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, allBytes)
@@ -238,29 +253,60 @@ class LSBFilesWithDESFragment : Fragment() {
 
             // First 8 bytes contain the metadata length
             val metadataLength = String(extractedBytes.take(8).toByteArray()).toInt()
+            if (metadataLength <= 0 || metadataLength > extractedBytes.size - 8) {
+                throw IOException("Invalid metadata length - the image may not contain any hidden data")
+            }
             
             // Next bytes are metadata
-            val metadata = String(extractedBytes.slice(8 until (8 + metadataLength)).toByteArray())
-            val (fileName, fileSize, fileType) = metadata.split("|")
+            val metadataBytes = extractedBytes.slice(8 until (8 + metadataLength)).toByteArray()
+            val metadata = String(metadataBytes)
+            val metadataParts = metadata.split("|")
+            if (metadataParts.size != 4) { // Now expecting 4 parts including encryption flag
+                throw IOException("Invalid metadata format - the image may not contain a valid hidden file")
+            }
             
-            // Remaining bytes are encrypted file content
+            val (fileSizeStr, fileName, fileType, encryptionType) = metadataParts
+            if (encryptionType != "DES") {
+                throw IOException("Invalid encryption type - this file was not encrypted with DES")
+            }
+
+            val originalFileSize = fileSizeStr.toInt()
+            
+            // Validate file size
+            if (originalFileSize <= 0) {
+                throw IOException("Invalid file size in metadata")
+            }
+            
+            // Get encrypted bytes
             val encryptedBytes = extractedBytes.slice((8 + metadataLength) until extractedBytes.size).toByteArray()
             
-            // Decrypt the file content
-            val decryptedBytes = DESHandler.decrypt(encryptedBytes, key)
+            try {
+                // Decrypt the file content
+                val decryptedBytes = DESHandler.decrypt(encryptedBytes, key)
+                
+                // Verify decrypted size matches original
+                if (decryptedBytes.size != originalFileSize) {
+                    throw IOException("Decrypted file size mismatch: expected $originalFileSize but got ${decryptedBytes.size}")
+                }
 
-            // Update UI
-            binding.layoutExtractedFileDetails.visibility = View.VISIBLE
-            binding.tvExtractedFileName.text = getString(R.string.selected_file, fileName)
-            binding.tvExtractedFileSize.text = getString(R.string.file_size, formatFileSize(fileSize.toLong()))
+                // Update UI
+                binding.layoutExtractedFileDetails.visibility = View.VISIBLE
+                binding.tvExtractedFileName.text = getString(R.string.selected_file, fileName)
+                binding.tvExtractedFileSize.text = getString(R.string.file_size, formatFileSize(originalFileSize.toLong()))
 
-            // Store extracted data for download
-            selectedFileName = fileName
-            selectedFileSize = fileSize.toLong()
-            selectedFileType = fileType
-            selectedFileUri = saveToCache(decryptedBytes, fileName)
+                // Store extracted data for download
+                selectedFileName = fileName
+                selectedFileSize = originalFileSize.toLong()
+                selectedFileType = fileType
+                selectedFileUri = saveToCache(decryptedBytes, fileName)
 
-            showMessage(getString(R.string.file_extracted))
+                showMessage(getString(R.string.file_extracted))
+            } catch (e: IllegalArgumentException) {
+                // Handle specific DES decryption errors
+                throw IOException(e.message ?: "Failed to decrypt file")
+            } catch (e: Exception) {
+                throw IOException("Failed to decrypt file: ${e.message}")
+            }
         } catch (e: Exception) {
             binding.layoutExtractedFileDetails.visibility = View.GONE
             showError(e.message ?: getString(R.string.error_invalid_image))
@@ -268,21 +314,31 @@ class LSBFilesWithDESFragment : Fragment() {
     }
 
     private fun saveToCache(bytes: ByteArray, fileName: String): Uri {
-        val file = File(requireContext().cacheDir, fileName)
-        FileOutputStream(file).use { it.write(bytes) }
-        return FileProvider.getUriForFile(
-            requireContext(),
-            "${requireContext().packageName}.fileprovider",
-            file
-        )
+        try {
+            // Create a unique file name to avoid conflicts
+            val uniqueFileName = "${System.currentTimeMillis()}_$fileName"
+            val file = File(requireContext().cacheDir, uniqueFileName)
+            
+            // Write the bytes to the file
+            FileOutputStream(file).use { it.write(bytes) }
+            
+            // Get content URI using FileProvider
+            return FileProvider.getUriForFile(
+                requireContext(),
+                "${requireContext().packageName}.fileprovider",
+                file
+            )
+        } catch (e: Exception) {
+            throw IOException("Failed to save file to cache: ${e.message}")
+        }
     }
 
     private fun downloadExtractedFile() {
-        val uri = selectedFileUri ?: return
-        val fileName = selectedFileName ?: return
-        val mimeType = selectedFileType ?: "*/*"
-
         try {
+            val uri = selectedFileUri ?: throw IOException("No file URI available")
+            val fileName = selectedFileName ?: throw IOException("No file name available")
+            val mimeType = selectedFileType ?: "*/*"
+
             val values = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, fileName)
                 put(MediaStore.Downloads.MIME_TYPE, mimeType)

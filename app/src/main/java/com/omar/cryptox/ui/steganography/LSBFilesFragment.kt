@@ -162,14 +162,24 @@ class LSBFilesFragment : Fragment() {
                 ?: throw IOException("Failed to read file")
 
             // Check if file is too large
-            if (fileBytes.size > bitmap.width * bitmap.height / 8) {
+            val maxBytes = (bitmap.width * bitmap.height * 3) / 8 // Each pixel can store 3 bits
+            if (fileBytes.size > maxBytes - 1024) { // Reserve 1KB for metadata
                 showError(getString(R.string.error_file_too_large))
                 return
             }
 
-            // Add file metadata (name, size, type) to the bytes
-            val metadata = "$selectedFileName|$selectedFileSize|$selectedFileType"
+            // Create metadata with exact file size
+            val metadata = buildString {
+                append(fileBytes.size.toString()) // Exact file size in bytes
+                append("|")
+                append(selectedFileName ?: "unknown")
+                append("|")
+                append(selectedFileType ?: "application/octet-stream")
+            }
+            
             val metadataBytes = metadata.toByteArray()
+            
+            // Format: [metadata_length (8 bytes)][metadata][file_content]
             val allBytes = metadataBytes.size.toString().padStart(8, '0').toByteArray() +
                     metadataBytes + fileBytes
 
@@ -205,13 +215,28 @@ class LSBFilesFragment : Fragment() {
 
             // First 8 bytes contain the metadata length
             val metadataLength = String(extractedBytes.take(8).toByteArray()).toInt()
+            if (metadataLength <= 0 || metadataLength > extractedBytes.size - 8) {
+                throw IOException("Invalid metadata length")
+            }
             
             // Next bytes are metadata
-            val metadata = String(extractedBytes.slice(8 until (8 + metadataLength)).toByteArray())
-            val (fileName, fileSize, fileType) = metadata.split("|")
+            val metadataBytes = extractedBytes.slice(8 until (8 + metadataLength.toInt())).toByteArray()
+            val metadata = String(metadataBytes)
+            val metadataParts = metadata.split("|")
+            if (metadataParts.size != 3) {
+                throw IOException("Invalid metadata format")
+            }
             
-            // Remaining bytes are file content
-            val fileBytes = extractedBytes.slice((8 + metadataLength) until extractedBytes.size).toByteArray()
+            val (fileSizeStr, fileName, fileType) = metadataParts
+            val fileSize = fileSizeStr.toInt()
+            
+            // Validate file size
+            if (fileSize <= 0 || fileSize > extractedBytes.size - (8 + metadataLength)) {
+                throw IOException("Invalid file size in metadata")
+            }
+            
+            // Extract only the exact number of bytes specified in metadata
+            val fileBytes = extractedBytes.slice((8 + metadataLength) until (8 + metadataLength + fileSize)).toByteArray()
 
             // Update UI
             binding.layoutExtractedFileDetails.visibility = View.VISIBLE
@@ -232,21 +257,31 @@ class LSBFilesFragment : Fragment() {
     }
 
     private fun saveToCache(bytes: ByteArray, fileName: String): Uri {
-        val file = File(requireContext().cacheDir, fileName)
-        FileOutputStream(file).use { it.write(bytes) }
-        return FileProvider.getUriForFile(
-            requireContext(),
-            "${requireContext().packageName}.fileprovider",
-            file
-        )
+        try {
+            // Create a unique file name to avoid conflicts
+            val uniqueFileName = "${System.currentTimeMillis()}_$fileName"
+            val file = File(requireContext().cacheDir, uniqueFileName)
+            
+            // Write the bytes to the file
+            FileOutputStream(file).use { it.write(bytes) }
+            
+            // Get content URI using FileProvider
+            return FileProvider.getUriForFile(
+                requireContext(),
+                "${requireContext().packageName}.fileprovider",
+                file
+            )
+        } catch (e: Exception) {
+            throw IOException("Failed to save file to cache: ${e.message}")
+        }
     }
 
     private fun downloadExtractedFile() {
-        val uri = selectedFileUri ?: return
-        val fileName = selectedFileName ?: return
-        val mimeType = selectedFileType ?: "*/*"
-
         try {
+            val uri = selectedFileUri ?: throw IOException("No file URI available")
+            val fileName = selectedFileName ?: throw IOException("No file name available")
+            val mimeType = selectedFileType ?: "*/*"
+
             val values = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, fileName)
                 put(MediaStore.Downloads.MIME_TYPE, mimeType)
