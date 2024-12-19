@@ -1,93 +1,59 @@
 package com.omar.cryptox.utils
 
-import android.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
-import java.security.MessageDigest
-import kotlin.experimental.and
 
 object DESHandler {
     private const val ALGORITHM = "DES"
     private const val TRANSFORMATION = "DES/ECB/PKCS5Padding"
-    private const val BLOCK_SIZE = 8 // DES block size in bytes
 
-    fun encrypt(text: String, keyStr: String): String {
-        validateKey(keyStr)
-        val key = createKey(keyStr)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.ENCRYPT_MODE, key)
-        val encryptedBytes = cipher.doFinal(text.toByteArray())
-        return Base64.encodeToString(encryptedBytes, Base64.NO_WRAP)
-    }
-
-    fun decrypt(encryptedText: String, keyStr: String): String {
-        validateKey(keyStr)
-        val key = createKey(keyStr)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, key)
-        val decryptedBytes = cipher.doFinal(Base64.decode(encryptedText, Base64.NO_WRAP))
-        return String(decryptedBytes)
-    }
-
-    fun encrypt(bytes: ByteArray, keyStr: String): ByteArray {
-        validateKey(keyStr)
-        val key = createKey(keyStr)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.ENCRYPT_MODE, key)
-
-        // Calculate checksum of original data
-        val checksum = calculateChecksum(bytes)
-        
-        // Encrypt the data
-        val encryptedBytes = cipher.doFinal(bytes)
-        
-        // Combine checksum with encrypted data
-        return checksum + encryptedBytes
-    }
-
-    fun decrypt(encryptedBytes: ByteArray, keyStr: String): ByteArray {
-        validateKey(keyStr)
-        if (encryptedBytes.size <= 16) { // 16 bytes = checksum size
-            throw IllegalArgumentException("Encrypted data is too short")
-        }
-
-        // Extract checksum and encrypted data
-        val storedChecksum = encryptedBytes.slice(0..15).toByteArray()
-        val actualEncryptedData = encryptedBytes.slice(16 until encryptedBytes.size).toByteArray()
-
-        // Decrypt the data
-        val key = createKey(keyStr)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, key)
-        
+    /**
+     * Encrypts the given bytes using DES algorithm
+     * @param plainBytes Bytes to be encrypted
+     * @param secretKey Key used for encryption (must be 8 bytes)
+     * @return Encrypted bytes
+     * @throws Exception if encryption fails
+     */
+    fun encrypt(plainBytes: ByteArray, secretKey: ByteArray): ByteArray {
         try {
-            val decryptedBytes = cipher.doFinal(actualEncryptedData)
-            
-            // Verify checksum
-            val calculatedChecksum = calculateChecksum(decryptedBytes)
-            if (!storedChecksum.contentEquals(calculatedChecksum)) {
-                throw IllegalArgumentException("Data integrity check failed - the file may be corrupted or the key may be incorrect")
-            }
-            
-            return decryptedBytes
+            val key = createSecretKey(secretKey)
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+
+            return cipher.doFinal(plainBytes)
         } catch (e: Exception) {
-            throw IllegalArgumentException("Failed to decrypt data: ${e.message ?: "Unknown error"}")
+            throw Exception("Encryption failed: ${e.message}", e)
         }
     }
 
-    private fun validateKey(keyStr: String) {
-        if (keyStr.length != 8) {
-            throw IllegalArgumentException("DES key must be exactly 8 characters long")
+    /**
+     * Decrypts the given encrypted bytes using DES algorithm
+     * @param encryptedBytes Encrypted bytes
+     * @param secretKey Key used for decryption (must be 8 bytes)
+     * @return Decrypted bytes
+     * @throws Exception if decryption fails
+     */
+    fun decrypt(encryptedBytes: ByteArray, secretKey: ByteArray): ByteArray {
+        try {
+            val key = createSecretKey(secretKey)
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(Cipher.DECRYPT_MODE, key)
+
+            return cipher.doFinal(encryptedBytes)
+        } catch (e: Exception) {
+            throw Exception("Decryption failed: ${e.message}", e)
         }
     }
 
-    private fun createKey(keyStr: String): SecretKey {
-        return SecretKeySpec(keyStr.toByteArray(), ALGORITHM)
+    /**
+     * Creates a SecretKey from the given key bytes
+     * @param keyBytes Key bytes (must be 8 bytes)
+     * @return SecretKey instance
+     * @throws IllegalArgumentException if key length is invalid
+     */
+    private fun createSecretKey(keyBytes: ByteArray): SecretKey {
+        require(keyBytes.size == 8) { "Key must be exactly 8 bytes long" }
+        return SecretKeySpec(keyBytes, ALGORITHM)
     }
-
-    private fun calculateChecksum(data: ByteArray): ByteArray {
-        val md = MessageDigest.getInstance("MD5")
-        return md.digest(data)
-    }
-} 
+}
