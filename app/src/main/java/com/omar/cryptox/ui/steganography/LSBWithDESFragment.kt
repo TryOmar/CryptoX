@@ -124,10 +124,10 @@ class LSBWithDESFragment : Fragment() {
 
         try {
             // First encrypt the text using DES
-            val encryptedText = DESHandler.encrypt(text, key)
+            val encryptedText = DESHandler.encrypt(text.toByteArray(), key.toByteArray())
             
             // Then hide the encrypted text in the image
-            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, encryptedText.toByteArray())
+            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, encryptedText)
             hideImageBitmap = resultBitmap
             binding.ivPreviewHide.setImageBitmap(resultBitmap)
             binding.layoutResultButtons.visibility = View.VISIBLE
@@ -165,12 +165,11 @@ class LSBWithDESFragment : Fragment() {
         try {
             // First extract the encrypted text from the image
             val extractedBytes = LSBEncoder.decode(bitmap)
-            val encryptedText = String(extractedBytes)
             
             // Then decrypt the text using DES
-            val decryptedText = DESHandler.decrypt(encryptedText, key)
+            val decryptedBytes = DESHandler.decrypt(extractedBytes, key.toByteArray())
             
-            binding.etExtractedText.setText(decryptedText)
+            binding.etExtractedText.setText(String(decryptedBytes))
             showMessage(getString(R.string.success_data_extracted))
         } catch (e: Exception) {
             showError(e.message ?: getString(R.string.error_invalid_image))

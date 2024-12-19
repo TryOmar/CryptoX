@@ -201,7 +201,7 @@ class LSBFilesWithDESFragment : Fragment() {
             val metadataBytes = metadata.toByteArray()
 
             // Encrypt the file bytes using DES
-            val encryptedBytes = DESHandler.encrypt(fileBytes, key)
+            val encryptedBytes = DESHandler.encrypt(fileBytes, key.toByteArray())
             
             // Format: [metadata_length (8 bytes)][metadata][encrypted_content]
             val metadataLengthBytes = metadataBytes.size.toString().padStart(8, '0').toByteArray()
@@ -282,7 +282,7 @@ class LSBFilesWithDESFragment : Fragment() {
             
             try {
                 // Decrypt the file content
-                val decryptedBytes = DESHandler.decrypt(encryptedBytes, key)
+                val decryptedBytes = DESHandler.decrypt(encryptedBytes, key.toByteArray())
                 
                 // Verify decrypted size matches original
                 if (decryptedBytes.size != originalFileSize) {
