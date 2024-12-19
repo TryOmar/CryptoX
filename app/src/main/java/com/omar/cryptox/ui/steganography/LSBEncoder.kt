@@ -4,17 +4,21 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import kotlin.math.log10
 import kotlin.math.pow
+
 object LSBEncoder {
+    private const val LENGTH_BYTES = 4 // Use 4 bytes to store length (supports up to 2^32 bytes)
+
     fun encode(bitmap: Bitmap, bytes: ByteArray): Pair<Bitmap, Double> {
-        // Add null character as a terminator
-        val dataWithTerminator = bytes + 0.toByte()
+        // Convert length to bytes and prepend to data
+        val lengthBytes = bytes.size.toByteArray()
+        val dataWithLength = lengthBytes + bytes
 
         // Convert bytes to bits
-        val bits = dataWithTerminator.flatMap { byte ->
+        val bits = dataWithLength.flatMap { byte ->
             (7 downTo 0).map { (byte.toInt() shr it) and 1 }
         }
 
-        // Check if image has enough capacity (now considering all 8 bits per channel)
+        // Check if image has enough capacity
         val maxBits = bitmap.width * bitmap.height * 3 * 8 // 3 channels (RGB) * 8 bits per channel
         require(bits.size <= maxBits) { "Image is too small to hide this data" }
 
@@ -28,16 +32,19 @@ object LSBEncoder {
             for (y in 0 until bitmap.height) {
                 for (x in 0 until bitmap.width) {
                     if (bitIndex >= bits.size) break
-
                     val pixel = bitmap.getPixel(x, y)
                     val originalRed = Color.red(pixel)
                     val originalGreen = Color.green(pixel)
                     val originalBlue = Color.blue(pixel)
 
-                    // Modify each channel bit by bit
-                    val newRed = if (bitIndex < bits.size) (originalRed and (1 shl bitPos).inv()) or (bits[bitIndex++] shl bitPos) else originalRed
-                    val newGreen = if (bitIndex < bits.size) (originalGreen and (1 shl bitPos).inv()) or (bits[bitIndex++] shl bitPos) else originalGreen
-                    val newBlue = if (bitIndex < bits.size) (originalBlue and (1 shl bitPos).inv()) or (bits[bitIndex++] shl bitPos) else originalBlue
+                    // Local function using enclosing scope variables (bitPos, bits, bitIndex)
+                    fun embed(channel: Int) = if (bitIndex < bits.size)
+                        (channel and (1 shl bitPos).inv()) or (bits[bitIndex++] shl bitPos)
+                    else channel
+
+                    val newRed = embed(originalRed)
+                    val newGreen = embed(originalGreen)
+                    val newBlue = embed(originalBlue)
 
                     // Update MSE
                     mse += (originalRed - newRed).toDouble().pow(2)
@@ -62,8 +69,10 @@ object LSBEncoder {
     fun decode(bitmap: Bitmap): ByteArray {
         val bits = mutableListOf<Int>()
         val decodedBytes = mutableListOf<Byte>()
+        var length: Int? = null
+        var bytesRead = 0
 
-        outer@ for (y in 0 until bitmap.height) {
+        for (y in 0 until bitmap.height) {
             for (x in 0 until bitmap.width) {
                 val pixel = bitmap.getPixel(x, y)
                 bits.add(Color.red(pixel) and 1)
@@ -74,10 +83,32 @@ object LSBEncoder {
                     val byte = bits.take(8).fold(0) { acc, bit -> (acc shl 1) or bit }.toByte()
                     bits.subList(0, 8).clear()
                     decodedBytes.add(byte)
-                    if (byte == 0.toByte()) return decodedBytes.toByteArray()
+                    bytesRead++
+
+                    // First read the length (stored in first 4 bytes)
+                    if (bytesRead == LENGTH_BYTES) {
+                        length = decodedBytes.toByteArray().toInt()
+                        decodedBytes.clear() // Clear the length bytes
+                    } else if (length != null && decodedBytes.size == length) {
+                        return decodedBytes.toByteArray()
+                    }
                 }
             }
         }
+
         return decodedBytes.toByteArray()
+    }
+
+    // Extension function to convert Int to ByteArray
+    private fun Int.toByteArray(): ByteArray = ByteArray(LENGTH_BYTES) { i ->
+        (this shr (8 * (LENGTH_BYTES - 1 - i))).toByte()
+    }
+
+    // Extension function to convert ByteArray to Int
+    private fun ByteArray.toInt(): Int {
+        require(size == LENGTH_BYTES) { "ByteArray must have exactly $LENGTH_BYTES bytes" }
+        return (0 until LENGTH_BYTES).fold(0) { acc, i ->
+            (acc shl 8) or (this[i].toInt() and 0xFF)
+        }
     }
 }
