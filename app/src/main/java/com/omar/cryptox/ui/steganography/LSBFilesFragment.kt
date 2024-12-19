@@ -19,6 +19,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentLsbFilesBinding
 import java.io.*
+import kotlin.math.ln
+import kotlin.math.pow
 
 class LSBFilesFragment : Fragment() {
     private var _binding: FragmentLsbFilesBinding? = null
@@ -36,6 +38,7 @@ class LSBFilesFragment : Fragment() {
         uri?.let {
             hideImageBitmap = loadBitmapFromUri(it)
             binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
+            binding.layoutImageInfo.visibility = View.VISIBLE
         }
     }
 
@@ -45,6 +48,7 @@ class LSBFilesFragment : Fragment() {
         uri?.let {
             extractImageBitmap = loadBitmapFromUri(it)
             binding.ivPreviewExtract.setImageBitmap(extractImageBitmap)
+            binding.layoutImageInfoExtract.visibility = View.VISIBLE
         }
     }
 
@@ -85,6 +89,8 @@ class LSBFilesFragment : Fragment() {
             btnExtractFile.setOnClickListener { extractFile() }
             btnDownloadFile.setOnClickListener { downloadExtractedFile() }
             btnPsnrInfo.setOnClickListener { showPsnrInfoDialog() }
+            btnImageInfo.setOnClickListener { showImageInfoDialog() }
+            btnImageInfoExtract.setOnClickListener { showImageInfoDialogExtract() }
         }
     }
 
@@ -162,8 +168,8 @@ class LSBFilesFragment : Fragment() {
                 ?: throw IOException("Failed to read file")
 
             // Check if file is too large
-            val maxBytes = (bitmap.width * bitmap.height * 3) / 8 // Each pixel can store 3 bits
-            if (fileBytes.size > maxBytes - 1024) { // Reserve 1KB for metadata
+            val maxBytes = calculateMaxTextLength(8) // Each pixel can store 8 bits
+            if (fileBytes.size + 1024 > maxBytes) { // Reserve 1KB for metadata
                 showError(getString(R.string.error_file_too_large))
                 return
             }
@@ -394,6 +400,89 @@ class LSBFilesFragment : Fragment() {
             .create()
         
         dialog.show()
+    }
+
+    private fun showImageInfoDialog() {
+        val bitmap = hideImageBitmap ?: run {
+            showError(getString(R.string.error_no_image))
+            return
+        }
+        val imageInfo = buildString {
+            // Image Metadata
+            appendLine(getString(R.string.image_dimensions, bitmap.width, bitmap.height))
+            appendLine(getString(R.string.color_depth, "24-bit (RGB)"))
+            appendLine(getString(R.string.file_format, "PNG"))
+            
+            val imageSizeBytes = bitmap.byteCount
+            appendLine(getString(R.string.image_size, formatSize(imageSizeBytes.toLong())))
+            appendLine() // Empty line for separation
+            
+            // LSB Capacity Information
+            appendLine("LSB Capacity:")
+            for (lsbBits in 1..8) {
+                val maxBytes = calculateMaxTextLength(lsbBits)
+                val formattedLength = formatNumber(maxBytes)
+                val formattedSize = formatSize(maxBytes.toLong())
+                appendLine(getString(R.string.lsb_capacity, lsbBits, formattedLength, formattedSize))
+            }
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.image_info))
+            .setMessage(imageInfo)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun showImageInfoDialogExtract() {
+        val bitmap = extractImageBitmap ?: run {
+            showError(getString(R.string.error_no_image))
+            return
+        }
+        val imageInfo = buildString {
+            // Image Metadata
+            appendLine(getString(R.string.image_dimensions, bitmap.width, bitmap.height))
+            appendLine(getString(R.string.color_depth, "24-bit (RGB)"))
+            appendLine(getString(R.string.file_format, "PNG"))
+            
+            val imageSizeBytes = bitmap.byteCount
+            appendLine(getString(R.string.image_size, formatSize(imageSizeBytes.toLong())))
+            appendLine() // Empty line for separation
+            
+            // LSB Capacity Information
+            appendLine("LSB Capacity:")
+            for (lsbBits in 1..8) {
+                val maxBytes = calculateMaxTextLengthExtract(lsbBits)
+                val formattedLength = formatNumber(maxBytes)
+                val formattedSize = formatSize(maxBytes.toLong())
+                appendLine(getString(R.string.lsb_capacity, lsbBits, formattedLength, formattedSize))
+            }
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.image_info))
+            .setMessage(imageInfo)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun formatSize(bytes: Long): String {
+        if (bytes < 1024) return "$bytes B"
+        val exp = (ln(bytes.toDouble()) / ln(1024.0)).toInt()
+        val prefix = "KMGTPE"[exp - 1]
+        return String.format("%.1f %sB", bytes / 1024.0.pow(exp.toDouble()), prefix)
+    }
+
+    private fun formatNumber(number: Int): String {
+        return String.format("%,d", number)
+    }
+
+    private fun calculateMaxTextLength(lsbBits: Int): Int {
+        val bitmap = hideImageBitmap ?: return 0
+        return (bitmap.width * bitmap.height * 3 * lsbBits) / 8
+    }
+
+    private fun calculateMaxTextLengthExtract(lsbBits: Int): Int {
+        val bitmap = extractImageBitmap ?: return 0
+        return (bitmap.width * bitmap.height * 3 * lsbBits) / 8
     }
 
     override fun onDestroyView() {

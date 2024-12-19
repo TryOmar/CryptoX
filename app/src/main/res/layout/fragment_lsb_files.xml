@@ -45,6 +45,34 @@
                     android:background="@drawable/image_placeholder_background"
                     android:scaleType="centerInside" />
 
+                <!-- Image Info Section -->
+                <LinearLayout
+                    android:id="@+id/layoutImageInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp"
+                    android:visibility="gone">
+
+                    <ImageButton
+                        android:id="@+id/btnImageInfo"
+                        style="@style/Widget.Material3.Button.IconButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/image_info"
+                        android:src="@drawable/ic_info"
+                        android:padding="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/image_info_hint"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorPrimary" />
+
+                </LinearLayout>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUploadImage"
                     style="@style/Widget.Material3.Button.OutlinedButton"
@@ -205,6 +233,34 @@
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/image_placeholder_background"
                     android:scaleType="centerInside" />
+
+                <!-- Image Info Section -->
+                <LinearLayout
+                    android:id="@+id/layoutImageInfoExtract"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp"
+                    android:visibility="gone">
+
+                    <ImageButton
+                        android:id="@+id/btnImageInfoExtract"
+                        style="@style/Widget.Material3.Button.IconButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/image_info"
+                        android:src="@drawable/ic_info"
+                        android:padding="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/image_info_hint"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorPrimary" />
+
+                </LinearLayout>
 
                 <!-- Upload and Extract Buttons -->
                 <LinearLayout
