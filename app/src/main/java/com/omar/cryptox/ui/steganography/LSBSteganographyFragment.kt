@@ -21,6 +21,8 @@ import com.omar.cryptox.databinding.FragmentLsbSteganographyBinding
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import kotlin.math.ln
+import kotlin.math.pow
 
 class LSBSteganographyFragment : Fragment() {
     private var _binding: FragmentLsbSteganographyBinding? = null
@@ -34,6 +36,7 @@ class LSBSteganographyFragment : Fragment() {
         uri?.let {
             hideImageBitmap = loadBitmapFromUri(it)
             binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
+            binding.layoutImageInfo.visibility = View.VISIBLE
         }
     }
 
@@ -70,6 +73,8 @@ class LSBSteganographyFragment : Fragment() {
             btnUploadImageExtract.setOnClickListener { pickImageForExtracting() }
             btnExtractData.setOnClickListener { extractData() }
             btnPsnrInfo.setOnClickListener { showPsnrInfoDialog() }
+
+            btnImageInfo.setOnClickListener { showImageInfoDialog() }
         }
     }
 
@@ -102,8 +107,15 @@ class LSBSteganographyFragment : Fragment() {
             return
         }
 
+        val maxBytesAtFullCapacity = calculateMaxTextLength(8) // Calculate max capacity at 8 bits
+        
+        if (text.toByteArray().size > maxBytesAtFullCapacity) {
+            showError("Text size (${formatSize(text.toByteArray().size.toLong())}) exceeds maximum image capacity (${formatSize(maxBytesAtFullCapacity.toLong())})")
+            return
+        }
+
         try {
-            // Convert text to bytes and hide in image
+            // Convert text to bytes and hide in image using selected LSB bits
             val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, text.toByteArray())
             hideImageBitmap = resultBitmap
             binding.ivPreviewHide.setImageBitmap(resultBitmap)
@@ -231,6 +243,55 @@ class LSBSteganographyFragment : Fragment() {
             .create()
         
         dialog.show()
+    }
+
+    private fun showImageInfoDialog() {
+        val bitmap = hideImageBitmap ?: run {
+            showError(getString(R.string.error_no_image))
+            return
+        }
+
+        val imageInfo = buildString {
+            // Image Metadata
+            appendLine(getString(R.string.image_dimensions, bitmap.width, bitmap.height))
+            appendLine(getString(R.string.color_depth, "24-bit (RGB)"))
+            appendLine(getString(R.string.file_format, "PNG"))
+            
+            val imageSizeBytes = bitmap.byteCount
+            appendLine(getString(R.string.image_size, formatSize(imageSizeBytes.toLong())))
+            appendLine() // Empty line for separation
+
+            // LSB Capacity Information
+            appendLine("LSB Capacity:")
+            for (lsbBits in 1..8) {
+                val maxBytes = calculateMaxTextLength(lsbBits)
+                val formattedLength = formatNumber(maxBytes)
+                val formattedSize = formatSize(maxBytes.toLong())
+                appendLine(getString(R.string.lsb_capacity, lsbBits, formattedLength, formattedSize))
+            }
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.image_info))
+            .setMessage(imageInfo)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun formatSize(bytes: Long): String {
+        if (bytes < 1024) return "$bytes B"
+        val exp = (ln(bytes.toDouble()) / ln(1024.0)).toInt()
+        val prefix = "KMGTPE"[exp - 1]
+        return String.format("%.1f %sB", bytes / 1024.0.pow(exp.toDouble()), prefix)
+    }
+
+    private fun formatNumber(number: Int): String {
+        return String.format("%,d", number)
+    }
+
+    private fun calculateMaxTextLength(lsbBits: Int): Int {
+        val bitmap = hideImageBitmap ?: return 0
+        return (bitmap.width * bitmap.height * 3 *  lsbBits) / 8
     }
 
     override fun onDestroyView() {

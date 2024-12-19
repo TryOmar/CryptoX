@@ -217,4 +217,12 @@
     <string name="host_image">Host Image</string>
     <string name="file_to_hide">File to Hide</string>
     <string name="extracted_file">Extracted File</string>
+    <!-- Image Information -->
+    <string name="image_info">Image Information</string>
+    <string name="image_info_hint">Click for image information</string>
+    <string name="image_dimensions">Image Dimensions: %1$d x %2$d pixels</string>
+    <string name="image_size">Image Size: %s</string>
+    <string name="color_depth">Color Depth: %s</string>
+    <string name="file_format">File Format: %s</string>
+    <string name="lsb_capacity">%d LSB: Max text length = %s (%s)</string>
 </resources>

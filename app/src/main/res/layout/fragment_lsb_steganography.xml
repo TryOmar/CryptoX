@@ -36,10 +36,38 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:layout_marginTop="16dp"
-            android:contentDescription="@string/preview"
-            android:scaleType="centerCrop"
             android:background="@drawable/image_placeholder_background"
+            android:scaleType="centerInside"
             app:layout_constraintTop_toBottomOf="@id/btnUploadImage" />
+
+        <!-- Image Info Section -->
+        <LinearLayout
+            android:id="@+id/layoutImageInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/ivPreviewHide"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageButton
+                android:id="@+id/btnImageInfo"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/image_info"
+                android:src="@drawable/ic_info"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/image_info_hint"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilHideText"
@@ -47,7 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:hint="@string/enter_text_to_hide"
-            app:layout_constraintTop_toBottomOf="@id/ivPreviewHide">
+            app:layout_constraintTop_toBottomOf="@id/layoutImageInfo">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etHideText"
@@ -96,7 +124,7 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 tools:text="PSNR: 45.32 dB" />
 
-            <com.google.android.material.button.MaterialButton
+            <ImageButton
                 android:id="@+id/btnPsnrInfo"
                 style="?attr/materialIconButtonStyle"
                 android:layout_width="48dp"
@@ -166,9 +194,9 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:layout_marginTop="16dp"
-            android:contentDescription="@string/preview"
-            android:scaleType="centerCrop"
             android:background="@drawable/image_placeholder_background"
+            android:contentDescription="@string/preview"
+            android:scaleType="centerInside"
             app:layout_constraintTop_toBottomOf="@id/btnUploadImageExtract" />
 
         <com.google.android.material.button.MaterialButton
