@@ -23,6 +23,8 @@ import com.omar.cryptox.utils.DESHandler
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import kotlin.math.ln
+import kotlin.math.pow
 
 class LSBWithDESFragment : Fragment() {
     private var _binding: FragmentLsbWithDesBinding? = null
@@ -36,6 +38,7 @@ class LSBWithDESFragment : Fragment() {
         uri?.let {
             hideImageBitmap = loadBitmapFromUri(it)
             binding.ivPreviewHide.setImageBitmap(hideImageBitmap)
+            binding.layoutImageInfo.visibility = View.VISIBLE
         }
     }
 
@@ -64,15 +67,16 @@ class LSBWithDESFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        with(binding) {
-            btnUploadImage.setOnClickListener { pickImageForHiding() }
+        binding.apply {
+            btnUploadImage.setOnClickListener { pickImageHideLauncher.launch("image/*") }
+            btnUploadImageExtract.setOnClickListener { pickImageExtractLauncher.launch("image/*") }
             btnHideData.setOnClickListener { hideData() }
+            btnExtractData.setOnClickListener { extractData() }
+            btnGenerateKey.setOnClickListener { generateKey() }
             btnSave.setOnClickListener { saveImage() }
             btnShare.setOnClickListener { shareImage() }
-            btnUploadImageExtract.setOnClickListener { pickImageForExtracting() }
-            btnExtractData.setOnClickListener { extractData() }
-            btnPsnrInfo.setOnClickListener { showPsnrInfoDialog() }
-            btnGenerateKey.setOnClickListener { generateKey() }
+            btnPsnrInfo.setOnClickListener { showPSNRInfoDialog() }
+            btnImageInfo.setOnClickListener { showImageInfoDialog() }
         }
     }
 
@@ -121,6 +125,7 @@ class LSBWithDESFragment : Fragment() {
             showError(getString(R.string.des_error_key_length))
             return
         }
+
 
         try {
             // First encrypt the text using DES
@@ -254,18 +259,65 @@ class LSBWithDESFragment : Fragment() {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
     }
 
-    private fun showPsnrInfoDialog() {
-        val dialog = MaterialAlertDialogBuilder(requireContext())
+    private fun showPSNRInfoDialog() {
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(getString(R.string.lsb_des_psnr_info))
-            .setMessage(
-                getString(R.string.lsb_des_psnr_definition) + "\n\n" +
-                getString(R.string.lsb_des_psnr_calculation) + "\n\n" +
-                getString(R.string.lsb_des_psnr_good_values)
-            )
+            .setMessage(buildString {
+                appendLine(getString(R.string.lsb_des_psnr_definition))
+                appendLine()
+                appendLine(getString(R.string.lsb_des_psnr_calculation))
+                appendLine()
+                appendLine(getString(R.string.lsb_des_psnr_good_values))
+            })
             .setPositiveButton("OK", null)
-            .create()
-        
-        dialog.show()
+            .show()
+    }
+
+    private fun showImageInfoDialog() {
+        val bitmap = hideImageBitmap ?: run {
+            showError(getString(R.string.error_no_image))
+            return
+        }
+        val imageInfo = buildString {
+            // Image Metadata
+            appendLine(getString(R.string.image_dimensions, bitmap.width, bitmap.height))
+            appendLine(getString(R.string.color_depth, "24-bit (RGB)"))
+            appendLine(getString(R.string.file_format, "PNG"))
+            
+            val imageSizeBytes = bitmap.byteCount
+            appendLine(getString(R.string.image_size, formatSize(imageSizeBytes.toLong())))
+            appendLine() // Empty line for separation
+            
+            // LSB Capacity Information
+            appendLine("LSB Capacity:")
+            for (lsbBits in 1..8) {
+                val maxBytes = calculateMaxTextLength(lsbBits)
+                val formattedLength = formatNumber(maxBytes)
+                val formattedSize = formatSize(maxBytes.toLong())
+                appendLine(getString(R.string.lsb_capacity, lsbBits, formattedLength, formattedSize))
+            }
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.image_info))
+            .setMessage(imageInfo)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun formatSize(bytes: Long): String {
+        if (bytes < 1024) return "$bytes B"
+        val exp = (ln(bytes.toDouble()) / ln(1024.0)).toInt()
+        val prefix = "KMGTPE"[exp - 1]
+        return String.format("%.1f %sB", bytes / 1024.0.pow(exp.toDouble()), prefix)
+    }
+
+    private fun formatNumber(number: Int): String {
+        return String.format("%,d", number)
+    }
+
+    private fun calculateMaxTextLength(lsbBits: Int): Int {
+        val bitmap = hideImageBitmap ?: return 0
+        return (bitmap.width * bitmap.height * 3 * lsbBits) / 8
     }
 
     override fun onDestroyView() {
