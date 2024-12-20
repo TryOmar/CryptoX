@@ -36,6 +36,10 @@ class GeneratorsFragment : Fragment() {
         binding.btnPasswordGenerator.setOnClickListener {
             findNavController().navigate(R.id.action_generatorsFragment_to_passwordGeneratorFragment)
         }
+
+        binding.btnTextGenerator.setOnClickListener {
+            findNavController().navigate(R.id.action_generatorsFragment_to_textGeneratorFragment)
+        }
     }
 
     override fun onDestroyView() {

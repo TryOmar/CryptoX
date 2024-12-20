@@ -110,7 +110,7 @@
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
             app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintEnd_toStartOf="@+id/btnCustomGenerator"
+            app:layout_constraintEnd_toStartOf="@+id/btnTextGenerator"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnNumberGenerator">
 
@@ -141,7 +141,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btnCustomGenerator"
+            android:id="@+id/btnTextGenerator"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginStart="8dp"
@@ -163,14 +163,14 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_manage"
+                    android:src="@drawable/baseline_text_fields_24"
                     app:tint="?android:attr/textColorPrimary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Custom Generator"
+                    android:text="Text Generator"
                     android:textAlignment="center"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp"
