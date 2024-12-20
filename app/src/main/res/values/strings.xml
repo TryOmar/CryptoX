@@ -251,4 +251,13 @@
     <string name="error_invalid_range">Invalid range! Maximum value must be greater than minimum value.</string>
     <string name="error_invalid_count">Please enter a valid number count (1-1000).</string>
     <string name="error_invalid_decimal_places">Please enter valid decimal places (0-10).</string>
+    <!-- Name Generator -->
+    <string name="gender">Gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="name_count">How many names to generate? (1-5)</string>
+    <string name="generate_names">Generate Names</string>
+    <string name="generated_name">Generated Names</string>
+    <string name="name_copied">Names copied to clipboard</string>
+    <string name="error_invalid_name_count">Please enter a valid number of names (1-5)</string>
 </resources>
