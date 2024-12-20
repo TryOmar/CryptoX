@@ -67,8 +67,8 @@ class NameGeneratorFragment : Fragment() {
                 val isMale = rbMale.isChecked
 
                 // Validate length
-                if (length < 2 || length > 4) {
-                    showError("Please enter a name length between 2 and 4")
+                if (length < 1 || length > 5) {
+                    showError("Please enter a name length between 1 and 5")
                     return
                 }
 
