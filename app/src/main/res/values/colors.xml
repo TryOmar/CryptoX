@@ -38,4 +38,7 @@
 
     <!-- Splash Screen Colors -->
     <color name="splash_background">@color/black</color>
+
+    <color name="gradient_start">#FFFFFF</color>
+    <color name="gradient_end">#26FFFFFF</color>
 </resources>
