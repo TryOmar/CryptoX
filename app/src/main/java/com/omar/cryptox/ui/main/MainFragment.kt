@@ -32,6 +32,7 @@ class MainFragment : Fragment() {
             btnCryptography.setOnClickListener { navigateToCryptography() }
             btnSteganography.setOnClickListener { navigateToSteganography() }
             btnGenerators.setOnClickListener { navigateToGenerators() }
+            btnTrivia.setOnClickListener { navigateToTrivia() }
             btnSettings.setOnClickListener { navigateToSettings() }
         }
     }
@@ -46,6 +47,10 @@ class MainFragment : Fragment() {
 
     private fun navigateToGenerators() {
         findNavController().navigate(R.id.action_main_to_generators)
+    }
+
+    private fun navigateToTrivia() {
+        findNavController().navigate(R.id.action_main_to_trivia)
     }
 
     private fun navigateToSettings() {

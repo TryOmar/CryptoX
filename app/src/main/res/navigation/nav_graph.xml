@@ -24,6 +24,10 @@
             app:destination="@id/generatorsFragment" />
             
         <action
+            android:id="@+id/action_main_to_trivia"
+            app:destination="@id/triviaFragment" />
+            
+        <action
             android:id="@+id/action_main_to_settings"
             app:destination="@id/settingsFragment" />
     </fragment>
@@ -258,5 +262,30 @@
         android:name="com.omar.cryptox.ui.generators.TextGeneratorFragment"
         android:label="@string/text_generator"
         tools:layout="@layout/fragment_text_generator" />
+
+    <fragment
+        android:id="@+id/triviaFragment"
+        android:name="com.omar.cryptox.ui.trivia.TriviaFragment"
+        android:label="Trivia"
+        tools:layout="@layout/fragment_trivia">
+        <action
+            android:id="@+id/action_triviaFragment_to_factsFragment"
+            app:destination="@id/factsFragment" />
+        <action
+            android:id="@+id/action_triviaFragment_to_mcqFragment"
+            app:destination="@id/mcqFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/factsFragment"
+        android:name="com.omar.cryptox.ui.trivia.FactsFragment"
+        android:label="Facts"
+        tools:layout="@layout/fragment_facts" />
+
+    <fragment
+        android:id="@+id/mcqFragment"
+        android:name="com.omar.cryptox.ui.trivia.MCQFragment"
+        android:label="MCQ"
+        tools:layout="@layout/fragment_mcq" />
 
 </navigation> 
