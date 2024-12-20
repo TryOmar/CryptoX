@@ -9,4 +9,9 @@
         <item name="backgroundTint">#101010</item>
         <item name="android:textColor">#FFFFFFFF</item>
     </style>
+
+    <style name="Widget.App.Button.LSB" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="iconTint">?attr/colorOnSurface</item>
+    </style>
 </resources>

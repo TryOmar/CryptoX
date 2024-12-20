@@ -75,7 +75,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUploadImage"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.App.Button.LSB"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
@@ -92,7 +92,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectFile"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.App.Button.LSB"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
@@ -183,7 +183,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSave"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.App.Button.LSB"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -193,7 +193,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnShare"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.App.Button.LSB"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -270,7 +270,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnUploadImageExtract"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.App.Button.LSB"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
@@ -309,6 +309,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnDownloadFile"
+                        style="@style/Widget.App.Button.LSB"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
