@@ -12,19 +12,21 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSimpleTransposition"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/simple_transposition"
-            android:layout_marginTop="16dp"
+            style="@style/Widget.App.Button.Themed"
+            android:layout_marginTop="32dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRailFence"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/rail_fence"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -32,9 +34,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRowColumn"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/row_column"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -3,37 +3,39 @@
     <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray_header_dark">#FF1A1A1A</color>
+    <color name="gray_header_light">#FFF0F0F0</color>
 
     <!-- Light Theme Colors -->
-    <color name="md_theme_light_background">#FFFFFF</color>
-    <color name="md_theme_light_surface">#F5F5F5</color>
-    <color name="md_theme_light_primary">#6200EE</color>
-    <color name="md_theme_light_primaryVariant">#3700B3</color>
-    <color name="md_theme_light_secondary">#03DAC6</color>
-    <color name="md_theme_light_secondaryVariant">#018786</color>
-    <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_onSecondary">#000000</color>
-    <color name="md_theme_light_onBackground">#000000</color>
-    <color name="md_theme_light_onSurface">#333333</color>
-    <color name="md_theme_light_onSurfaceVariant">#757575</color>
-    <color name="md_theme_light_error">#B00020</color>
-    <color name="md_theme_light_disabled">#E0E0E0</color>
+    <color name="md_theme_light_background">@color/white</color>
+    <color name="md_theme_light_surface">@color/gray_header_light</color>
+    <color name="md_theme_light_primary">@color/black</color>
+    <color name="md_theme_light_primaryVariant">@color/black</color>
+    <color name="md_theme_light_secondary">@color/black</color>
+    <color name="md_theme_light_secondaryVariant">@color/black</color>
+    <color name="md_theme_light_onPrimary">@color/white</color>
+    <color name="md_theme_light_onSecondary">@color/white</color>
+    <color name="md_theme_light_onBackground">@color/black</color>
+    <color name="md_theme_light_onSurface">@color/black</color>
+    <color name="md_theme_light_onSurfaceVariant">@color/black</color>
+    <color name="md_theme_light_error">#FF000000</color>
+    <color name="md_theme_light_disabled">@color/black</color>
 
     <!-- Dark Theme Colors -->
-    <color name="md_theme_dark_background">#121212</color>
-    <color name="md_theme_dark_surface">#1E1E1E</color>
-    <color name="md_theme_dark_primary">#BB86FC</color>
-    <color name="md_theme_dark_primaryVariant">#3700B3</color>
-    <color name="md_theme_dark_secondary">#03DAC6</color>
-    <color name="md_theme_dark_secondaryVariant">#03DAC6</color>
-    <color name="md_theme_dark_onPrimary">#000000</color>
-    <color name="md_theme_dark_onSecondary">#000000</color>
-    <color name="md_theme_dark_onBackground">#FFFFFF</color>
-    <color name="md_theme_dark_onSurface">#E0E0E0</color>
-    <color name="md_theme_dark_onSurfaceVariant">#B0B0B0</color>
-    <color name="md_theme_dark_error">#CF6679</color>
-    <color name="md_theme_dark_disabled">#3A3A3A</color>
+    <color name="md_theme_dark_background">@color/black</color>
+    <color name="md_theme_dark_surface">@color/gray_header_dark</color>
+    <color name="md_theme_dark_primary">@color/black</color>
+    <color name="md_theme_dark_primaryVariant">@color/black</color>
+    <color name="md_theme_dark_secondary">@color/black</color>
+    <color name="md_theme_dark_secondaryVariant">@color/black</color>
+    <color name="md_theme_dark_onPrimary">@color/white</color>
+    <color name="md_theme_dark_onSecondary">@color/white</color>
+    <color name="md_theme_dark_onBackground">@color/white</color>
+    <color name="md_theme_dark_onSurface">@color/white</color>
+    <color name="md_theme_dark_onSurfaceVariant">@color/white</color>
+    <color name="md_theme_dark_error">@color/black</color>
+    <color name="md_theme_dark_disabled">@color/black</color>
 
     <!-- Splash Screen Colors -->
-    <color name="splash_background">#1A237E</color>
+    <color name="splash_background">@color/black</color>
 </resources>

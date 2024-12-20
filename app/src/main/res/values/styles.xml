@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.App.Button.Themed" parent="Widget.Material3.Button">
+        <item name="backgroundTint">#FF000000</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+</resources> 

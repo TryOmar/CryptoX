@@ -13,19 +13,21 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSimpleSubstitution"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/simple_substitution"
-            android:layout_marginTop="16dp"
+            style="@style/Widget.App.Button.Themed"
+            android:layout_marginTop="32dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCaesarCipher"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/caesar_cipher"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -33,9 +35,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMonoalphabetic"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/monoalphabetic_cipher"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -43,9 +46,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPolyalphabetic"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/polyalphabetic_cipher"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -53,9 +57,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOneTimePad"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/one_time_pad"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -63,9 +68,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBinaryOneTimePad"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/binary_one_time_pad_title"
+            android:text="@string/binary_one_time_pad"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -73,9 +79,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHillCipher"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/hill_cipher"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -83,9 +90,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDES"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/des_title"
+            android:text="@string/des"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

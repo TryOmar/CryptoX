@@ -13,9 +13,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLSB"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/lsb_steganography"
+            android:text="@string/lsb"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="32dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -23,9 +24,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLSBWithDES"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/lsb_with_des"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -33,9 +35,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLSBFiles"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/lsb_files"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -43,9 +46,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLSBFilesWithDES"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/lsb_files_with_des"
+            style="@style/Widget.App.Button.Themed"
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.App.Button.Themed" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">#FF000000</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="strokeColor">#FFFFFFFF</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+</resources> 

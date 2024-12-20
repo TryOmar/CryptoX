@@ -8,9 +8,10 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSubstitutionCiphers"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/substitution_ciphers"
+        style="@style/Widget.App.Button.Themed"
         android:layout_marginTop="32dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,9 +19,10 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnTranspositionCiphers"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/transposition_ciphers"
+        style="@style/Widget.App.Button.Themed"
         android:layout_marginTop="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
