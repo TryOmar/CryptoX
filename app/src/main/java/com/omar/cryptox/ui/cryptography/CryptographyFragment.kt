@@ -28,11 +28,11 @@ class CryptographyFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
-        binding.btnSubstitutionCiphers.setOnClickListener {
+        binding.cardSubstitution.setOnClickListener {
             findNavController().navigate(R.id.action_cryptography_to_substitution)
         }
         
-        binding.btnTranspositionCiphers.setOnClickListener {
+        binding.cardTransposition.setOnClickListener {
             findNavController().navigate(R.id.action_cryptography_to_transposition)
         }
     }
