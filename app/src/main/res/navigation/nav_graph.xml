@@ -20,6 +20,10 @@
             app:destination="@id/steganographyFragment" />
             
         <action
+            android:id="@+id/action_main_to_generators"
+            app:destination="@id/generatorsFragment" />
+            
+        <action
             android:id="@+id/action_main_to_settings"
             app:destination="@id/settingsFragment" />
     </fragment>
@@ -205,5 +209,52 @@
         android:name="com.omar.cryptox.ui.steganography.LSBFilesWithDESFragment"
         android:label="@string/lsb_files_with_des"
         tools:layout="@layout/fragment_lsb_files_with_des" />
+
+    <fragment
+        android:id="@+id/generatorsFragment"
+        android:name="com.omar.cryptox.ui.generators.GeneratorsFragment"
+        android:label="@string/generators"
+        tools:layout="@layout/fragment_generators">
+        
+        <action
+            android:id="@+id/action_generators_to_number_generator"
+            app:destination="@id/numberGeneratorFragment" />
+            
+        <action
+            android:id="@+id/action_generators_to_name_generator"
+            app:destination="@id/nameGeneratorFragment" />
+            
+        <action
+            android:id="@+id/action_generators_to_password_generator"
+            app:destination="@id/passwordGeneratorFragment" />
+            
+        <action
+            android:id="@+id/action_generators_to_custom_generator"
+            app:destination="@id/customGeneratorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/numberGeneratorFragment"
+        android:name="com.omar.cryptox.ui.generators.NumberGeneratorFragment"
+        android:label="@string/number_generator"
+        tools:layout="@layout/fragment_number_generator" />
+
+    <fragment
+        android:id="@+id/nameGeneratorFragment"
+        android:name="com.omar.cryptox.ui.generators.NameGeneratorFragment"
+        android:label="@string/name_generator"
+        tools:layout="@layout/fragment_name_generator" />
+
+    <fragment
+        android:id="@+id/passwordGeneratorFragment"
+        android:name="com.omar.cryptox.ui.generators.PasswordGeneratorFragment"
+        android:label="@string/password_generator"
+        tools:layout="@layout/fragment_password_generator" />
+
+    <fragment
+        android:id="@+id/customGeneratorFragment"
+        android:name="com.omar.cryptox.ui.generators.CustomGeneratorFragment"
+        android:label="@string/custom_generator"
+        tools:layout="@layout/fragment_custom_generator" />
 
 </navigation> 

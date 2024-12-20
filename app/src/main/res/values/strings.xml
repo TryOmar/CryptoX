@@ -194,7 +194,7 @@
     <string name="lsb_des_psnr_info">PSNR Information</string>
     <string name="lsb_des_psnr_definition">Peak Signal-to-Noise Ratio (PSNR) is a quality metric that measures the difference between the original and modified images.</string>
     <string name="lsb_des_psnr_calculation">PSNR is calculated using the formula:\nPSNR = 10 * log₁₀((MAX_I²) / MSE)\nwhere MAX_I is the maximum pixel value (255 for 8-bit images) and MSE is the Mean Square Error between the images.</string>
-    <string name="lsb_des_psnr_good_values">PSNR Values:\n��� 30+ dB: Good quality\n• 40+ dB: Excellent quality\n• 50+ dB: Nearly identical images</string>
+    <string name="lsb_des_psnr_good_values">PSNR Values:\n 30+ dB: Good quality\n• 40+ dB: Excellent quality\n• 50+ dB: Nearly identical images</string>
 
     <!-- LSB Files -->
     <string name="lsb_files">Hide/Extract Files (Without DES)</string>
@@ -229,4 +229,11 @@
     <string name="lsb">LSB Steganography</string>
     <string name="binary_one_time_pad">Binary One-Time Pad</string>
     <string name="des">DES Encryption</string>
+    <!-- Generators -->
+    <string name="generators">Generators</string>
+    <string name="number_generator">Number Generator</string>
+    <string name="name_generator">Name Generator</string>
+    <string name="password_generator">Password Generator</string>
+    <string name="custom_generator">Custom Generator</string>
+    <string name="explore_generators">Explore Generators</string>
 </resources>
