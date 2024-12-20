@@ -50,6 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/encrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_encrypt"
             app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
 
@@ -114,6 +115,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/decrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_decrypt"
             app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
 
@@ -153,8 +155,9 @@
             android:id="@+id/btnClear"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
             android:text="@string/clear"
+            style="@style/Widget.App.Button.Cipher"
+            app:icon="@drawable/ic_clear"
             app:layout_constraintTop_toBottomOf="@id/tilDecryptionResult" />
 
         <!-- Footer -->

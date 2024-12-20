@@ -36,7 +36,7 @@ class HillCipherFragment : Fragment() {
         with(binding) {
             btnEncrypt.setOnClickListener { encryptText() }
             btnDecrypt.setOnClickListener { decryptText() }
-            btnGenerateKey.setOnClickListener { generateKeyMatrix() }
+            btnGenerateMatrix.setOnClickListener { generateKeyMatrix() }
             btnClear.setOnClickListener { clearFields() }
             
             btnCopyEncrypted.setOnClickListener {

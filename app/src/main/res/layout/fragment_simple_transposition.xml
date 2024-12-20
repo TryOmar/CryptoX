@@ -50,6 +50,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/encrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
@@ -102,6 +103,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/decrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
@@ -130,6 +132,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:text="@string/clear"
+            style="@style/Widget.App.Button.Cipher"
             app:layout_constraintTop_toBottomOf="@id/tilDecryptedText" />
 
         <!-- Footer -->

@@ -34,6 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/generate_shifts"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_generate"
             app:layout_constraintTop_toBottomOf="@id/tilShifts" />
 
@@ -60,6 +61,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/encrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_encrypt"
             app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
 
@@ -125,6 +127,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/decrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_decrypt"
             app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
 
@@ -166,6 +169,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/clear"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_clear"
             app:layout_constraintTop_toBottomOf="@id/tilDecryptionResult" />
 

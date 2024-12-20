@@ -4,4 +4,9 @@
         <item name="backgroundTint">#FF000000</item>
         <item name="android:textColor">#FFFFFFFF</item>
     </style>
-</resources> 
+
+    <style name="Widget.App.Button.Cipher" parent="Widget.Material3.Button">
+        <item name="backgroundTint">#101010</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+</resources>

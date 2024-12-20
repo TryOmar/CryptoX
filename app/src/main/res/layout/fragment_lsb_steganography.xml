@@ -18,6 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/hide_data_section"
+            style="@style/Widget.App.Button.Cipher"
             android:textAppearance="?attr/textAppearanceTitleLarge"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -28,6 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/upload_image"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_gallery"
             app:layout_constraintTop_toBottomOf="@id/tvHideSection" />
 
@@ -91,6 +93,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/hide_data"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_hide"
             app:layout_constraintTop_toBottomOf="@id/tilHideText" />
 
@@ -149,6 +152,7 @@
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:text="@string/save_image"
+                style="@style/Widget.App.Button.Cipher"
                 app:icon="@drawable/ic_save" />
 
             <com.google.android.material.button.MaterialButton
@@ -158,6 +162,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:text="@string/share_image"
+                style="@style/Widget.App.Button.Cipher"
                 app:icon="@drawable/ic_share" />
         </LinearLayout>
 
@@ -176,6 +181,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/extract_data_section"
+            style="@style/Widget.App.Button.Cipher"
             android:textAppearance="?attr/textAppearanceTitleLarge"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider" />
@@ -186,6 +192,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/upload_image"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_gallery"
             app:layout_constraintTop_toBottomOf="@id/tvExtractSection" />
 
@@ -205,6 +212,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/extract_data"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_extract"
             app:layout_constraintTop_toBottomOf="@id/ivPreviewExtract" />
 

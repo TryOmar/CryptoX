@@ -98,10 +98,11 @@
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGenerateKey"
+            android:id="@+id/btnGenerateMatrix"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/generate_key"
+            android:text="@string/generate_key_matrix"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_generate"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/layoutMatrix"
@@ -128,8 +129,8 @@
             android:id="@+id/btnEncrypt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:text="@string/encrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_encrypt"
             app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
 
@@ -193,8 +194,8 @@
             android:id="@+id/btnDecrypt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:text="@string/decrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_decrypt"
             app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
 
@@ -234,8 +235,8 @@
             android:id="@+id/btnClear"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:text="@string/clear"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_clear"
             app:layout_constraintTop_toBottomOf="@id/tilDecryptionResult" />
 

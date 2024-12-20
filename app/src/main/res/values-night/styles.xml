@@ -6,4 +6,9 @@
         <item name="strokeColor">#FFFFFFFF</item>
         <item name="strokeWidth">1dp</item>
     </style>
-</resources> 
+
+    <style name="Widget.App.Button.Cipher" parent="Widget.Material3.Button">
+        <item name="backgroundTint">#1A1A1A</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+</resources>

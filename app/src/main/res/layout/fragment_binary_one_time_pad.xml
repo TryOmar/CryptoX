@@ -35,7 +35,8 @@
             android:id="@+id/btnGenerateKey"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/generate_key"
+            android:text="@string/binary_generate_key"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_generate"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tilKey"
@@ -64,6 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/encrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_encrypt"
             app:layout_constraintTop_toBottomOf="@id/tilPlaintext" />
 
@@ -98,6 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/decrypt"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_decrypt"
             app:layout_constraintTop_toBottomOf="@id/tilCiphertext" />
 
@@ -107,6 +110,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/clear"
+            style="@style/Widget.App.Button.Cipher"
             app:icon="@drawable/ic_clear"
             app:layout_constraintTop_toBottomOf="@id/tilDecryptionResult" />
 
