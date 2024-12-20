@@ -236,4 +236,19 @@
     <string name="password_generator">Password Generator</string>
     <string name="custom_generator">Custom Generator</string>
     <string name="explore_generators">Explore Generators</string>
+    <!-- Number Generator -->
+    <string name="number_type">Number Type</string>
+    <string name="integer">Integer</string>
+    <string name="decimal">Decimal</string>
+    <string name="min_value">Minimum Value</string>
+    <string name="max_value">Maximum Value</string>
+    <string name="decimal_places">Decimal Places</string>
+    <string name="number_count">How many numbers to generate?</string>
+    <string name="generate_numbers">Generate Numbers</string>
+    <string name="generated_numbers">Generated Numbers</string>
+    <string name="copy_numbers">Copy to Clipboard</string>
+    <string name="numbers_copied">Numbers copied to clipboard</string>
+    <string name="error_invalid_range">Invalid range! Maximum value must be greater than minimum value.</string>
+    <string name="error_invalid_count">Please enter a valid number count (1-1000).</string>
+    <string name="error_invalid_decimal_places">Please enter valid decimal places (0-10).</string>
 </resources>

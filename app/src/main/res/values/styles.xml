@@ -14,4 +14,11 @@
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="iconTint">?attr/colorOnSurface</item>
     </style>
+
+    <!-- Base application theme -->
+    <style name="RadioButtonStyle">
+        <item name="colorControlNormal">?android:attr/textColorPrimary</item>
+        <item name="colorControlActivated">?android:attr/textColorPrimary</item>
+        <item name="android:colorControlHighlight">?android:attr/textColorPrimary</item>
+    </style>
 </resources>
