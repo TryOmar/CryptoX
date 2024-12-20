@@ -215,22 +215,15 @@
         android:name="com.omar.cryptox.ui.generators.GeneratorsFragment"
         android:label="@string/generators"
         tools:layout="@layout/fragment_generators">
-        
         <action
-            android:id="@+id/action_generators_to_number_generator"
+            android:id="@+id/action_generatorsFragment_to_numberGeneratorFragment"
             app:destination="@id/numberGeneratorFragment" />
-            
         <action
-            android:id="@+id/action_generators_to_name_generator"
+            android:id="@+id/action_generatorsFragment_to_nameGeneratorFragment"
             app:destination="@id/nameGeneratorFragment" />
-            
         <action
-            android:id="@+id/action_generators_to_password_generator"
+            android:id="@+id/action_generatorsFragment_to_passwordGeneratorFragment"
             app:destination="@id/passwordGeneratorFragment" />
-            
-        <action
-            android:id="@+id/action_generators_to_custom_generator"
-            app:destination="@id/customGeneratorFragment" />
     </fragment>
 
     <fragment
@@ -248,7 +241,7 @@
     <fragment
         android:id="@+id/passwordGeneratorFragment"
         android:name="com.omar.cryptox.ui.generators.PasswordGeneratorFragment"
-        android:label="@string/password_generator"
+        android:label="Password Generator"
         tools:layout="@layout/fragment_password_generator" />
 
     <fragment

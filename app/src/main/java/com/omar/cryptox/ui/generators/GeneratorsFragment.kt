@@ -26,19 +26,15 @@ class GeneratorsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         binding.btnNumberGenerator.setOnClickListener {
-            findNavController().navigate(R.id.action_generators_to_number_generator)
+            findNavController().navigate(R.id.action_generatorsFragment_to_numberGeneratorFragment)
         }
 
         binding.btnNameGenerator.setOnClickListener {
-            findNavController().navigate(R.id.action_generators_to_name_generator)
+            findNavController().navigate(R.id.action_generatorsFragment_to_nameGeneratorFragment)
         }
 
         binding.btnPasswordGenerator.setOnClickListener {
-            findNavController().navigate(R.id.action_generators_to_password_generator)
-        }
-
-        binding.btnCustomGenerator.setOnClickListener {
-            findNavController().navigate(R.id.action_generators_to_custom_generator)
+            findNavController().navigate(R.id.action_generatorsFragment_to_passwordGeneratorFragment)
         }
     }
 

@@ -260,4 +260,22 @@
     <string name="generated_name">Generated Names</string>
     <string name="name_copied">Names copied to clipboard</string>
     <string name="error_invalid_name_count">Please enter a valid number of names (1-5)</string>
+    <!-- Password Generator -->
+    <string name="password_generator_title">Random Password Generator</string>
+    <string name="password_generator_subtitle">Create strong passwords to keep your accounts safe online</string>
+    <string name="password_length">Password Length</string>
+    <string name="character_types">Character Types</string>
+    <string name="uppercase_letters">ABC (Uppercase Letters)</string>
+    <string name="lowercase_letters">abc (Lowercase Letters)</string>
+    <string name="numbers">123 (Numbers)</string>
+    <string name="special_characters">#$&amp; (Special Characters)</string>
+    <string name="generate_password">Generate Password</string>
+    <string name="password_copied">Password copied to clipboard</string>
+    <string name="select_character_type">Please select at least one character type</string>
+    <string name="password_strength_very_weak">Very Weak</string>
+    <string name="password_strength_weak">Weak</string>
+    <string name="password_strength_medium">Medium</string>
+    <string name="password_strength_strong">Strong</string>
+    <string name="password_strength_very_strong">Very Strong</string>
+    <string name="characters_count">%d characters</string>
 </resources>
