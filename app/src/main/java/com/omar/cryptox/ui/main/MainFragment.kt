@@ -34,6 +34,7 @@ class MainFragment : Fragment() {
             btnGenerators.setOnClickListener { navigateToGenerators() }
             btnTrivia.setOnClickListener { navigateToTrivia() }
             btnSettings.setOnClickListener { navigateToSettings() }
+            btnAbout.setOnClickListener { navigateToAbout() }
         }
     }
 
@@ -55,6 +56,10 @@ class MainFragment : Fragment() {
 
     private fun navigateToSettings() {
         findNavController().navigate(R.id.action_main_to_settings)
+    }
+
+    private fun navigateToAbout() {
+        findNavController().navigate(R.id.action_main_to_about)
     }
 
     override fun onDestroyView() {

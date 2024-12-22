@@ -30,6 +30,10 @@
         <action
             android:id="@+id/action_main_to_settings"
             app:destination="@id/settingsFragment" />
+
+        <action
+            android:id="@+id/action_main_to_about"
+            app:destination="@id/aboutFragment" />
     </fragment>
 
     <fragment
@@ -287,5 +291,11 @@
         android:name="com.omar.cryptox.ui.trivia.MCQFragment"
         android:label="MCQ"
         tools:layout="@layout/fragment_mcq" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.omar.cryptox.ui.about.AboutFragment"
+        android:label="About"
+        tools:layout="@layout/fragment_about" />
 
 </navigation> 
