@@ -2,7 +2,7 @@
 
 CryptoX is a modern Android application that combines classical cryptography with digital steganography. It provides a comprehensive suite of encryption tools, image-based data hiding techniques, and various generators in a clean, Material Design 3 interface.
 
-![GIF](https://github.com/user-attachments/assets/9765d34c-2e28-4a33-8b6f-1dd24c4f4e82)
+<img src="screenshots/v1.0.0/GIF.gif" width="300" alt="CryptoX Demo">
 
 ## Features
 
@@ -127,6 +127,6 @@ Created by Omar Abbas
 
 ## Screenshots
 
-![1](https://github.com/user-attachments/assets/2f37d5fd-a431-40a1-80fb-66db816f3c9b)
+<img src="screenshots/v1.0.0/1.png" width="300" alt="Main Screen">
 
 More screenshots coming soon!
