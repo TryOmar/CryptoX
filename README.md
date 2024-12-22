@@ -1,6 +1,8 @@
 # CryptoX 
 
-CryptoX is a modern Android application that combines classical cryptography with digital steganography. It provides a comprehensive suite of encryption tools and image-based data hiding techniques in a clean, Material Design 3 interface.
+CryptoX is a modern Android application that combines classical cryptography with digital steganography. It provides a comprehensive suite of encryption tools, image-based data hiding techniques, and various generators in a clean, Material Design 3 interface.
+
+![CryptoX Demo](screenshots/v1.0.0/GIF.gif)
 
 ## Features
 
@@ -28,11 +30,11 @@ CryptoX is a modern Android application that combines classical cryptography wit
 - Image capture and gallery selection
 - Save and share capabilities
 
-#### PVD (Pixel Value Differencing)
-- Advanced data hiding using pixel differences
-- Higher capacity than LSB
-- Better resistance to statistical analysis
-- Maintains image quality
+### Generators Section
+- **Password Generator**: Create strong, secure passwords
+- **Number Generator**: Generate random numbers with custom ranges
+- **Name Generator**: Generate random names
+- **Text Generator**: Create Lorem Ipsum text with custom length
 
 ## Technical Implementation
 
@@ -51,15 +53,17 @@ dependencies {
 - Single Activity Architecture with Navigation Component
 - MVVM pattern with ViewBinding
 - Fragment-based UI components
-- Material Design 3 theming
+- Material Design 3 theming with dynamic colors
 
 ### Key Components
 - `MainActivity`: Single activity host
 - `MainFragment`: Home screen with main navigation
 - `CryptographyFragment`: Cryptography section handler
 - `SteganographyFragment`: Steganography section handler
+- `GeneratorsFragment`: Random generators section handler
 - Custom encoders for each cipher type
 - Image processing utilities for steganography
+- Random generation utilities for various data types
 
 ## Getting Started
 
@@ -72,7 +76,7 @@ dependencies {
 ### Installation
 1. Clone the repository
 ```bash
-git clone https://github.com/Omar7001-B
+git clone https://github.com/Omar7001-B/CryptoX.git
 ```
 2. Open in Android Studio
 3. Sync project with Gradle files
@@ -88,7 +92,8 @@ app/src/main/
 │   │   ├── cryptography/
 │   │   │   ├── substitution/
 │   │   │   └── transposition/
-│   │   └── steganography/
+│   │   ├── steganography/
+│   │   └── generators/
 │   └── utils/
 └── res/
     ├── layout/
@@ -110,7 +115,7 @@ Contributions are welcome! Please feel free to submit issues and pull requests.
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Author
-Omar Abbas
+Created by Omar Abbas
 - GitHub: [Omar Abbas](https://github.com/Omar7001-B)
 
 ## Acknowledgments
@@ -118,6 +123,10 @@ Omar Abbas
 - Android Jetpack libraries
 - Navigation Component for seamless navigation
 - ViewBinding for type-safe view access
+- Dynamic color theming for Material You support
 
 ## Screenshots
-[Coming Soon]
+
+![Main Screen](screenshots/v1.0.0/1.png)
+
+More screenshots coming soon!
