@@ -1,8 +1,8 @@
 package com.omar.cryptox.utils
 
-import javax.crypto.Cipher
-import javax.crypto.SecretKey
-import javax.crypto.spec.SecretKeySpec
+//import javax.crypto.Cipher
+//import javax.crypto.SecretKey
+//import javax.crypto.spec.SecretKeySpec
 
 object DESHandler {
     private const val ALGORITHM = "DES"
@@ -17,11 +17,12 @@ object DESHandler {
      */
     fun encrypt(plainBytes: ByteArray, secretKey: ByteArray): ByteArray {
         try {
-            val key = createSecretKey(secretKey)
+            /*val key = createSecretKey(secretKey)
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.ENCRYPT_MODE, key)
 
-            return cipher.doFinal(plainBytes)
+            return cipher.doFinal(plainBytes)*/
+            return ManualDESHandler.encrypt(plainBytes, secretKey)
         } catch (e: Exception) {
             throw Exception("Encryption failed: ${e.message}", e)
         }
@@ -36,11 +37,12 @@ object DESHandler {
      */
     fun decrypt(encryptedBytes: ByteArray, secretKey: ByteArray): ByteArray {
         try {
-            val key = createSecretKey(secretKey)
+            /*val key = createSecretKey(secretKey)
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.DECRYPT_MODE, key)
 
-            return cipher.doFinal(encryptedBytes)
+            return cipher.doFinal(encryptedBytes)*/
+            return ManualDESHandler.decrypt(encryptedBytes, secretKey)
         } catch (e: Exception) {
             throw Exception("Decryption failed: ${e.message}", e)
         }
@@ -52,8 +54,8 @@ object DESHandler {
      * @return SecretKey instance
      * @throws IllegalArgumentException if key length is invalid
      */
-    private fun createSecretKey(keyBytes: ByteArray): SecretKey {
+    /*private fun createSecretKey(keyBytes: ByteArray): SecretKey {
         require(keyBytes.size == 8) { "Key must be exactly 8 bytes long" }
         return SecretKeySpec(keyBytes, ALGORITHM)
-    }
+    }*/
 }

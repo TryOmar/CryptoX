@@ -13,10 +13,8 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentDesCipherBinding
-import javax.crypto.Cipher
-import javax.crypto.SecretKey
-import javax.crypto.spec.SecretKeySpec
-import kotlin.random.Random
+import com.omar.cryptox.utils.DESHandler
+import android.util.Base64
 
 class DESCipherFragment : Fragment() {
     private var _binding: FragmentDesCipherBinding? = null
@@ -78,7 +76,8 @@ class DESCipherFragment : Fragment() {
         if (!validateInput(plaintext, key)) return
 
         try {
-            val encryptedText = performDESOperation(plaintext, key, Cipher.ENCRYPT_MODE)
+            val encryptedBytes = DESHandler.encrypt(plaintext.toByteArray(), key.toByteArray())
+            val encryptedText = Base64.encodeToString(encryptedBytes, Base64.DEFAULT)
             binding.etEncryptionResult.setText(encryptedText)
             showMessage(getString(R.string.des_success_encryption))
         } catch (e: Exception) {
@@ -93,7 +92,9 @@ class DESCipherFragment : Fragment() {
         if (!validateInput(ciphertext, key)) return
 
         try {
-            val decryptedText = performDESOperation(ciphertext, key, Cipher.DECRYPT_MODE)
+            val encryptedBytes = Base64.decode(ciphertext, Base64.DEFAULT)
+            val decryptedBytes = DESHandler.decrypt(encryptedBytes, key.toByteArray())
+            val decryptedText = String(decryptedBytes)
             binding.etDecryptionResult.setText(decryptedText)
             showMessage(getString(R.string.des_success_decryption))
         } catch (e: Exception) {
@@ -111,26 +112,6 @@ class DESCipherFragment : Fragment() {
             return false
         }
         return true
-    }
-
-    private fun performDESOperation(input: String, keyStr: String, mode: Int): String {
-        val key: SecretKey = SecretKeySpec(keyStr.toByteArray(), "DES")
-        val cipher = Cipher.getInstance("DES/ECB/PKCS5Padding")
-        cipher.init(mode, key)
-
-        return when (mode) {
-            Cipher.ENCRYPT_MODE -> {
-                val encryptedBytes = cipher.doFinal(input.toByteArray())
-                android.util.Base64.encodeToString(encryptedBytes, android.util.Base64.DEFAULT)
-            }
-            Cipher.DECRYPT_MODE -> {
-                val decryptedBytes = cipher.doFinal(
-                    android.util.Base64.decode(input, android.util.Base64.DEFAULT)
-                )
-                String(decryptedBytes)
-            }
-            else -> throw IllegalArgumentException("Invalid cipher mode")
-        }
     }
 
     private fun clearFields() {
