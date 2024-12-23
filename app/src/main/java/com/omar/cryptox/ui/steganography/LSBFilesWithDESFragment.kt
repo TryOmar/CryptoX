@@ -75,6 +75,8 @@ class LSBFilesWithDESFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupListeners()
+        binding.cardHideSection.visibility = View.VISIBLE
+        binding.cardExtractSection.visibility = View.GONE
         binding.layoutResultButtons.visibility = View.GONE
         binding.layoutFileDetails.visibility = View.GONE
         binding.layoutExtractedFileDetails.visibility = View.GONE
@@ -82,6 +84,21 @@ class LSBFilesWithDESFragment : Fragment() {
 
     private fun setupListeners() {
         with(binding) {
+            toggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+                if (isChecked) {
+                    when (checkedId) {
+                        R.id.btnHideMode -> {
+                            cardHideSection.visibility = View.VISIBLE
+                            cardExtractSection.visibility = View.GONE
+                        }
+                        R.id.btnExtractMode -> {
+                            cardHideSection.visibility = View.GONE
+                            cardExtractSection.visibility = View.VISIBLE
+                        }
+                    }
+                }
+            }
+
             btnUploadImage.setOnClickListener { pickImageForHiding() }
             btnSelectFile.setOnClickListener { pickFile() }
             btnHideFile.setOnClickListener { hideFile() }
