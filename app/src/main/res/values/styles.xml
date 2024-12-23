@@ -42,4 +42,10 @@
         <item name="colorControlActivated">@color/white</item>
         <item name="android:textColor">@color/white</item>
     </style>
+
+    <style name="Widget.App.Button.IconCopy" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">?attr/colorOnBackground</item>
+        <item name="android:tint">?attr/colorOnBackground</item>
+        <item name="tint">?attr/colorOnBackground</item>
+    </style>
 </resources>
