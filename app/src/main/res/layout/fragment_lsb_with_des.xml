@@ -2,21 +2,52 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="16dp">
+
+        <!-- Mode Toggle -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHideMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/hide_data"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:checked="true" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExtractMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/extract_data"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <!-- Common Key Input Layout -->
         <LinearLayout
+            android:id="@+id/layoutKey"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginTop="16dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/toggleGroup">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilKey"
@@ -48,251 +79,241 @@
         </LinearLayout>
 
         <!-- Hide Data Section -->
-        <com.google.android.material.card.MaterialCardView
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutHideSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/layoutKey">
 
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilHideText"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:hint="@string/text_to_hide"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etHideText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <ImageView
+                android:id="@+id/ivPreviewHide"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/image_placeholder_background"
+                android:scaleType="centerInside"
+                app:layout_constraintTop_toBottomOf="@id/tilHideText" />
+
+            <!-- Image Info Section -->
+            <LinearLayout
+                android:id="@+id/layoutImageInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/ivPreviewHide"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <ImageButton
+                    android:id="@+id/btnImageInfo"
+                    style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/image_info"
+                    android:src="@drawable/ic_info"
+                    app:tint="?attr/colorOnBackground"
+                    android:padding="4dp" />
 
                 <TextView
-                    style="@style/TextAppearance.Material3.TitleLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:text="@string/hide_data" />
-
-                <!-- Text to Hide -->
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:hint="@string/text_to_hide">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etHideText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textMultiLine"
-                        android:minLines="3" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Image Preview and Upload -->
-                <ImageView
-                    android:id="@+id/ivPreviewHide"
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginBottom="16dp"
-                    android:background="@drawable/image_placeholder_background"
-                    android:scaleType="centerInside" />
-
-                <!-- Image Info Section -->
-                <LinearLayout
-                    android:id="@+id/layoutImageInfo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="16dp"
-                    android:visibility="gone">
-
-                    <ImageButton
-                        android:id="@+id/btnImageInfo"
-                        style="@style/Widget.Material3.Button.IconButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@string/image_info"
-                        android:src="@drawable/ic_info"
-                        app:tint="?attr/colorOnBackground"
-                        android:padding="4dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/image_info_hint"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-
-                </LinearLayout>
-
-                <!-- Upload and Hide Buttons -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnUploadImage"
-                        style="@style/Widget.App.Button.LSB"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:text="@string/upload_image"
-                        app:icon="@drawable/ic_upload" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnHideData"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/hide_data"
-                        app:icon="@drawable/ic_hide" />
-
-                </LinearLayout>
-
-                <!-- PSNR Layout -->
-                <TextView
-                    android:id="@+id/tvImageQuality"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/image_quality"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                    android:visibility="gone" />
-
-                <LinearLayout
-                    android:id="@+id/layoutPsnr"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:visibility="gone">
-
-                    <TextView
-                        android:id="@+id/tvPsnrValue"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
-
-                    <ImageButton
-                        android:id="@+id/btnPsnrInfo"
-                        style="?attr/materialIconButtonStyle"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:contentDescription="@string/psnr_info_icon"
-                        android:src="@drawable/ic_info"
-                        app:tint="?attr/colorOnBackground" />
-
-                </LinearLayout>
-
-                <!-- Result Buttons -->
-                <LinearLayout
-                    android:id="@+id/layoutResultButtons"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="horizontal"
-                    android:visibility="gone">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSave"
-                        style="@style/Widget.App.Button.LSB"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:text="@string/save"
-                        app:icon="@drawable/ic_save" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnShare"
-                        style="@style/Widget.App.Button.LSB"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/share"
-                        app:icon="@drawable/ic_share" />
-
-                </LinearLayout>
+                    android:text="@string/image_info_hint"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadImage"
+                style="@style/Widget.App.Button.LSB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/upload_image"
+                app:icon="@drawable/ic_upload"
+                app:layout_constraintTop_toBottomOf="@id/layoutImageInfo" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHideData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/hide_data"
+                app:icon="@drawable/ic_hide"
+                app:layout_constraintTop_toBottomOf="@id/btnUploadImage" />
+
+            <!-- PSNR Layout -->
+            <TextView
+                android:id="@+id/tvImageQuality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/image_quality"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnHideData" />
+
+            <LinearLayout
+                android:id="@+id/layoutPsnr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/tvImageQuality">
+
+                <TextView
+                    android:id="@+id/tvPsnrValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
+
+                <ImageButton
+                    android:id="@+id/btnPsnrInfo"
+                    style="?attr/materialIconButtonStyle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/psnr_info_icon"
+                    android:src="@drawable/ic_info"
+                    app:tint="?attr/colorOnBackground" />
+
+            </LinearLayout>
+
+            <!-- Result Buttons -->
+            <LinearLayout
+                android:id="@+id/layoutResultButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/layoutPsnr">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    style="@style/Widget.App.Button.LSB"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/save"
+                    app:icon="@drawable/ic_save" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnShare"
+                    style="@style/Widget.App.Button.LSB"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/share"
+                    app:icon="@drawable/ic_share" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Extract Data Section -->
-        <com.google.android.material.card.MaterialCardView
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutExtractSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/layoutKey">
 
-            <LinearLayout
+            <ImageView
+                android:id="@+id/ivPreviewExtract"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@drawable/image_placeholder_background"
+                android:contentDescription="@string/preview"
+                android:scaleType="centerInside"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadImageExtract"
+                style="@style/Widget.App.Button.LSB"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="16dp"
+                android:text="@string/upload_image"
+                app:icon="@drawable/ic_upload"
+                app:layout_constraintTop_toBottomOf="@id/ivPreviewExtract" />
 
-                <TextView
-                    style="@style/TextAppearance.Material3.TitleLarge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:text="@string/extract_data_section" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExtractData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/extract_data"
+                app:icon="@drawable/ic_extract"
+                app:layout_constraintTop_toBottomOf="@id/btnUploadImageExtract" />
 
-                <!-- Image Preview and Upload -->
-                <ImageView
-                    android:id="@+id/ivPreviewExtract"
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginBottom="16dp"
-                    android:background="@drawable/image_placeholder_background"
-                    android:scaleType="centerInside" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilExtractedText"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/extracted_text"
+                app:layout_constraintEnd_toStartOf="@id/btnCopyExtracted"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnExtractData">
 
-                <!-- Upload and Extract Buttons -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnUploadImageExtract"
-                        style="@style/Widget.App.Button.LSB"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:text="@string/upload_image"
-                        app:icon="@drawable/ic_upload" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnExtractData"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/extract_data"
-                        app:icon="@drawable/ic_extract" />
-
-                </LinearLayout>
-
-                <!-- Extracted Text -->
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etExtractedText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:hint="@string/extracted_text">
+                    android:inputType="textMultiLine"
+                    android:minLines="3"
+                    android:focusable="false" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etExtractedText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textMultiLine"
-                        android:minLines="3"
-                        android:focusable="false" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-                </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCopyExtracted"
+                style="@style/Widget.App.Button.IconCopy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_copy"
+                android:contentDescription="@string/copy_to_clipboard"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tilExtractedText"
+                app:layout_constraintBottom_toBottomOf="@id/tilExtractedText" />
 
-            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        <!-- Barrier to ensure footer is below both sections -->
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/contentBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="layoutHideSection,layoutExtractSection" />
 
         <!-- Footer -->
         <TextView
@@ -300,11 +321,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="16dp"
-            android:layout_gravity="center"
             android:text="@string/created_by"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/contentBarrier"
+            app:layout_goneMarginTop="24dp"
+            app:layout_constraintVertical_bias="1.0" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView> 

@@ -1,6 +1,9 @@
 package com.omar.cryptox.ui.steganography
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -63,20 +66,59 @@ class LSBWithDESFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupListeners()
+        setupInitialState()
+    }
+
+    private fun setupInitialState() {
+        // Set initial visibility
+        binding.layoutHideSection.visibility = View.VISIBLE
+        binding.layoutExtractSection.visibility = View.GONE
         binding.layoutResultButtons.visibility = View.GONE
+        
+        // Ensure hide mode is selected by default
+        binding.toggleGroup.check(R.id.btnHideMode)
     }
 
     private fun setupListeners() {
-        binding.apply {
-            btnUploadImage.setOnClickListener { pickImageHideLauncher.launch("image/*") }
-            btnUploadImageExtract.setOnClickListener { pickImageExtractLauncher.launch("image/*") }
-            btnHideData.setOnClickListener { hideData() }
-            btnExtractData.setOnClickListener { extractData() }
+        with(binding) {
+            // Add toggle group listener
+            toggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+                if (isChecked) {
+                    when (checkedId) {
+                        R.id.btnHideMode -> {
+                            layoutHideSection.visibility = View.VISIBLE
+                            layoutExtractSection.visibility = View.GONE
+                            // Reset extract section when switching
+                            etExtractedText.setText("")
+                            ivPreviewExtract.setImageResource(R.drawable.image_placeholder_background)
+                            extractImageBitmap = null
+                        }
+                        R.id.btnExtractMode -> {
+                            layoutHideSection.visibility = View.GONE
+                            layoutExtractSection.visibility = View.VISIBLE
+                            // Reset hide section when switching
+                            etHideText.setText("")
+                            ivPreviewHide.setImageResource(R.drawable.image_placeholder_background)
+                            hideImageBitmap = null
+                            layoutResultButtons.visibility = View.GONE
+                            layoutPsnr.visibility = View.GONE
+                            tvImageQuality.visibility = View.GONE
+                        }
+                    }
+                }
+            }
+
+            // Existing listeners
             btnGenerateKey.setOnClickListener { generateKey() }
+            btnUploadImage.setOnClickListener { pickImageForHiding() }
+            btnHideData.setOnClickListener { hideData() }
             btnSave.setOnClickListener { saveImage() }
             btnShare.setOnClickListener { shareImage() }
+            btnUploadImageExtract.setOnClickListener { pickImageForExtracting() }
+            btnExtractData.setOnClickListener { extractData() }
             btnPsnrInfo.setOnClickListener { showPSNRInfoDialog() }
             btnImageInfo.setOnClickListener { showImageInfoDialog() }
+            btnCopyExtracted.setOnClickListener { copyExtractedText() }
         }
     }
 
@@ -318,6 +360,19 @@ class LSBWithDESFragment : Fragment() {
     private fun calculateMaxTextLength(lsbBits: Int): Int {
         val bitmap = hideImageBitmap ?: return 0
         return (bitmap.width * bitmap.height * 3 * lsbBits) / 8
+    }
+
+    private fun copyExtractedText() {
+        val text = binding.etExtractedText.text?.toString()
+        if (text.isNullOrEmpty()) {
+            showError(getString(R.string.error_no_text_to_copy))
+            return
+        }
+        
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Extracted Text", text)
+        clipboard.setPrimaryClip(clip)
+        showMessage(getString(R.string.text_copied))
     }
 
     override fun onDestroyView() {
