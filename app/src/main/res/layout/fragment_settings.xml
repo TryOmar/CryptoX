@@ -23,10 +23,12 @@
 
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/switchTheme"
+            style="@style/Widget.App.Switch.DarkMode"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/dark_mode"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
             app:layout_constraintTop_toBottomOf="@id/tvThemeTitle" />
 
         <!-- Footer -->

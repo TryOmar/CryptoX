@@ -48,4 +48,44 @@
         <item name="android:tint">?attr/colorOnBackground</item>
         <item name="tint">?attr/colorOnBackground</item>
     </style>
+
+    <!-- Dark Mode Switch Style -->
+    <style name="Widget.App.Switch.DarkMode" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:background">@null</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="thumbTint">?attr/colorPrimary</item>
+        <item name="trackTint">?attr/colorSurfaceVariant</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <!-- Remove ripple effect -->
+        <item name="android:background">@null</item>
+        <item name="rippleColor">@android:color/transparent</item>
+    </style>
+
+    <style name="ThemeOverlay.App.Switch.DarkMode" parent="">
+        <!-- Track colors -->
+        <item name="colorSurface">?attr/colorSurfaceVariant</item>
+        <item name="colorOnSurface">?attr/colorOnSurfaceVariant</item>
+        <!-- Thumb colors -->
+        <item name="colorPrimary">?attr/colorPrimary</item>
+        <item name="colorOnPrimary">?attr/colorOnPrimary</item>
+        <!-- Remove ripple effect -->
+        <item name="colorControlHighlight">@android:color/transparent</item>
+    </style>
+
+    <!-- App Bar Style -->
+    <style name="Widget.App.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">#FF000000</item>
+        <item name="android:elevation">4dp</item>
+        <item name="titleTextColor">@android:color/white</item>
+        <item name="subtitleTextColor">@android:color/white</item>
+        <item name="navigationIconTint">@android:color/white</item>
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="titleTextAppearance">@style/TextAppearance.App.Toolbar.Title</item>
+    </style>
+
+    <style name="TextAppearance.App.Toolbar.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
 </resources>
