@@ -61,6 +61,7 @@
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/image_info"
                 android:src="@drawable/ic_info"
+                app:tint="?attr/colorOnBackground"
                 android:padding="4dp" />
 
             <TextView
@@ -133,7 +134,8 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:contentDescription="@string/psnr_info_icon"
-                app:icon="@drawable/ic_info" />
+                android:src="@drawable/ic_info"
+                app:tint="?attr/colorOnBackground" />
         </LinearLayout>
 
         <LinearLayout

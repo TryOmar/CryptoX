@@ -62,6 +62,7 @@
                         android:layout_height="wrap_content"
                         android:contentDescription="@string/image_info"
                         android:src="@drawable/ic_info"
+                        app:tint="?attr/colorOnBackground"
                         android:padding="4dp" />
 
                     <TextView
@@ -164,11 +165,12 @@
 
                     <ImageButton
                         android:id="@+id/btnPsnrInfo"
-                        style="@style/Widget.Material3.Button.IconButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@string/lsb_des_psnr_info"
-                        android:src="@drawable/ic_info" />
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/psnr_info_icon"
+                        android:src="@drawable/ic_info"
+                        app:tint="?attr/colorOnBackground" />
 
                 </LinearLayout>
 
@@ -251,6 +253,7 @@
                         android:layout_height="wrap_content"
                         android:contentDescription="@string/image_info"
                         android:src="@drawable/ic_info"
+                        app:tint="?attr/colorOnBackground"
                         android:padding="4dp" />
 
                     <TextView
