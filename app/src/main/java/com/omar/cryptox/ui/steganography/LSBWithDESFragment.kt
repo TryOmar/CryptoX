@@ -168,13 +168,12 @@ class LSBWithDESFragment : Fragment() {
             return
         }
 
-
         try {
             // First encrypt the text using DES
-            val encryptedText = DESHandler.encrypt(text.toByteArray(), key.toByteArray())
+            val encryptedBytes = DESHandler.encrypt(text.toByteArray(), key.toByteArray())
             
             // Then hide the encrypted text in the image
-            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, encryptedText)
+            val (resultBitmap, psnr) = LSBEncoder.encode(bitmap, encryptedBytes)
             hideImageBitmap = resultBitmap
             binding.ivPreviewHide.setImageBitmap(resultBitmap)
             binding.layoutResultButtons.visibility = View.VISIBLE

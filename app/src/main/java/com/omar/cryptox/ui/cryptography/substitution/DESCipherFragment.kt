@@ -14,7 +14,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentDesCipherBinding
 import com.omar.cryptox.utils.DESHandler
-import android.util.Base64
 
 class DESCipherFragment : Fragment() {
     private var _binding: FragmentDesCipherBinding? = null
@@ -77,8 +76,7 @@ class DESCipherFragment : Fragment() {
 
         try {
             val encryptedBytes = DESHandler.encrypt(plaintext.toByteArray(), key.toByteArray())
-            val encryptedText = Base64.encodeToString(encryptedBytes, Base64.DEFAULT)
-            binding.etEncryptionResult.setText(encryptedText)
+            binding.etEncryptionResult.setText(String(encryptedBytes))
             showMessage(getString(R.string.des_success_encryption))
         } catch (e: Exception) {
             showError(e.message ?: getString(R.string.des_error_invalid_key))
@@ -92,8 +90,7 @@ class DESCipherFragment : Fragment() {
         if (!validateInput(ciphertext, key)) return
 
         try {
-            val encryptedBytes = Base64.decode(ciphertext, Base64.DEFAULT)
-            val decryptedBytes = DESHandler.decrypt(encryptedBytes, key.toByteArray())
+            val decryptedBytes = DESHandler.decrypt(ciphertext.toByteArray(), key.toByteArray())
             val decryptedText = String(decryptedBytes)
             binding.etDecryptionResult.setText(decryptedText)
             showMessage(getString(R.string.des_success_decryption))

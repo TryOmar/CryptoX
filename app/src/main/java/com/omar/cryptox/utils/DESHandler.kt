@@ -1,8 +1,6 @@
 package com.omar.cryptox.utils
 
-//import javax.crypto.Cipher
-//import javax.crypto.SecretKey
-//import javax.crypto.spec.SecretKeySpec
+import android.util.Base64
 
 object DESHandler {
     private const val ALGORITHM = "DES"
@@ -17,12 +15,11 @@ object DESHandler {
      */
     fun encrypt(plainBytes: ByteArray, secretKey: ByteArray): ByteArray {
         try {
-            /*val key = createSecretKey(secretKey)
-            val cipher = Cipher.getInstance(TRANSFORMATION)
-            cipher.init(Cipher.ENCRYPT_MODE, key)
-
-            return cipher.doFinal(plainBytes)*/
-            return ManualDESHandler.encrypt(plainBytes, secretKey)
+            // First encrypt with DES
+            val encryptedBytes = ManualDESHandler.encrypt(plainBytes, secretKey)
+            
+            // Then encode with Base64 to make it text-safe
+            return Base64.encode(encryptedBytes, Base64.DEFAULT)
         } catch (e: Exception) {
             throw Exception("Encryption failed: ${e.message}", e)
         }
@@ -30,32 +27,20 @@ object DESHandler {
 
     /**
      * Decrypts the given encrypted bytes using DES algorithm
-     * @param encryptedBytes Encrypted bytes
+     * @param encryptedBytes Base64 encoded encrypted bytes
      * @param secretKey Key used for decryption (must be 8 bytes)
      * @return Decrypted bytes
      * @throws Exception if decryption fails
      */
     fun decrypt(encryptedBytes: ByteArray, secretKey: ByteArray): ByteArray {
         try {
-            /*val key = createSecretKey(secretKey)
-            val cipher = Cipher.getInstance(TRANSFORMATION)
-            cipher.init(Cipher.DECRYPT_MODE, key)
-
-            return cipher.doFinal(encryptedBytes)*/
-            return ManualDESHandler.decrypt(encryptedBytes, secretKey)
+            // First decode from Base64
+            val decodedBytes = Base64.decode(encryptedBytes, Base64.DEFAULT)
+            
+            // Then decrypt with DES
+            return ManualDESHandler.decrypt(decodedBytes, secretKey)
         } catch (e: Exception) {
             throw Exception("Decryption failed: ${e.message}", e)
         }
     }
-
-    /**
-     * Creates a SecretKey from the given key bytes
-     * @param keyBytes Key bytes (must be 8 bytes)
-     * @return SecretKey instance
-     * @throws IllegalArgumentException if key length is invalid
-     */
-    /*private fun createSecretKey(keyBytes: ByteArray): SecretKey {
-        require(keyBytes.size == 8) { "Key must be exactly 8 bytes long" }
-        return SecretKeySpec(keyBytes, ALGORITHM)
-    }*/
 }

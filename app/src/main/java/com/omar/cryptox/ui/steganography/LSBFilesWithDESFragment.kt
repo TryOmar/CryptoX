@@ -300,36 +300,29 @@ class LSBFilesWithDESFragment : Fragment() {
                 throw IOException("Invalid file size in metadata")
             }
             
-            // Get encrypted bytes
-            val encryptedBytes = extractedBytes.slice((8 + metadataLength) until extractedBytes.size).toByteArray()
+            // Extract the encrypted bytes
+            val encryptedBytes = extractedBytes.copyOfRange(metadataBytes.size + 8, extractedBytes.size)
             
-            try {
-                // Decrypt the file content
-                val decryptedBytes = DESHandler.decrypt(encryptedBytes, key.toByteArray())
-                
-                // Verify decrypted size matches original
-                if (decryptedBytes.size != originalFileSize) {
-                    throw IOException("Decrypted file size mismatch: expected $originalFileSize but got ${decryptedBytes.size}")
-                }
-
-                // Update UI
-                binding.layoutExtractedFileDetails.visibility = View.VISIBLE
-                binding.tvExtractedFileName.text = getString(R.string.selected_file, fileName)
-                binding.tvExtractedFileSize.text = getString(R.string.file_size, formatFileSize(originalFileSize.toLong()))
-
-                // Store extracted data for download
-                selectedFileName = fileName
-                selectedFileSize = originalFileSize.toLong()
-                selectedFileType = fileType
-                selectedFileUri = saveToCache(decryptedBytes, fileName)
-
-                showMessage(getString(R.string.file_extracted))
-            } catch (e: IllegalArgumentException) {
-                // Handle specific DES decryption errors
-                throw IOException(e.message ?: "Failed to decrypt file")
-            } catch (e: Exception) {
-                throw IOException("Failed to decrypt file: ${e.message}")
+            // Decrypt the file bytes
+            val decryptedBytes = DESHandler.decrypt(encryptedBytes, key.toByteArray())
+            
+            // Verify decrypted size matches original
+            if (decryptedBytes.size != originalFileSize) {
+                throw IOException("Decrypted file size mismatch: expected $originalFileSize but got ${decryptedBytes.size}")
             }
+
+            // Update UI
+            binding.layoutExtractedFileDetails.visibility = View.VISIBLE
+            binding.tvExtractedFileName.text = getString(R.string.selected_file, fileName)
+            binding.tvExtractedFileSize.text = getString(R.string.file_size, formatFileSize(originalFileSize.toLong()))
+
+            // Store extracted data for download
+            selectedFileName = fileName
+            selectedFileSize = originalFileSize.toLong()
+            selectedFileType = fileType
+            selectedFileUri = saveToCache(decryptedBytes, fileName)
+
+            showMessage(getString(R.string.file_extracted))
         } catch (e: Exception) {
             binding.layoutExtractedFileDetails.visibility = View.GONE
             showError(e.message ?: getString(R.string.error_invalid_image))
