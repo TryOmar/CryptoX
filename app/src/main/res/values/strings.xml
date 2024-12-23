@@ -294,4 +294,6 @@
     <string name="previous">Previous</string>
     <string name="crypto_facts">Cryptography Facts</string>
     <string name="error_no_text_to_copy">No text to copy</string>
+    <string name="text_saved_to_file">Text saved to file: %s</string>
+    <string name="text_saved_to_downloads">Text saved to Downloads folder as %s</string>
 </resources>

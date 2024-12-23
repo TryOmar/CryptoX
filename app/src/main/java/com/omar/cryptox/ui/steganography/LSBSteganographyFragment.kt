@@ -32,6 +32,7 @@ class LSBSteganographyFragment : Fragment() {
     private val binding get() = _binding!!
     private var hideImageBitmap: Bitmap? = null
     private var extractImageBitmap: Bitmap? = null
+    private var extractedFile: File? = null
 
     private val pickImageHideLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
@@ -116,6 +117,8 @@ class LSBSteganographyFragment : Fragment() {
             btnPsnrInfo.setOnClickListener { showPsnrInfoDialog() }
             btnImageInfo.setOnClickListener { showImageInfoDialog() }
             btnCopyExtracted.setOnClickListener { copyExtractedText() }
+            btnSaveFile.setOnClickListener { saveExtractedFile() }
+            btnShareFile.setOnClickListener { shareExtractedFile() }
         }
     }
 
@@ -187,8 +190,34 @@ class LSBSteganographyFragment : Fragment() {
             val extractedBytes = LSBEncoder.decode(bitmap)
             val extractedText = String(extractedBytes)
             
-            binding.etExtractedText.setText(extractedText)
-            showMessage(getString(R.string.success_data_extracted))
+            if (extractedText.length > 1000) {
+                // Save large text as file
+                val filename = "extracted_text_${System.currentTimeMillis()}.txt"
+                val file = File(requireContext().cacheDir, filename)
+                
+                file.writeText(extractedText)
+                extractedFile = file
+
+                // Show file information
+                binding.apply {
+                    etExtractedText.setText("")  // Clear the text field
+                    layoutFileInfo.visibility = View.VISIBLE
+                    tvFileInfo.text = buildString {
+                        appendLine("File: $filename")
+                        appendLine("Size: ${formatSize(file.length())}")
+                        appendLine("Location: ${file.parent}")
+                    }
+                    layoutFileActions.visibility = View.VISIBLE
+                }
+                showMessage(getString(R.string.text_saved_to_downloads, filename))
+            } else {
+                binding.apply {
+                    etExtractedText.setText(extractedText)
+                    layoutFileInfo.visibility = View.GONE
+                    layoutFileActions.visibility = View.GONE
+                }
+                showMessage(getString(R.string.success_data_extracted))
+            }
         } catch (e: Exception) {
             showError(e.message ?: getString(R.string.error_invalid_image))
         }
@@ -272,6 +301,54 @@ class LSBSteganographyFragment : Fragment() {
         val clip = ClipData.newPlainText("Extracted Text", text)
         clipboard.setPrimaryClip(clip)
         showMessage(getString(R.string.text_copied))
+    }
+
+    private fun saveExtractedFile() {
+        val file = extractedFile ?: return
+        try {
+            val filename = file.name
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
+                put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            }
+
+            val uri = requireContext().contentResolver.insert(
+                MediaStore.Files.getContentUri("external"),
+                values
+            ) ?: throw IOException("Failed to create file")
+
+            requireContext().contentResolver.openOutputStream(uri)?.use { outputStream ->
+                file.inputStream().use { input ->
+                    input.copyTo(outputStream)
+                }
+            } ?: throw IOException("Failed to write to file")
+
+            showMessage(getString(R.string.text_saved))
+        } catch (e: Exception) {
+            showError(getString(R.string.error_save_file, e.message))
+        }
+    }
+
+    private fun shareExtractedFile() {
+        val file = extractedFile ?: return
+        try {
+            val contentUri = FileProvider.getUriForFile(
+                requireContext(),
+                "${requireContext().packageName}.fileprovider",
+                file
+            )
+
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_STREAM, contentUri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+
+            startActivity(Intent.createChooser(shareIntent, "Share Text File"))
+        } catch (e: Exception) {
+            showError("Failed to share file: ${e.message}")
+        }
     }
 
     private fun showError(message: String) {
