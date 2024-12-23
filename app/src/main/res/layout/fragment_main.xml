@@ -198,6 +198,7 @@
                 android:layout_marginEnd="8dp"
                 android:text="@string/settings"
                 app:icon="@drawable/ic_settings"
+                app:iconTint="@color/icon_color"
                 style="@style/Widget.App.Button.Themed" />
 
             <com.google.android.material.button.MaterialButton
@@ -208,6 +209,7 @@
                 android:layout_marginStart="8dp"
                 android:text="About"
                 app:icon="@drawable/ic_info"
+                app:iconTint="@color/icon_color"
                 style="@style/Widget.App.Button.Themed" />
         </LinearLayout>
 
