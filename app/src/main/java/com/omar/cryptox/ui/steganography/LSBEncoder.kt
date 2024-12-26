@@ -32,12 +32,12 @@ object LSBEncoder {
             for (y in 0 until bitmap.height) {
                 for (x in 0 until bitmap.width) {
                     if (bitIndex >= bits.size) break
-                    val pixel = bitmap.getPixel(x, y)
+                    val pixel = resultBitmap.getPixel(x, y)
                     val originalRed = Color.red(pixel)
                     val originalGreen = Color.green(pixel)
                     val originalBlue = Color.blue(pixel)
 
-                    // Local function using enclosing scope variables (bitPos, bits, bitIndex)
+                    // Local function using enclosing scope variables
                     fun embed(channel: Int) = if (bitIndex < bits.size)
                         (channel and (1 shl bitPos).inv()) or (bits[bitIndex++] shl bitPos)
                     else channel
