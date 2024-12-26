@@ -25,7 +25,8 @@ object LSBEncoder {
         // Create mutable copy of bitmap
         val resultBitmap = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         var bitIndex = 0
-        var mse = 0.0
+        var mseSum = 0.0
+        var pixelCount = 0L
 
         // Embed bits into the image
         for (bitPos in 0 until 8) { // Iterate over all 8 bits (LSB to MSB)
@@ -46,10 +47,15 @@ object LSBEncoder {
                     val newGreen = embed(originalGreen)
                     val newBlue = embed(originalBlue)
 
-                    // Update MSE
-                    mse += (originalRed - newRed).toDouble().pow(2)
-                    mse += (originalGreen - newGreen).toDouble().pow(2)
-                    mse += (originalBlue - newBlue).toDouble().pow(2)
+                    // Update MSE using incremental calculation
+                    val redDiff = (originalRed - newRed).toDouble()
+                    val greenDiff = (originalGreen - newGreen).toDouble()
+                    val blueDiff = (originalBlue - newBlue).toDouble()
+                    
+                    // Calculate squared differences and update running average
+                    val squaredDiff = (redDiff * redDiff + greenDiff * greenDiff + blueDiff * blueDiff) / 3.0
+                    pixelCount++
+                    mseSum += (squaredDiff - mseSum) / pixelCount
 
                     // Set pixel with modified values
                     resultBitmap.setPixel(x, y, Color.argb(Color.alpha(pixel), newRed, newGreen, newBlue))
@@ -59,9 +65,12 @@ object LSBEncoder {
             if (bitIndex >= bits.size) break
         }
 
-        // Calculate PSNR
-        mse /= (3 * bitmap.width * bitmap.height)
-        val psnr = if (mse > 0) 10 * log10((255.0 * 255.0) / mse) else Double.POSITIVE_INFINITY
+        // Calculate PSNR with numerical stability check
+        val psnr = when {
+            mseSum < 1e-10 -> Double.POSITIVE_INFINITY  // Effectively no difference
+            mseSum > 255.0 * 255.0 -> 0.0  // MSE larger than maximum possible pixel difference
+            else -> 10 * log10((255.0 * 255.0) / mseSum)
+        }
 
         return Pair(resultBitmap, psnr)
     }
