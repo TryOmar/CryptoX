@@ -42,6 +42,7 @@ class MCQAdapter(
                 buttons[index].apply {
                     text = option
                     isEnabled = !question.isAnswered
+                    elevation = 0f // Remove elevation
                     
                     // Restore previous answer state if question was answered
                     if (question.isAnswered) {
@@ -106,17 +107,7 @@ class MCQAdapter(
             val scaleX = button.scaleX
             val scaleY = button.scaleY
             
-            // First, add a subtle elevation animation
-            ValueAnimator.ofFloat(4f, 8f).apply {
-                duration = 150
-                interpolator = AccelerateDecelerateInterpolator()
-                addUpdateListener { animation ->
-                    button.elevation = animation.animatedValue as Float
-                }
-                start()
-            }
-            
-            // Then, add the scale animation
+            // Add a subtle scale animation
             button.animate()
                 .scaleX(1.05f)
                 .scaleY(1.05f)
@@ -140,22 +131,10 @@ class MCQAdapter(
             
             // Get theme-appropriate colors
             val correctColor = if (isNightMode) R.color.correct_answer_dark else R.color.correct_answer_light
-            val correctBgColor = if (isNightMode) R.color.correct_answer_bg_dark else R.color.correct_answer_bg_light
             val wrongColor = if (isNightMode) R.color.wrong_answer_dark else R.color.wrong_answer_light
-            val wrongBgColor = if (isNightMode) R.color.wrong_answer_bg_dark else R.color.wrong_answer_bg_light
             val outlineColor = if (isNightMode) R.color.outline_color_dark else R.color.outline_color_light
 
-            // First, animate the elevation subtly
-            ValueAnimator.ofFloat(button.elevation, 4f).apply {
-                duration = 300
-                interpolator = AccelerateDecelerateInterpolator()
-                addUpdateListener { animation ->
-                    button.elevation = animation.animatedValue as Float
-                }
-                start()
-            }
-
-            // Then set the colors with a fade effect
+            // Animate the color transition
             val colorAnimation = if (isCorrect) {
                 ValueAnimator.ofArgb(
                     ContextCompat.getColor(context, outlineColor),
@@ -178,26 +157,10 @@ class MCQAdapter(
                 }
                 start()
             }
-
-            // Animate the background color very subtly
-            val bgColor = if (isCorrect) {
-                ContextCompat.getColor(context, correctBgColor)
-            } else {
-                ContextCompat.getColor(context, wrongBgColor)
-            }
             
-            ValueAnimator.ofArgb(
-                ContextCompat.getColor(context, android.R.color.transparent),
-                bgColor
-            ).apply {
-                duration = 300
-                interpolator = AccelerateDecelerateInterpolator()
-                addUpdateListener { animation ->
-                    button.setBackgroundColor(animation.animatedValue as Int)
-                }
-                start()
-            }
-
+            // Keep background transparent
+            button.setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
+            
             // Animate stroke width
             ValueAnimator.ofInt(2, 3).apply {
                 duration = 300

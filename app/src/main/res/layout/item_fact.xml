@@ -13,15 +13,61 @@
         android:layout_height="match_parent"
         android:fillViewport="true">
 
-        <TextView
-            android:id="@+id/tvFactContent"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:padding="24dp"
-            android:gravity="center"
-            android:textSize="20sp"
-            android:lineSpacingMultiplier="1.2"
-            android:textColor="?android:attr/textColorPrimary"/>
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvFactContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:lineSpacingMultiplier="1.2"
+                android:textColor="?android:attr/textColorPrimary"/>
+
+            <LinearLayout
+                android:id="@+id/quizOptionsLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="24dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvQuizPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="You've read 5 facts!"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTakeQuiz"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Take Quiz on All Facts"
+                    android:textAllCaps="false"
+                    app:cornerRadius="8dp"
+                    android:layout_marginBottom="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnContinueReading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Continue Reading"
+                    android:textAllCaps="false"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:textColor="?android:attr/textColorPrimary"
+                    app:cornerRadius="8dp"/>
+
+            </LinearLayout>
+        </LinearLayout>
 
     </ScrollView>
 </com.google.android.material.card.MaterialCardView> 

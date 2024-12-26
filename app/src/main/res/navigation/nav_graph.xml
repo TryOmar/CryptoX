@@ -284,7 +284,11 @@
         android:id="@+id/factsFragment"
         android:name="com.omar.cryptox.ui.trivia.FactsFragment"
         android:label="Facts"
-        tools:layout="@layout/fragment_facts" />
+        tools:layout="@layout/fragment_facts">
+        <action
+            android:id="@+id/action_factsFragment_to_mcqFragment"
+            app:destination="@id/mcqFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/mcqFragment"

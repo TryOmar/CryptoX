@@ -5,49 +5,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.omar.cryptox.R
+import com.omar.cryptox.data.CryptoTriviaData
 import com.omar.cryptox.databinding.FragmentFactsBinding
 import com.omar.cryptox.databinding.ItemFactBinding
 
-/**
- * A Fragment that displays interesting facts about cryptography and security.
- * Features include:
- * - Random fact display with animations
- * - Navigation through fact history
- * - No immediate fact repetition
- */
 class FactsFragment : Fragment() {
     private var _binding: FragmentFactsBinding? = null
     private val binding get() = _binding!!
     private lateinit var factsAdapter: FactsAdapter
-    private val viewedFacts = mutableListOf<String>()
-    private val remainingFacts = mutableListOf<String>()
-
-    /**
-     * Collection of cryptography and security facts organized by categories.
-     */
-    private val facts = listOf(
-        // Historical Facts
-        "The word 'cryptography' originates from the Greek words 'kryptos' (hidden) and 'graphein' (to write).",
-        "The Caesar cipher was one of the earliest known encryption techniques, used by Julius Caesar around 58 BC.",
-        "Ancient Greeks developed the first known steganographic technique by writing messages on wooden tablets and covering them with wax.",
-
-        // Modern Cryptography
-        "The Data Encryption Standard (DES) became the first publicly known encryption standard in 1977.",
-        "RSA encryption, developed by Rivest, Shamir, and Adleman, is based on the mathematical complexity of prime number factorization.",
-        "Modern AES encryption is so secure that it would take billions of years to crack using current technology.",
-
-        // Historical Impact
-        "The Enigma machine used in World War II could generate over 158 quintillion different encryption combinations.",
-        "The breaking of the Enigma code by Allied cryptanalysts is estimated to have shortened World War II by two years.",
-
-        // Future Technology
-        "Quantum cryptography represents the future of secure communication, promising theoretically unbreakable encryption.",
-        "Modern steganography can conceal an entire document within a digital image while maintaining the image's visual quality."
-    )
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -60,20 +31,43 @@ class FactsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initializeFacts()
         setupViewPager()
     }
 
-    private fun initializeFacts() {
-        // Start with a random fact
-        remainingFacts.addAll(facts)
-        val firstFact = remainingFacts.random()
-        remainingFacts.remove(firstFact)
-        viewedFacts.add(firstFact)
-    }
-
     private fun setupViewPager() {
-        factsAdapter = FactsAdapter(viewedFacts)
+        // Get first 5 facts
+        val (initialFacts, _) = CryptoTriviaData.getFactsAndQuestions(0, 5)
+        
+        factsAdapter = FactsAdapter(
+            onQuizSelected = { startIndex, totalFacts ->
+                // Navigate to MCQ fragment with all questions read so far
+                findNavController().navigate(
+                    R.id.action_factsFragment_to_mcqFragment,
+                    bundleOf(
+                        "start_index" to 0, // Start from beginning
+                        "question_count" to totalFacts // Include all facts read
+                    )
+                )
+            },
+            onContinueSelected = { currentPosition ->
+                // Calculate the next fact's position
+                val nextPosition = currentPosition + 1
+                binding.viewPager.setCurrentItem(nextPosition, true)
+                
+                // If we're near the end, load more facts
+                if (nextPosition >= factsAdapter.itemCount - 2) {
+                    val startIndex = (nextPosition / 6) * 5 // Calculate actual fact index
+                    if (CryptoTriviaData.hasMoreQuestions(startIndex)) {
+                        val (newFacts, _) = CryptoTriviaData.getFactsAndQuestions(startIndex, 5)
+                        factsAdapter.addFacts(newFacts)
+                    }
+                }
+            }
+        )
+
+        // Add initial facts
+        factsAdapter.addFacts(initialFacts)
+
         binding.viewPager.apply {
             adapter = factsAdapter
             orientation = ViewPager2.ORIENTATION_HORIZONTAL
@@ -85,12 +79,14 @@ class FactsFragment : Fragment() {
             registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
                     super.onPageSelected(position)
-                    // If we're at the last page, add a new random fact
-                    if (position == viewedFacts.size - 1 && remainingFacts.isNotEmpty()) {
-                        val nextFact = remainingFacts.random()
-                        remainingFacts.remove(nextFact)
-                        viewedFacts.add(nextFact)
-                        factsAdapter.notifyItemInserted(viewedFacts.size - 1)
+                    
+                    // If we're near the end, load more facts
+                    if (position >= factsAdapter.itemCount - 2) {
+                        val startIndex = (position / 6) * 5 // Calculate actual fact index
+                        if (CryptoTriviaData.hasMoreQuestions(startIndex)) {
+                            val (newFacts, _) = CryptoTriviaData.getFactsAndQuestions(startIndex, 5)
+                            factsAdapter.addFacts(newFacts)
+                        }
                     }
                 }
             })
@@ -103,27 +99,96 @@ class FactsFragment : Fragment() {
     }
 }
 
-class FactsAdapter(private val facts: List<String>) : 
-    RecyclerView.Adapter<FactsAdapter.FactViewHolder>() {
+class FactsAdapter(
+    private val onQuizSelected: (Int, Int) -> Unit, // startIndex, totalFacts
+    private val onContinueSelected: (Int) -> Unit
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FactViewHolder {
-        val binding = ItemFactBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return FactViewHolder(binding)
+    private val items = mutableListOf<AdapterItem>()
+
+    sealed class AdapterItem {
+        data class Fact(val content: String) : AdapterItem()
+        data class QuizOption(val startIndex: Int, val totalFacts: Int) : AdapterItem()
     }
 
-    override fun onBindViewHolder(holder: FactViewHolder, position: Int) {
-        holder.bind(facts[position])
+    companion object {
+        private const val VIEW_TYPE_FACT = 0
+        private const val VIEW_TYPE_QUIZ_OPTION = 1
     }
 
-    override fun getItemCount() = facts.size
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        return when (viewType) {
+            VIEW_TYPE_FACT -> {
+                val binding = ItemFactBinding.inflate(inflater, parent, false)
+                FactViewHolder(binding)
+            }
+            VIEW_TYPE_QUIZ_OPTION -> {
+                val binding = ItemFactBinding.inflate(inflater, parent, false)
+                QuizOptionViewHolder(binding)
+            }
+            else -> throw IllegalArgumentException("Invalid view type")
+        }
+    }
 
-    class FactViewHolder(private val binding: ItemFactBinding) : 
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        when (val item = items[position]) {
+            is AdapterItem.Fact -> (holder as FactViewHolder).bind(item.content)
+            is AdapterItem.QuizOption -> (holder as QuizOptionViewHolder).bind(item.startIndex, item.totalFacts)
+        }
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return when (items[position]) {
+            is AdapterItem.Fact -> VIEW_TYPE_FACT
+            is AdapterItem.QuizOption -> VIEW_TYPE_QUIZ_OPTION
+        }
+    }
+
+    override fun getItemCount() = items.size
+
+    fun addFacts(newFacts: List<String>) {
+        val startPosition = items.size
+        val totalFacts = items.count { it is AdapterItem.Fact } + newFacts.size
+        
+        // Add facts and quiz option
+        newFacts.forEach { fact ->
+            items.add(AdapterItem.Fact(fact))
+        }
+        items.add(AdapterItem.QuizOption(0, totalFacts))
+        
+        notifyItemRangeInserted(startPosition, newFacts.size + 1)
+    }
+
+    inner class FactViewHolder(private val binding: ItemFactBinding) : 
         RecyclerView.ViewHolder(binding.root) {
         
         fun bind(fact: String) {
             binding.tvFactContent.text = fact
+            binding.quizOptionsLayout.visibility = View.GONE
+        }
+    }
+
+    inner class QuizOptionViewHolder(private val binding: ItemFactBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+        
+        fun bind(startIndex: Int, totalFacts: Int) {
+            // Hide fact content and show only quiz options
+            binding.tvFactContent.visibility = View.GONE
+            binding.quizOptionsLayout.visibility = View.VISIBLE
+
+            // Update text to show total facts
+            binding.tvQuizPrompt.text = "You've read ${totalFacts} facts!"
+            binding.btnTakeQuiz.text = "Take Quiz on All ${totalFacts} Facts"
+            
+            // Set up button click listeners
+            binding.btnTakeQuiz.setOnClickListener {
+                onQuizSelected(startIndex, totalFacts)
+            }
+            
+            binding.btnContinueReading.setOnClickListener {
+                onContinueSelected(adapterPosition)
+            }
         }
     }
 }

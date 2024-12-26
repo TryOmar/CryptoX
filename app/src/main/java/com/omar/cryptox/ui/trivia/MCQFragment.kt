@@ -6,39 +6,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
+import com.omar.cryptox.data.CryptoTriviaData
 import com.omar.cryptox.databinding.FragmentMcqBinding
 
 class MCQFragment : Fragment() {
     private var _binding: FragmentMcqBinding? = null
     private val binding get() = _binding!!
     private lateinit var mcqAdapter: MCQAdapter
-
-    // Sample questions - replace with your actual questions
-    private val questions = listOf(
-        MCQQuestion(
-            1,
-            "What is cryptography?",
-            listOf(
-                "A type of writing system",
-                "The art of protecting information by transforming it into an unreadable format",
-                "A computer programming language",
-                "A method of storing data"
-            ),
-            1
-        ),
-        MCQQuestion(
-            2,
-            "Which of these is NOT a type of cryptographic algorithm?",
-            listOf(
-                "AES",
-                "RSA",
-                "HTML",
-                "DES"
-            ),
-            2
-        ),
-        // Add more questions here
-    )
+    private var currentQuestions = mutableListOf<MCQQuestion>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -51,16 +26,36 @@ class MCQFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupViewPager()
+        setupQuestions()
     }
 
-    private fun setupViewPager() {
-        mcqAdapter = MCQAdapter(questions) { position ->
-            // Auto-advance to next question after 3 seconds
-            if (position < questions.size - 1) {
+    private fun setupQuestions() {
+        // Get total questions count from arguments
+        val questionCount = arguments?.getInt("question_count", 5) ?: 5
+
+        // Get all questions from CryptoTriviaData
+        currentQuestions.clear()
+        var currentIndex = 0
+        
+        // Keep fetching questions in batches of 5 until we have enough
+        while (currentQuestions.size < questionCount && CryptoTriviaData.hasMoreQuestions(currentIndex)) {
+            val (_, questions) = CryptoTriviaData.getFactsAndQuestions(currentIndex, 5)
+            currentQuestions.addAll(questions)
+            currentIndex += 5
+        }
+
+        // Take only the required number of questions
+        val finalQuestions = currentQuestions.take(questionCount)
+
+        // Update title to show total questions
+        binding.tvTitle.text = "Quiz (${finalQuestions.size} Questions)"
+
+        mcqAdapter = MCQAdapter(finalQuestions) { position ->
+            // Auto-advance to next question after a delay
+            if (position < finalQuestions.size - 1) {
                 binding.viewPager.postDelayed({
                     binding.viewPager.currentItem = position + 1
-                }, 3000)
+                }, 1500)
             }
         }
 
@@ -70,11 +65,24 @@ class MCQFragment : Fragment() {
             
             // Add page transformation for better visual effect
             setPageTransformer(MCQPageTransformer())
+
+            // Update question counter
+            registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    binding.tvHint.text = "Question ${position + 1} of ${finalQuestions.size}"
+                }
+            })
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // Reset all questions
+        currentQuestions.forEach { question ->
+            question.isAnswered = false
+            question.selectedAnswerIndex = -1
+        }
         _binding = null
     }
 }
