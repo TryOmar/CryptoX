@@ -1,27 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Cache directory -->
     <cache-path
-        name="cache"
+        name="shared_files"
         path="." />
-    
-    <!-- For shared images -->
-    <cache-path
-        name="shared_images"
-        path="shared_images/" />
-        
-    <!-- External cache directory -->
-    <external-cache-path
-        name="external_cache"
+    <files-path
+        name="files"
         path="." />
-        
-    <!-- External files directory -->
+    <external-path
+        name="external"
+        path="." />
     <external-files-path
         name="external_files"
         path="." />
-        
-    <!-- Internal files directory -->
-    <files-path
-        name="files"
+    <external-cache-path
+        name="external_cache"
         path="." />
 </paths> 
