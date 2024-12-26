@@ -36,6 +36,12 @@ CryptoX is a modern Android application that combines classical cryptography wit
 - **Name Generator**: Generate random names
 - **Text Generator**: Create Lorem Ipsum text with custom length
 
+### Trivia Section
+- **Cryptography Facts**: Learn interesting facts about cryptography history
+- **Interactive Quiz**: Test your knowledge with MCQs
+- **Dynamic Content**: New facts added regularly
+- **Engaging Animations**: Smooth transitions between questions
+
 ## Technical Implementation
 
 ### Built With
