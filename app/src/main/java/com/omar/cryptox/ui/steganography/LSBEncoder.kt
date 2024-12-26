@@ -71,26 +71,33 @@ object LSBEncoder {
         val decodedBytes = mutableListOf<Byte>()
         var length: Int? = null
         var bytesRead = 0
+        var bitIndex = 0
 
-        for (y in 0 until bitmap.height) {
-            for (x in 0 until bitmap.width) {
-                val pixel = bitmap.getPixel(x, y)
-                bits.add(Color.red(pixel) and 1)
-                bits.add(Color.green(pixel) and 1)
-                bits.add(Color.blue(pixel) and 1)
+        // Local function to extract bits from a channel
+        fun extract(channel: Int, bitPos: Int): Int = (channel shr bitPos) and 1
 
-                while (bits.size >= 8) {
-                    val byte = bits.take(8).fold(0) { acc, bit -> (acc shl 1) or bit }.toByte()
-                    bits.subList(0, 8).clear()
-                    decodedBytes.add(byte)
-                    bytesRead++
+        for (bitPos in 0 until 8) { // Iterate over all 8 bits (LSB to MSB)
+            for (y in 0 until bitmap.height) {
+                for (x in 0 until bitmap.width) {
+                    val pixel = bitmap.getPixel(x, y)
+                    
+                    bits.add(extract(Color.red(pixel), bitPos))
+                    bits.add(extract(Color.green(pixel), bitPos))
+                    bits.add(extract(Color.blue(pixel), bitPos))
 
-                    // First read the length (stored in first 4 bytes)
-                    if (bytesRead == LENGTH_BYTES) {
-                        length = decodedBytes.toByteArray().toInt()
-                        decodedBytes.clear() // Clear the length bytes
-                    } else if (length != null && decodedBytes.size == length) {
-                        return decodedBytes.toByteArray()
+                    while (bits.size >= 8) {
+                        val byte = bits.take(8).fold(0) { acc, bit -> (acc shl 1) or bit }.toByte()
+                        bits.subList(0, 8).clear()
+                        decodedBytes.add(byte)
+                        bytesRead++
+
+                        // First read the length (stored in first 4 bytes)
+                        if (bytesRead == LENGTH_BYTES) {
+                            length = decodedBytes.toByteArray().toInt()
+                            decodedBytes.clear() // Clear the length bytes
+                        } else if (length != null && decodedBytes.size == length) {
+                            return decodedBytes.toByteArray()
+                        }
                     }
                 }
             }
