@@ -296,4 +296,12 @@
     <string name="error_no_text_to_copy">No text to copy</string>
     <string name="text_saved_to_file">Text saved to file: %s</string>
     <string name="text_saved_to_downloads">Text saved to Downloads folder as %s</string>
+    <!-- Add these strings -->
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_description">Got suggestions or found a bug? We\'d love to hear from you!</string>
+    <string name="give_feedback">Give Feedback</string>
+    <string name="feedback_dialog_title">Ready? 🚀</string>
+    <string name="feedback_dialog_message">You\'ll be redirected to our feedback form.</string>
+    <string name="feedback_dialog_positive">Sure!</string>
+    <string name="feedback_dialog_negative">Later</string>
 </resources>

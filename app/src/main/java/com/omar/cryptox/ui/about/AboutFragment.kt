@@ -1,6 +1,8 @@
 package com.omar.cryptox.ui.about
 
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,6 +26,7 @@ class AboutFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupVersionInfo()
+        setupFeedbackButton()
     }
 
     private fun setupVersionInfo() {
@@ -33,6 +36,18 @@ class AboutFragment : Fragment() {
         } catch (e: PackageManager.NameNotFoundException) {
             binding.tvVersion.text = "Version 1.0.0"
         }
+    }
+
+    private fun setupFeedbackButton() {
+        binding.btnGiveFeedback.setOnClickListener {
+            openFeedbackForm()
+        }
+    }
+
+    private fun openFeedbackForm() {
+        val feedbackUrl = "https://forms.gle/hYJ3xKsZiiXLG1v87"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(feedbackUrl))
+        startActivity(intent)
     }
 
     override fun onDestroyView() {
