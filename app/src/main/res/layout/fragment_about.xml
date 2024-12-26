@@ -72,7 +72,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="CryptoX is a comprehensive cryptography and security toolkit designed to help users learn and practice various encryption techniques. From classical ciphers to modern encryption methods, CryptoX provides an interactive platform for exploring the world of cryptography."
+                    android:text="CryptoX is your all-in-one toolkit for cryptography and steganography, designed to make data security accessible and engaging. Perfect for both learning and practical applications."
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -101,7 +101,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="• Classical Cryptography: Caesar, Simple Substitution, and more\n• Modern Encryption: DES implementation\n• Steganography Tools: LSB-based image steganography\n• Random Generators: Numbers, passwords, and text\n• Interactive Learning: Cryptography facts and quizzes\n• Dark Mode Support"
+                    android:text="• Classical Ciphers\n• Modern Encryption\n• Image Steganography\n• Password Generator\n• Random Number Generator\n• Text Generator\n• Cryptography Quiz\n• Educational Facts"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -130,7 +130,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Developed by Omar\nMaterial Design 3 Components\nAndroid Jetpack Libraries"
+                    android:text="Developed by Omar Abbas"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
