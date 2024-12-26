@@ -341,7 +341,7 @@ class LSBFilesWithDESFragment : Fragment() {
             // Get content URI using FileProvider
             return FileProvider.getUriForFile(
                 requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                "${requireContext().packageName}.provider",
                 file
             )
         } catch (e: Exception) {
@@ -428,7 +428,7 @@ class LSBFilesWithDESFragment : Fragment() {
 
             val contentUri = FileProvider.getUriForFile(
                 requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                "${requireContext().packageName}.provider",
                 file
             )
 

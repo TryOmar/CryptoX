@@ -274,7 +274,7 @@ class LSBSteganographyFragment : Fragment() {
 
             val contentUri = FileProvider.getUriForFile(
                 requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                "${requireContext().packageName}.provider",
                 file
             )
 
@@ -335,7 +335,7 @@ class LSBSteganographyFragment : Fragment() {
         try {
             val contentUri = FileProvider.getUriForFile(
                 requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                "${requireContext().packageName}.provider",
                 file
             )
 

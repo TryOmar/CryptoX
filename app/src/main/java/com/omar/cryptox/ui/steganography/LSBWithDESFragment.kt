@@ -273,7 +273,7 @@ class LSBWithDESFragment : Fragment() {
 
             val contentUri = FileProvider.getUriForFile(
                 requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                "${requireContext().packageName}.provider",
                 file
             )
 
