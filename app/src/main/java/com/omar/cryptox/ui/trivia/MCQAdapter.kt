@@ -59,8 +59,21 @@ class MCQAdapter(
                         }
                     } else {
                         // Reset button appearance
-                        strokeColor = ColorStateList.valueOf(context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_medium))
-                        setTextColor(context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_high_type))
+                        val isNightMode = (context.resources.configuration.uiMode and 
+                            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                        
+                        strokeColor = ColorStateList.valueOf(
+                            ContextCompat.getColor(context, 
+                                if (isNightMode) R.color.outline_color_dark 
+                                else R.color.outline_color_light
+                            )
+                        )
+                        setTextColor(
+                            ContextCompat.getColor(context, 
+                                if (isNightMode) android.R.color.white 
+                                else android.R.color.black
+                            )
+                        )
                         setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
                     }
                     
@@ -97,18 +110,26 @@ class MCQAdapter(
 
         private fun setButtonColor(button: MaterialButton, isCorrect: Boolean) {
             val context = button.context
+            val isNightMode = (context.resources.configuration.uiMode and 
+                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             
-            val color = if (isCorrect) {
-                context.getColor(com.google.android.material.R.color.material_on_primary_emphasis_high_type)
+            // Get theme-appropriate colors
+            val correctColor = if (isNightMode) R.color.correct_answer_dark else R.color.correct_answer_light
+            val wrongColor = if (isNightMode) R.color.wrong_answer_dark else R.color.wrong_answer_light
+            val outlineColor = if (isNightMode) R.color.outline_color_dark else R.color.outline_color_light
+
+            // Animate the color transition
+            val colorAnimation = if (isCorrect) {
+                ValueAnimator.ofArgb(
+                    ContextCompat.getColor(context, outlineColor),
+                    ContextCompat.getColor(context, correctColor)
+                )
             } else {
-                context.getColor(com.google.android.material.R.color.error_color_material_light)
+                ValueAnimator.ofArgb(
+                    ContextCompat.getColor(context, outlineColor),
+                    ContextCompat.getColor(context, wrongColor)
+                )
             }
-            
-            // Start color animation
-            val colorAnimation = ValueAnimator.ofArgb(
-                context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_medium),
-                color
-            )
 
             colorAnimation.apply {
                 duration = 300
@@ -136,6 +157,10 @@ class MCQAdapter(
         }
 
         private fun animateButtonSelection(button: MaterialButton) {
+            val scaleX = button.scaleX
+            val scaleY = button.scaleY
+            
+            // Add a subtle scale animation
             button.animate()
                 .scaleX(1.05f)
                 .scaleY(1.05f)
@@ -143,9 +168,10 @@ class MCQAdapter(
                 .setInterpolator(AccelerateDecelerateInterpolator())
                 .withEndAction {
                     button.animate()
-                        .scaleX(1f)
-                        .scaleY(1f)
+                        .scaleX(scaleX)
+                        .scaleY(scaleY)
                         .setDuration(150)
+                        .setInterpolator(AccelerateDecelerateInterpolator())
                         .start()
                 }
                 .start()

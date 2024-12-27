@@ -37,7 +37,13 @@ class MCQFragment : Fragment() {
             viewLifecycleOwner,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    navigateToTrivia()
+                    // If we're not on the first question, go back to previous question
+                    if (binding.viewPager.currentItem > 0) {
+                        binding.viewPager.currentItem = binding.viewPager.currentItem - 1
+                    } else {
+                        // If on first question, navigate back to trivia
+                        navigateToTrivia()
+                    }
                 }
             }
         )
@@ -62,6 +68,7 @@ class MCQFragment : Fragment() {
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
+                // Always navigate back to trivia page when toolbar back is clicked
                 navigateToTrivia()
                 true
             }
@@ -112,8 +119,17 @@ class MCQFragment : Fragment() {
             adapter = mcqAdapter
             orientation = ViewPager2.ORIENTATION_HORIZONTAL
             
-            // Disable swiping back to previous questions
-            isUserInputEnabled = false
+            // Enable swiping in both directions
+            isUserInputEnabled = true
+
+            // Register callback to update UI when page changes
+            registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    // Update progress or any other UI elements if needed
+                    binding.tvTitle.text = "Quiz (${position + 1}/${finalQuestions.size})"
+                }
+            })
         }
     }
 
