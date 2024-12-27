@@ -7,8 +7,8 @@ data class TriviaItem(
     val correctAnswer: Int // Index of correct option (0-3)
 )
 
-object QuizData {
-    val cryptoQuizData = listOf(
+object TriviaData {
+    val allTriviaData = listOf(
         //  Classical Cryptography
         TriviaItem(
             fact = "Caesar cipher shifts letters by a fixed number in the alphabet",

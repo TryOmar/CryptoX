@@ -4,15 +4,15 @@ import com.omar.cryptox.ui.trivia.MCQQuestion
 
 object CryptoTriviaData {
     // Get all facts from QuizData
-    val facts: List<String> = QuizData.cryptoQuizData.map { it.fact }
+    val facts: List<String> = TriviaData.allTriviaData.map { it.fact }
 
     // Convert QuizData items to MCQQuestion format
-    val mcqQuestions: List<MCQQuestion> = QuizData.cryptoQuizData.mapIndexed { index, quizItem ->
+    val mcqQuestions: List<MCQQuestion> = TriviaData.allTriviaData.mapIndexed { index, triviaItem ->
         MCQQuestion(
             questionNumber = index + 1,
-            question = quizItem.question,
-            options = quizItem.options,
-            correctAnswerIndex = quizItem.correctAnswer
+            question = triviaItem.question,
+            options = triviaItem.options,
+            correctAnswerIndex = triviaItem.correctAnswer
         )
     }
 
