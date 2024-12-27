@@ -20,6 +20,12 @@ class FactsFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var factsAdapter: FactsAdapter
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Enable options menu
+        setHasOptionsMenu(true)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -31,12 +37,36 @@ class FactsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupToolbar()
         setupViewPager()
     }
 
+    private fun setupToolbar() {
+        // Enable back button in toolbar
+        (requireActivity() as androidx.appcompat.app.AppCompatActivity).supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setDisplayShowHomeEnabled(true)
+        }
+    }
+
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                // Go back to parent (trivia page)
+                findNavController().popBackStack()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
     private fun setupViewPager() {
-        // Get first 5 facts
-        val (initialFacts, _) = CryptoTriviaData.getFactsAndQuestions(0, 5)
+        // Reset and shuffle questions when starting Facts
+        CryptoTriviaData.resetAndShuffle()
+        
+        // Get first 5 facts from trivia items
+        val initialTriviaItems = CryptoTriviaData.getTriviaItems()
+        val initialFacts = initialTriviaItems.map { it.fact }
         
         factsAdapter = FactsAdapter(
             onQuizSelected = { startIndex, totalFacts ->
@@ -44,8 +74,8 @@ class FactsFragment : Fragment() {
                 findNavController().navigate(
                     R.id.action_factsFragment_to_mcqFragment,
                     bundleOf(
-                        "start_index" to 0, // Start from beginning
-                        "question_count" to totalFacts // Include all facts read
+                        "question_count" to totalFacts, // Include all facts read
+                        "from_facts" to true // Indicate this is from facts page
                     )
                 )
             },
@@ -56,9 +86,9 @@ class FactsFragment : Fragment() {
                 
                 // If we're near the end, load more facts
                 if (nextPosition >= factsAdapter.itemCount - 2) {
-                    val startIndex = (nextPosition / 6) * 5 // Calculate actual fact index
-                    if (CryptoTriviaData.hasMoreQuestions(startIndex)) {
-                        val (newFacts, _) = CryptoTriviaData.getFactsAndQuestions(startIndex, 5)
+                    if (CryptoTriviaData.hasMoreQuestions()) {
+                        val newTriviaItems = CryptoTriviaData.getTriviaItems()
+                        val newFacts = newTriviaItems.map { it.fact }
                         factsAdapter.addFacts(newFacts)
                     }
                 }
@@ -82,9 +112,9 @@ class FactsFragment : Fragment() {
                     
                     // If we're near the end, load more facts
                     if (position >= factsAdapter.itemCount - 2) {
-                        val startIndex = (position / 6) * 5 // Calculate actual fact index
-                        if (CryptoTriviaData.hasMoreQuestions(startIndex)) {
-                            val (newFacts, _) = CryptoTriviaData.getFactsAndQuestions(startIndex, 5)
+                        if (CryptoTriviaData.hasMoreQuestions()) {
+                            val newTriviaItems = CryptoTriviaData.getTriviaItems()
+                            val newFacts = newTriviaItems.map { it.fact }
                             factsAdapter.addFacts(newFacts)
                         }
                     }

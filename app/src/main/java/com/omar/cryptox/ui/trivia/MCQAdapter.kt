@@ -14,10 +14,11 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.omar.cryptox.R
+import com.omar.cryptox.data.TriviaItem
 import com.omar.cryptox.databinding.ItemMcqQuestionBinding
 
 class MCQAdapter(
-    private val questions: List<MCQQuestion>,
+    private val questions: List<TriviaItem>,
     private val onAnswerSelected: (Int) -> Unit
 ) : RecyclerView.Adapter<MCQAdapter.QuestionViewHolder>() {
 
@@ -29,7 +30,7 @@ class MCQAdapter(
             binding.btnOptionD
         )
 
-        fun bind(question: MCQQuestion) {
+        fun bind(question: TriviaItem) {
             // Set progress
             val progress = ((question.questionNumber.toFloat() / questions.size) * 100).toInt()
             binding.progressIndicator.setProgress(progress, true)
@@ -47,35 +48,26 @@ class MCQAdapter(
                     // Restore previous answer state if question was answered
                     if (question.isAnswered) {
                         when (index) {
-                            question.correctAnswerIndex -> {
+                            question.correctAnswer -> {
                                 setButtonColor(this, true)
                             }
-                            question.selectedAnswerIndex -> {
-                                if (index != question.correctAnswerIndex) {
+                            question.selectedAnswer -> {
+                                if (index != question.correctAnswer) {
                                     setButtonColor(this, false)
                                 }
                             }
                         }
                     } else {
                         // Reset button appearance
-                        strokeColor = ColorStateList.valueOf(
-                            ContextCompat.getColor(context, 
-                                if ((context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) 
-                                    == Configuration.UI_MODE_NIGHT_YES)
-                                R.color.outline_color_dark else R.color.outline_color_light
-                            )
-                        )
-                        setTextColor(ContextCompat.getColor(context, 
-                            if ((context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) 
-                                == Configuration.UI_MODE_NIGHT_YES)
-                            android.R.color.white else android.R.color.black))
+                        strokeColor = ColorStateList.valueOf(context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_medium))
+                        setTextColor(context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_high_type))
                         setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
                     }
-
+                    
                     setOnClickListener {
                         if (!question.isAnswered) {
                             question.isAnswered = true
-                            question.selectedAnswerIndex = index
+                            question.selectedAnswer = index
                             
                             // Disable all buttons
                             buttons.forEach { it.isEnabled = false }
@@ -85,67 +77,38 @@ class MCQAdapter(
                             
                             // Show correct/incorrect feedback with animation
                             Handler(Looper.getMainLooper()).postDelayed({
-                                if (index == question.correctAnswerIndex) {
+                                if (index == question.correctAnswer) {
                                     setButtonColor(this, true)
                                 } else {
                                     setButtonColor(this, false)
                                     // Show correct answer with animation
-                                    animateButtonSelection(buttons[question.correctAnswerIndex])
-                                    setButtonColor(buttons[question.correctAnswerIndex], true)
+                                    animateButtonSelection(buttons[question.correctAnswer])
+                                    setButtonColor(buttons[question.correctAnswer], true)
                                 }
+                                
+                                // Notify fragment about answer selection
+                                onAnswerSelected(adapterPosition)
                             }, 300)
-
-                            // Notify answer selection
-                            onAnswerSelected(adapterPosition)
                         }
                     }
                 }
             }
         }
 
-        private fun animateButtonSelection(button: MaterialButton) {
-            val scaleX = button.scaleX
-            val scaleY = button.scaleY
-            
-            // Add a subtle scale animation
-            button.animate()
-                .scaleX(1.05f)
-                .scaleY(1.05f)
-                .setDuration(150)
-                .setInterpolator(AccelerateDecelerateInterpolator())
-                .withEndAction {
-                    button.animate()
-                        .scaleX(scaleX)
-                        .scaleY(scaleY)
-                        .setDuration(150)
-                        .setInterpolator(AccelerateDecelerateInterpolator())
-                        .start()
-                }
-                .start()
-        }
-
         private fun setButtonColor(button: MaterialButton, isCorrect: Boolean) {
             val context = button.context
-            val isNightMode = (context.resources.configuration.uiMode and 
-                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             
-            // Get theme-appropriate colors
-            val correctColor = if (isNightMode) R.color.correct_answer_dark else R.color.correct_answer_light
-            val wrongColor = if (isNightMode) R.color.wrong_answer_dark else R.color.wrong_answer_light
-            val outlineColor = if (isNightMode) R.color.outline_color_dark else R.color.outline_color_light
-
-            // Animate the color transition
-            val colorAnimation = if (isCorrect) {
-                ValueAnimator.ofArgb(
-                    ContextCompat.getColor(context, outlineColor),
-                    ContextCompat.getColor(context, correctColor)
-                )
+            val color = if (isCorrect) {
+                context.getColor(com.google.android.material.R.color.material_on_primary_emphasis_high_type)
             } else {
-                ValueAnimator.ofArgb(
-                    ContextCompat.getColor(context, outlineColor),
-                    ContextCompat.getColor(context, wrongColor)
-                )
+                context.getColor(com.google.android.material.R.color.error_color_material_light)
             }
+            
+            // Start color animation
+            val colorAnimation = ValueAnimator.ofArgb(
+                context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_medium),
+                color
+            )
 
             colorAnimation.apply {
                 duration = 300
@@ -170,6 +133,22 @@ class MCQAdapter(
                 }
                 start()
             }
+        }
+
+        private fun animateButtonSelection(button: MaterialButton) {
+            button.animate()
+                .scaleX(1.05f)
+                .scaleY(1.05f)
+                .setDuration(150)
+                .setInterpolator(AccelerateDecelerateInterpolator())
+                .withEndAction {
+                    button.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(150)
+                        .start()
+                }
+                .start()
         }
     }
 

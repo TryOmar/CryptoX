@@ -4,16 +4,26 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
+import com.omar.cryptox.R
 import com.omar.cryptox.data.CryptoTriviaData
+import com.omar.cryptox.data.TriviaItem
 import com.omar.cryptox.databinding.FragmentMcqBinding
 
 class MCQFragment : Fragment() {
     private var _binding: FragmentMcqBinding? = null
     private val binding get() = _binding!!
     private lateinit var mcqAdapter: MCQAdapter
-    private var currentQuestions = mutableListOf<MCQQuestion>()
+    private var currentQuestions = mutableListOf<TriviaItem>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Enable options menu
+        setHasOptionsMenu(true)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -21,27 +31,66 @@ class MCQFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentMcqBinding.inflate(inflater, container, false)
+        
+        // Handle system back button press
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    navigateToTrivia()
+                }
+            }
+        )
+        
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupToolbar()
         setupQuestions()
     }
 
-    private fun setupQuestions() {
-        // Get total questions count from arguments
-        val questionCount = arguments?.getInt("question_count", 5) ?: 5
+    private fun setupToolbar() {
+        // Enable back button in toolbar
+        (requireActivity() as androidx.appcompat.app.AppCompatActivity).supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setDisplayShowHomeEnabled(true)
+        }
+    }
 
-        // Get all questions from CryptoTriviaData
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                navigateToTrivia()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    private fun navigateToTrivia() {
+        // Always go back to trivia page, even if we came from facts
+        findNavController().popBackStack(R.id.triviaFragment, false)
+    }
+
+    private fun setupQuestions() {
+        // Get arguments
+        val questionCount = arguments?.getInt("question_count", 5) ?: 5
+        val isFromFacts = arguments?.getBoolean("from_facts", false) ?: false
+
+        // Get questions based on source
         currentQuestions.clear()
-        var currentIndex = 0
-        
-        // Keep fetching questions in batches of 5 until we have enough
-        while (currentQuestions.size < questionCount && CryptoTriviaData.hasMoreQuestions(currentIndex)) {
-            val (_, questions) = CryptoTriviaData.getFactsAndQuestions(currentIndex, 5)
-            currentQuestions.addAll(questions)
-            currentIndex += 5
+        if (isFromFacts) {
+            // Get questions from current facts session
+            currentQuestions.addAll(CryptoTriviaData.getSpecificTriviaItems(questionCount))
+        } else {
+            // Reset and get new random questions
+            CryptoTriviaData.resetAndShuffle()
+            while (currentQuestions.size < questionCount && CryptoTriviaData.hasMoreQuestions()) {
+                val questions = CryptoTriviaData.getTriviaItems()
+                currentQuestions.addAll(questions)
+            }
         }
 
         // Take only the required number of questions
@@ -63,64 +112,13 @@ class MCQFragment : Fragment() {
             adapter = mcqAdapter
             orientation = ViewPager2.ORIENTATION_HORIZONTAL
             
-            // Add page transformation for better visual effect
-            setPageTransformer(MCQPageTransformer())
-
-            // Update question counter
-            registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-                override fun onPageSelected(position: Int) {
-                    super.onPageSelected(position)
-                    binding.tvHint.text = "Question ${position + 1} of ${finalQuestions.size}"
-                }
-            })
+            // Disable swiping back to previous questions
+            isUserInputEnabled = false
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        // Reset all questions
-        currentQuestions.forEach { question ->
-            question.isAnswered = false
-            question.selectedAnswerIndex = -1
-        }
         _binding = null
-    }
-}
-
-class MCQPageTransformer : ViewPager2.PageTransformer {
-    private val MIN_SCALE = 0.85f
-    private val MIN_ALPHA = 0.5f
-
-    override fun transformPage(page: View, position: Float) {
-        val pageWidth = page.width
-        val pageHeight = page.height
-
-        when {
-            position < -1 -> { // Page is far off-screen to the left
-                page.alpha = 0f
-            }
-            position <= 1 -> { // Page is visible or entering
-                // Scale the page down (between MIN_SCALE and 1)
-                val scaleFactor = MIN_SCALE.coerceAtLeast(1 - kotlin.math.abs(position))
-                val vertMargin = pageHeight * (1 - scaleFactor) / 2
-                val horzMargin = pageWidth * (1 - scaleFactor) / 2
-                
-                if (position < 0) {
-                    page.translationX = horzMargin - vertMargin / 2
-                } else {
-                    page.translationX = -horzMargin + vertMargin / 2
-                }
-
-                // Scale the page
-                page.scaleX = scaleFactor
-                page.scaleY = scaleFactor
-
-                // Fade the page relative to its size.
-                page.alpha = MIN_ALPHA + (scaleFactor - MIN_SCALE) / (1 - MIN_SCALE) * (1 - MIN_ALPHA)
-            }
-            else -> { // Page is far off-screen to the right
-                page.alpha = 0f
-            }
-        }
     }
 } 

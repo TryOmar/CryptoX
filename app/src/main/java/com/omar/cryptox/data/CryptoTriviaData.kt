@@ -1,35 +1,52 @@
 package com.omar.cryptox.data
 
-import com.omar.cryptox.ui.trivia.MCQQuestion
-
 object CryptoTriviaData {
-    // Get all facts from QuizData
-    val facts: List<String> = TriviaData.allTriviaData.map { it.fact }
+    private var currentIndex = 0
+    private var shuffledTriviaItems: List<TriviaItem> = emptyList()
 
-    // Convert QuizData items to MCQQuestion format
-    val mcqQuestions: List<MCQQuestion> = TriviaData.allTriviaData.mapIndexed { index, triviaItem ->
-        MCQQuestion(
-            questionNumber = index + 1,
-            question = triviaItem.question,
-            options = triviaItem.options,
-            correctAnswerIndex = triviaItem.correctAnswer
-        )
+    init {
+        resetAndShuffle()
     }
 
-    // Get a subset of facts and their corresponding MCQ questions
-    fun getFactsAndQuestions(startIndex: Int, count: Int = 5): Pair<List<String>, List<MCQQuestion>> {
-        require(startIndex >= 0 && startIndex < facts.size) { "Invalid start index" }
-        require(count > 0) { "Count must be positive" }
+    // Get 5 trivia items starting from current index and increment index
+    fun getTriviaItems(): List<TriviaItem> {
+        val items = shuffledTriviaItems.subList(
+            currentIndex,
+            minOf(currentIndex + 5, shuffledTriviaItems.size)
+        )
+        currentIndex += 5
+        return items
+    }
+
+    // Get specific trivia items for facts-based quiz
+    fun getSpecificTriviaItems(count: Int): List<TriviaItem> {
+        return shuffledTriviaItems.take(count)
+    }
+
+    // Check if there are more questions available
+    fun hasMoreQuestions(): Boolean {
+        return currentIndex < shuffledTriviaItems.size
+    }
+
+    // Reset index and shuffle all questions
+    fun resetAndShuffle() {
+        currentIndex = 0
+        // Get all items and shuffle them
+        shuffledTriviaItems = TriviaData.allTriviaData
+            .shuffled()
+            .mapIndexed { index, item -> item.copy(questionNumber = index + 1) }
+            .map { shuffleOptions(it) }
+    }
+
+    // Shuffle options of a single trivia item and update correct answer
+    private fun shuffleOptions(item: TriviaItem): TriviaItem {
+        val correctOption = item.options[item.correctAnswer]
+        val shuffledOptions = item.options.shuffled()
+        val newCorrectAnswer = shuffledOptions.indexOf(correctOption)
         
-        val endIndex = minOf(startIndex + count, facts.size)
-        return Pair(
-            facts.subList(startIndex, endIndex),
-            mcqQuestions.subList(startIndex, endIndex)
+        return item.copy(
+            options = shuffledOptions,
+            correctAnswer = newCorrectAnswer
         )
-    }
-
-    // Check if there are more questions available after the given index
-    fun hasMoreQuestions(currentIndex: Int): Boolean {
-        return currentIndex < facts.size - 1
     }
 } 

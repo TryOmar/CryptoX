@@ -4,7 +4,10 @@ data class TriviaItem(
     val fact: String,
     val question: String,
     val options: List<String>,
-    val correctAnswer: Int // Index of correct option (0-3)
+    val correctAnswer: Int, // Index of correct option (0-3)
+    var selectedAnswer: Int = -1, // For tracking user's selected answer
+    var isAnswered: Boolean = false, // For tracking if question has been answered
+    var questionNumber: Int = 0 // For displaying question number in UI
 )
 
 object TriviaData {
