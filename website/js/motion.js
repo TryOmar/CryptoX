@@ -142,7 +142,7 @@ export function initMotion() {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.02, rootMargin: '0px 0px 100px 0px' });
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('in-view'));
