@@ -1,138 +1,57 @@
-# CryptoX 
+# CryptoX
 
-CryptoX is a modern Android application that combines classical cryptography with digital steganography. It provides a comprehensive suite of encryption tools, image-based data hiding techniques, and various generators in a clean, Material Design 3 interface.
+Classical cryptography, LSB image steganography, secure random generators, and cryptography trivia for Android.
 
-<img src="https://github.com/user-attachments/assets/9765d34c-2e28-4a33-8b6f-1dd24c4f4e82" width="300" alt="CryptoX Demo">
+[![Google Play](https://img.shields.io/badge/Google%20Play-Download-10B981?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.omar.cryptox)
+[![License](https://img.shields.io/badge/Open%20Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TryOmar/CryptoX)
 
-## Features
+---
 
-### Cryptography Section
+## Monorepo Layout
 
-#### Substitution Ciphers
-- **Simple Substitution**: Custom alphabet substitution with random key generation
-- **Caesar Cipher**: Classic shift cipher with values 0-25
-- **Polyalphabetic Cipher**: Multiple shift values for enhanced security
-- **One-Time Pad**: Perfect secrecy with random key generation
-- **Binary One-Time Pad**: Binary data encryption with XOR operation
-- **Hill Cipher**: 2x2 matrix-based encryption system
+Unified monorepo following the AmeerJoy Product Ecosystem Standard:
 
-#### Transposition Ciphers
-- **Simple Transposition**: Key-based column arrangement
-- **Rail Fence**: Zigzag pattern encryption with 2-5 rails
-- **Row-Column**: Matrix-based transposition with custom dimensions
-
-### Steganography Section
-
-#### LSB (Least Significant Bit)
-- Hide text within image pixels
-- Minimal visual impact
-- Support for PNG format
-- Image capture and gallery selection
-- Save and share capabilities
-
-### Generators Section
-- **Password Generator**: Create strong, secure passwords
-- **Number Generator**: Generate random numbers with custom ranges
-- **Name Generator**: Generate random names
-- **Text Generator**: Create Lorem Ipsum text with custom length
-
-### Trivia Section
-- **Cryptography Facts**: Learn interesting facts about cryptography history
-- **Interactive Quiz**: Test your knowledge with MCQs
-- **Dynamic Content**: New facts added regularly
-- **Engaging Animations**: Smooth transitions between questions
-
-## Technical Implementation
-
-### Built With
-```kotlin
-dependencies {
-    implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.11.0")
-    implementation("androidx.navigation:navigation-fragment-ktx:2.7.6")
-    implementation("androidx.navigation:navigation-ui-ktx:2.7.6")
-}
+```text
+cryptox/
+├── app/                      # Native Kotlin/Android app (v1.2.0, versionCode 4, API 36)
+├── website/                  # Zero-build static landing page, privacy.html & assets/
+├── discord/                  # Modular Discord server architect scaffold
+├── marketing/                # Play Store screenshots, banners & visual assets
+├── .github/workflows/ci.yml  # Android unit tests + debug build + JS syntax check
+├── .gitignore
+├── cryptox.code-workspace
+└── README.md
 ```
 
-### Architecture
-- Single Activity Architecture with Navigation Component
-- MVVM pattern with ViewBinding
-- Fragment-based UI components
-- Material Design 3 theming with dynamic colors
+---
 
-### Key Components
-- `MainActivity`: Single activity host
-- `MainFragment`: Home screen with main navigation
-- `CryptographyFragment`: Cryptography section handler
-- `SteganographyFragment`: Steganography section handler
-- `GeneratorsFragment`: Random generators section handler
-- Custom encoders for each cipher type
-- Image processing utilities for steganography
-- Random generation utilities for various data types
+## Core Features
 
-## Getting Started
+- **Substitution Ciphers:** Simple Substitution, Monoalphabetic, Caesar, Polyalphabetic, Hill (2x2 matrix), DES, Binary One-Time Pad, and alphabetical One-Time Pad (mod 26).
+- **Transposition Ciphers:** Simple Transposition, Rail Fence, and Row-Column.
+- **Image Steganography:** LSB encoding/decoding for text and files with optional DES encryption, using Android's system file picker (zero broad media permissions).
+- **Generators:** Cryptographically secure (`SecureRandom`) password, number, name, and text generators.
+- **Trivia & Quiz:** Cryptography history facts and multiple-choice quiz.
 
-### Prerequisites
-- Android Studio Hedgehog or later
-- Minimum SDK: 21 (Android 5.0)
-- Target SDK: 34 (Android 14)
-- Kotlin version: 1.9.0
+---
 
-### Installation
-1. Clone the repository
+## Free, Privacy-First & Offline
+
+- **100% Free & Ad-Free:** No accounts, no analytics, no tracking database.
+- **Offline-First:** Everything runs locally on your Android device. See [`website/privacy.html`](website/privacy.html).
+
+---
+
+## Contributing & Support
+
+- **Contributions:** Pull requests are welcome! Please align on scope in Discord before opening large PRs.
+- **Support:** Help keep CryptoX free and maintained on [Buy Me a Coffee](https://buymeacoffee.com/tryomar). Supporters are added manually to the supporters wall and Discord `Supporter` role.
+
+---
+
+## Quick Verification
+
 ```bash
-git clone https://github.com/TryOmar/CryptoX.git
+cd app
+./gradlew testDebugUnitTest assembleDebug
 ```
-2. Open in Android Studio
-3. Sync project with Gradle files
-4. Run on device or emulator
-
-## Project Structure
-```
-app/src/main/
-├── java/com/omar/cryptox/
-│   ├── MainActivity.kt
-│   ├── ui/
-│   │   ├── main/
-│   │   ├── cryptography/
-│   │   │   ├── substitution/
-│   │   │   └── transposition/
-│   │   ├── steganography/
-│   │   └── generators/
-│   └── utils/
-└── res/
-    ├── layout/
-    ├── navigation/
-    └── values/
-```
-
-## Required Permissions
-```xml
-<uses-permission android:name="android.permission.CAMERA" />
-<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-```
-
-## Contributing
-Contributions are welcome! Please feel free to submit issues and pull requests.
-
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-Created by Omar Abbas
-- GitHub: [Omar Abbas](https://github.com/Omar7001-B)
-
-## Acknowledgments
-- Material Design 3 for modern UI components
-- Android Jetpack libraries
-- Navigation Component for seamless navigation
-- ViewBinding for type-safe view access
-- Dynamic color theming for Material You support
-
-## Screenshots
-
-<img src="https://github.com/user-attachments/assets/2f37d5fd-a431-40a1-80fb-66db816f3c9b" width="300" alt="Main Screen">
-
-More screenshots coming soon!

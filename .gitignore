@@ -1,15 +1,49 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+build/
+**/build/
+dist/
+**/dist/
+.gradle/
+**/.gradle/
 local.properties
+**/local.properties
+
+# Environment, secrets & signing keys
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.jks
+*.jks.old
+*.keystore
+*.key
+*.p12
+*.pem
+key.properties
+**/key.properties
+google-services.json
+
+# IDE & OS
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Private files
+*Update-CV*
+*tester*
+*testers*
+marketing/raw/
+*.mov
+*.mkv
+*.avi

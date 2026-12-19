@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "name": "app", "path": "app" },
+    { "name": "website", "path": "website" },
+    { "name": "discord", "path": "discord" },
+    { "name": "marketing", "path": "marketing" }
+  ],
+  "settings": {}
+}

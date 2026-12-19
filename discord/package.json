@@ -1,0 +1,9 @@
+{
+  "name": "cryptox-discord",
+  "version": "1.2.0",
+  "description": "Modular Discord Server Architect for CryptoX",
+  "type": "module",
+  "scripts": {
+    "inspect": "node src/scripts/inspect-server.js"
+  }
+}
