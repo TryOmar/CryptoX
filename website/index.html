@@ -1,537 +1,496 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CryptoX | Cryptography &amp; Steganography on Android</title>
-  <meta name="description" content="Explore classic ciphers, hide messages inside images, generate strong passwords, and test your knowledge. Free, ad-free, and 100% offline on Android." />
-  <meta property="og:title" content="CryptoX | Cryptography & Steganography on Android" />
-  <meta property="og:description" content="Free, ad-free, offline-first toolkit for classic ciphers, image steganography, secure random generators, and cryptography trivia." />
-  <meta property="og:image" content="/assets/screen-1.webp" />
+  <title>CryptoX | Classical Cryptography &amp; Image Steganography</title>
+  <meta name="description" content="Encrypt messages with 11 classic algorithms, hide secret data inside photos with live PSNR checks, and generate strong passwords offline on Android." />
+  <meta property="og:title" content="CryptoX | Classical Cryptography & Image Steganography" />
+  <meta property="og:description" content="Free, ad-free, 100% offline Android toolkit for ciphers, LSB steganography, secure random generators, and cryptography trivia." />
+  <meta property="og:image" content="https://cryptox-x.vercel.app/assets/screen-1.webp" />
   <link rel="icon" type="image/png" href="/assets/icon.png" />
-  <style>
-    :root {
-      --bg: #0f1114;
-      --bg-elevated: #14171c;
-      --surface: #181c23;
-      --border: #252b35;
-      --text: #eceef2;
-      --muted: #98a2b3;
-      --subtle: #6e7787;
-      --accent: #10b981;
-      --accent-hover: #0ea271;
-      --max: 1120px;
-    }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+  <!-- Zero-FOUC Theme Initialization -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('cryptox-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
 
-    a { color: inherit; }
-    img { max-width: 100%; display: block; }
-    section { scroll-margin-top: 84px; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-    .container {
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(15, 17, 20, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.02em;
-    }
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    nav a {
-      text-decoration: none;
-      font-size: 14px;
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-    nav a:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #062118;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-secondary:hover { border-color: #3a4352; }
-    .btn-sm { padding: 8px 14px; font-size: 13px; }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 56px;
-    }
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin: 0 0 14px;
-    }
-    h1 {
-      font-size: clamp(34px, 5vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin: 0 0 18px;
-      font-weight: 700;
-    }
-    .lead {
-      font-size: 17px;
-      color: var(--muted);
-      margin: 0 0 28px;
-      max-width: 520px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .meta-line {
-      font-size: 13px;
-      color: var(--subtle);
-    }
-    .hero-phone {
-      max-width: 300px;
-      margin: 0 auto;
-      padding: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-    }
-    .hero-phone img {
-      border-radius: 18px;
-      cursor: zoom-in;
-      width: 100%;
-      height: auto;
-    }
-
-    /* Sticky Scroll Showcase */
-    .showcase-section {
-      padding: 88px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-head {
-      max-width: 620px;
-      margin-bottom: 48px;
-    }
-    .section-head h2 {
-      font-size: clamp(26px, 3.6vw, 36px);
-      letter-spacing: -0.025em;
-      margin: 0 0 12px;
-      line-height: 1.2;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .showcase-desktop {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .showcase-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .step-item {
-      padding: 28px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .step-item.active {
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-    .step-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .step-item h3 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      letter-spacing: -0.015em;
-    }
-    .step-item p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-    .step-mobile-img {
-      display: none;
-      margin-top: 18px;
-      max-width: 280px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-    }
-    .showcase-sticky {
-      position: sticky;
-      top: 96px;
-      display: flex;
-      justify-content: center;
-    }
-    .sticky-frame {
-      width: 310px;
-      padding: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-    }
-    .sticky-frame img {
-      border-radius: 18px;
-      width: 100%;
-      height: auto;
-      cursor: zoom-in;
-      transition: opacity 0.25s ease;
-    }
-
-    /* Pillars */
-    .pillars {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .pillar-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .pillar {
-      padding-top: 20px;
-      border-top: 2px solid var(--border);
-    }
-    .pillar:first-child { border-top-color: var(--accent); }
-    .pillar h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      letter-spacing: -0.01em;
-    }
-    .pillar p {
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .pillar a.inline-link {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .pillar a.inline-link:hover { text-decoration: underline; }
-
-    /* Footer */
-    footer {
-      padding: 40px 0 48px;
-      color: var(--subtle);
-      font-size: 13.5px;
-    }
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-links a {
-      text-decoration: none;
-      color: var(--muted);
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(8, 10, 13, 0.92);
-      padding: 24px;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-height: 90vh;
-      max-width: 92vw;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    @media (max-width: 860px) {
-      nav a.hide-sm { display: none; }
-      .hero { padding: 52px 0 48px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; text-align: left; }
-      .hero-phone { max-width: 260px; }
-      .showcase-desktop { grid-template-columns: 1fr; gap: 20px; }
-      .showcase-sticky { display: none; }
-      .step-mobile-img { display: block; }
-      .pillar-list { grid-template-columns: 1fr; gap: 24px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <header class="site-header">
+    <div class="container nav-bar">
       <a class="brand" href="/">
-        <img src="/assets/icon.png" alt="CryptoX icon" />
+        <svg class="logo-mark" aria-hidden="true"><use href="/assets/icons.svg#ic-brand"></use></svg>
         <span>CryptoX</span>
+        <span class="version-pill">v1.2.0</span>
       </a>
-      <nav>
-        <a class="hide-sm" href="#tour">Tour</a>
-        <a class="hide-sm" href="#community">Community</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#lab">Live Lab</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#screens">Screens</a>
         <a href="/privacy">Privacy</a>
-        <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">GitHub</a>
       </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch theme" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-moon"></use></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play"></use></svg>
+          <span>Get App</span>
+        </a>
+        <button id="menuOpen" class="icon-btn menu-toggle" type="button" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-menu"></use></svg>
+        </button>
+      </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu">
+    <div class="mobile-drawer-head">
+      <span class="brand">
+        <svg class="logo-mark" aria-hidden="true"><use href="/assets/icons.svg#ic-brand"></use></svg>
+        <span>CryptoX</span>
+      </span>
+      <button id="menuClose" class="icon-btn" type="button" aria-label="Close menu">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-x"></use></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#lab">Live Lab</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#screens">Screens</a>
+      <a href="#trust">Privacy &amp; Source</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Free Android App</p>
-          <h1>Learn ciphers, hide notes in images, and stay private offline.</h1>
-          <p class="lead">CryptoX puts classic encryption tools, image steganography, random generators, and a cryptography quiz in one clean Android app. No ads, no accounts, and nothing leaves your phone.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">Download on Google Play</a>
-            <a class="btn btn-secondary" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">View Source on GitHub</a>
+        <div class="hero-copy">
+          <div>
+            <p class="kicker" data-scramble>ANDROID v1.2.0 / 100% OFFLINE / OPEN SOURCE</p>
+            <h1>Classical cryptography and image steganography in your pocket.</h1>
+            <p class="hero-lead">Encrypt messages with 11 algorithms, hide secret data inside photos with live PSNR quality checks, and generate strong passwords without ads, accounts, or internet access.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play"></use></svg>
+                <span>Download on Google Play</span>
+              </a>
+              <a class="btn btn-outline" href="#lab">Try the Live Lab</a>
+            </div>
+            <a class="hero-sublink" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-github"></use></svg>
+              <span>View Kotlin Source on GitHub</span>
+            </a>
           </div>
-          <p class="meta-line">100% offline &middot; No ads &middot; Open source &middot; Built for students &amp; curious minds</p>
+
+          <div class="trust-strip">
+            <div class="trust-cell"><strong>0</strong><span>Ads</span></div>
+            <div class="trust-cell"><strong>0</strong><span>Tracking</span></div>
+            <div class="trust-cell"><strong>0</strong><span>Broad Perms</span></div>
+            <div class="trust-cell"><strong>100%</strong><span>Offline</span></div>
+          </div>
         </div>
-        <div class="hero-phone">
-          <img src="/assets/screen-1.webp" alt="CryptoX main screen" class="zoomable" />
+
+        <div class="hero-stage">
+          <div class="phone-bezel">
+            <img id="heroStageImg" src="/assets/screen-2.webp" alt="CryptoX LSB Steganography in Light mode" class="zoomable" fetchpriority="high" />
+          </div>
+          <p id="heroStageCap" class="stage-caption">Light Mode: LSB Steganography (PSNR 50.97 dB)</p>
         </div>
       </div>
     </section>
 
-    <section id="tour" class="showcase-section">
+    <!-- Interactive Browser Lab -->
+    <section id="lab" class="band">
       <div class="container">
-        <div class="section-head">
-          <h2>Everything in one calm, focused toolkit.</h2>
-          <p>Tap any step below (or click a screenshot to enlarge) to explore what is inside CryptoX.</p>
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker" data-scramble>01 / INTERACTIVE LAB</p>
+            <h2>Test the math right here.</h2>
+          </div>
+          <p>Three core tools from the Android codebase, running strictly locally in your browser with zero uploads.</p>
         </div>
 
-        <div class="showcase-desktop">
-          <div class="showcase-steps">
-            <article class="step-item active" data-img="/assets/screen-2.webp">
-              <div class="step-num">01 &middot; Ciphers</div>
-              <h3>Substitution &amp; Transposition</h3>
-              <p>Try Caesar, Polyalphabetic, Hill, Simple Substitution, Rail Fence, Row-Column, DES, and the fixed alphabetical &amp; binary One-Time Pad right on your device.</p>
-              <img class="step-mobile-img zoomable" src="/assets/screen-2.webp" alt="CryptoX ciphers screen" loading="lazy" />
-            </article>
-
-            <article class="step-item" data-img="/assets/screen-3.webp">
-              <div class="step-num">02 &middot; Steganography</div>
-              <h3>Hide messages inside images</h3>
-              <p>Embed text or files inside image pixels with optional DES protection, then decode them anytime using Android's system file picker with zero broad media permissions.</p>
-              <img class="step-mobile-img zoomable" src="/assets/screen-3.webp" alt="CryptoX steganography screen" loading="lazy" />
-            </article>
-
-            <article class="step-item" data-img="/assets/screen-4.webp">
-              <div class="step-num">03 &middot; Generators</div>
-              <h3>Secure passwords &amp; quick data</h3>
-              <p>Create strong random passwords, custom-range numbers, names, and placeholder text cleanly using secure on-device randomness.</p>
-              <img class="step-mobile-img zoomable" src="/assets/screen-4.webp" alt="CryptoX generators screen" loading="lazy" />
-            </article>
-
-            <article class="step-item" data-img="/assets/screen-5.webp">
-              <div class="step-num">04 &middot; Trivia &amp; Quiz</div>
-              <h3>Learn the history as you go</h3>
-              <p>Browse bite-sized cryptography facts and test yourself with multiple-choice questions designed for students and beginners.</p>
-              <img class="step-mobile-img zoomable" src="/assets/screen-5.webp" alt="CryptoX trivia quiz screen" loading="lazy" />
-            </article>
-
-            <article class="step-item" data-img="/assets/screen-6.webp">
-              <div class="step-num">05 &middot; Comfort</div>
-              <h3>Light &amp; dark themes</h3>
-              <p>Switch cleanly between dark and light reading modes so long study sessions stay easy on your eyes.</p>
-              <img class="step-mobile-img zoomable" src="/assets/screen-6.webp" alt="CryptoX theme settings screen" loading="lazy" />
-            </article>
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist" aria-label="Interactive crypto tools">
+            <div class="tab-indicator" aria-hidden="true"></div>
+            <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-otp" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
+              <span>01. One-Time Pad &amp; Caesar</span>
+            </button>
+            <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-stego" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
+              <span>02. LSB Steganography</span>
+            </button>
+            <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-pw" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
+              <span>03. Password Generator</span>
+            </button>
           </div>
 
-          <div class="showcase-sticky">
-            <div class="sticky-frame">
-              <img id="stickyPreview" src="/assets/screen-2.webp" alt="CryptoX feature preview" class="zoomable" />
+          <!-- Panel 1: OTP & Caesar -->
+          <div id="panel-otp" class="lab-panel active" role="tabpanel">
+            <div class="inline-controls">
+              <div class="seg-toggle" role="group" aria-label="Cipher algorithm">
+                <button id="cipherModeOtp" class="seg-btn active" type="button">One-Time Pad (mod 26)</button>
+                <button id="cipherModeCaesar" class="seg-btn" type="button">Caesar Shift</button>
+              </div>
+              <div class="seg-toggle" role="group" aria-label="Operation">
+                <button id="cipherOpEnc" class="seg-btn active" type="button">Encrypt</button>
+                <button id="cipherOpDec" class="seg-btn" type="button">Decrypt</button>
+              </div>
+            </div>
+
+            <div class="lab-grid-2">
+              <div class="field">
+                <label for="otpInput"><span>Input Text (A-Z)</span></label>
+                <input id="otpInput" class="input" type="text" value="HELLO CRYPTOX" autocomplete="off" />
+              </div>
+
+              <div id="otpKeyField" class="field">
+                <label for="otpKey">
+                  <span>Key (A-Z)</span>
+                  <button id="otpGenKey" class="btn btn-outline btn-sm" type="button" style="min-height:28px;padding:0 10px;font-size:11px;">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+                    <span>Random Key</span>
+                  </button>
+                </label>
+                <input id="otpKey" class="input" type="text" autocomplete="off" />
+              </div>
+
+              <div id="caesarShiftField" class="field" style="display:none;">
+                <label for="caesarShift">
+                  <span>Shift Value</span>
+                  <span id="caesarShiftVal" class="mono">3</span>
+                </label>
+                <input id="caesarShift" type="range" min="0" max="25" value="3" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label><span>Result</span></label>
+              <div class="output-box">
+                <span id="otpOutput"></span>
+                <button id="otpCopyBtn" class="btn btn-outline btn-sm" type="button">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-copy"></use></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="otpTape" class="math-tape" aria-label="Character modular math tape"></div>
+          </div>
+
+          <!-- Panel 2: LSB Steganography -->
+          <div id="panel-stego" class="lab-panel" role="tabpanel">
+            <div class="lab-grid-2" style="align-items:start;">
+              <div>
+                <div class="field">
+                  <label for="stegoMessage"><span>Secret Message</span></label>
+                  <textarea id="stegoMessage" class="textarea">Hidden inside pixel bits with CryptoX</textarea>
+                </div>
+                <div class="inline-controls">
+                  <button id="stegoEmbedBtn" class="btn btn-primary btn-sm" type="button">Embed in Pixels</button>
+                  <label class="btn btn-outline btn-sm" for="stegoFile" style="margin:0;">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-upload"></use></svg>
+                    <span>Test Your Photo</span>
+                  </label>
+                  <input id="stegoFile" type="file" accept="image/*" hidden />
+                </div>
+                <p class="stage-caption" style="text-align:left;margin-top:6px;">Local file only: images never leave your browser.</p>
+                <div class="metric-row">
+                  <span id="stegoPsnr" class="status-pass">PSNR: --</span>
+                  <span id="stegoBits" class="mono"></span>
+                </div>
+              </div>
+
+              <div>
+                <div id="stegoStage" class="stego-stage" aria-label="Draggable comparison between encoded image and amplified LSB bit-plane">
+                  <canvas id="stegoCanvas"></canvas>
+                  <div id="stegoOverlay" class="stego-overlay">
+                    <canvas id="stegoPlaneCanvas"></canvas>
+                  </div>
+                  <div id="stegoHandle" class="stego-handle" aria-hidden="true"></div>
+                  <span class="stego-badge stego-badge-left">Encoded</span>
+                  <span class="stego-badge stego-badge-right">LSB Bit-Plane</span>
+                </div>
+                <p class="stage-caption" style="text-align:left;margin-top:8px;">Drag the handle left and right to compare the stego image with its least-significant bits.</p>
+              </div>
             </div>
           </div>
+
+          <!-- Panel 3: Password Generator -->
+          <div id="panel-pw" class="lab-panel" role="tabpanel">
+            <div class="output-box" style="margin-bottom:8px;">
+              <span id="pwOutput" class="pw-output"></span>
+              <button id="pwCopyBtn" class="btn btn-outline btn-sm" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-copy"></use></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="strength-bar"><div id="pwStrengthFill" class="strength-fill"></div></div>
+            <div class="metric-row" style="margin:0 0 20px;">
+              <span id="pwStrength" class="status-pass">Very Strong</span>
+              <span id="pwEntropy" class="mono"></span>
+            </div>
+
+            <div class="field">
+              <label for="pwLength">
+                <span>Password Length</span>
+                <span id="pwLengthVal" class="mono">24 characters</span>
+              </label>
+              <input id="pwLength" type="range" min="8" max="64" value="24" />
+            </div>
+
+            <div class="check-grid">
+              <label class="check-item"><input id="pwUpper" type="checkbox" checked /> ABC (Uppercase)</label>
+              <label class="check-item"><input id="pwLower" type="checkbox" checked /> abc (Lowercase)</label>
+              <label class="check-item"><input id="pwNums" type="checkbox" checked /> 123 (Numbers)</label>
+              <label class="check-item"><input id="pwSyms" type="checkbox" checked /> #$&amp; (Symbols)</label>
+            </div>
+
+            <button id="pwGenBtn" class="btn btn-primary" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+              <span>Generate Password</span>
+            </button>
+          </div>
+
+          <div class="lab-footer">
+            <span>Want all 11 ciphers, DES-layered file hiding, and offline trivia?</span>
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">Get CryptoX Free on Android</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="community" class="pillars">
+    <!-- Toolkit 2x2 Ledger -->
+    <section id="toolkit" class="band">
       <div class="container">
-        <div class="pillar-list">
-          <div class="pillar">
-            <h3>Free &amp; offline-first</h3>
-            <p>No ads, no sign-ups, and no tracking database. Every cipher, image tool, and generator runs locally on your Android device.</p>
-            <a class="inline-link" href="/privacy">Read the Privacy Policy &rarr;</a>
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker" data-scramble>02 / TOOLKIT</p>
+            <h2>Four modules. One quiet workspace.</h2>
           </div>
+          <p>Built straight from classic computer science and modern Android engineering, with zero distractions.</p>
+        </div>
 
-          <div class="pillar">
-            <h3>Open-source contributions</h3>
-            <p>CryptoX is open on GitHub. Want to add a cipher, improve tests, or fix a bug? Reach out on Discord first so we can align on scope before opening large PRs.</p>
-            <a class="inline-link" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">Browse GitHub repo &rarr;</a>
-          </div>
+        <div class="ledger-grid reveal">
+          <article class="ledger-cell">
+            <div class="ledger-top">
+              <span class="kicker">01 / CRYPTOGRAPHY</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
+            </div>
+            <h3>Encrypt and decrypt with 11 real algorithms.</h3>
+            <p>Practice textbook ciphers and block encryption side by side, complete with instant key generation and one-tap copy.</p>
+            <div class="spec-stamp">Substitution (8): Caesar, Monoalphabetic, Simple, Polyalphabetic, Hill 2x2, DES, Binary OTP, Alphabetical OTP (mod 26)<br />Transposition (3): Simple, Rail Fence, Row-Column</div>
+          </article>
 
-          <div class="pillar">
-            <h3>Support the project</h3>
-            <p>Support helps keep CryptoX free and actively maintained. Supporters are added manually to our supporters wall and receive the Supporter role on Discord.</p>
-            <a class="inline-link" href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener">Buy Me a Coffee &rarr;</a>
+          <article class="ledger-cell">
+            <div class="ledger-top">
+              <span class="kicker">02 / STEGANOGRAPHY</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
+            </div>
+            <h3>Hide secret text and files inside ordinary images.</h3>
+            <p>Embed data into the least significant bits of each pixel, add an optional DES layer, and verify visual integrity with a live PSNR readout.</p>
+            <div class="spec-stamp">LSB Pixel Encoding / Optional DES Layer / Live PSNR Metric (e.g., 50.97 dB) / System File Picker Only</div>
+          </article>
+
+          <article class="ledger-cell">
+            <div class="ledger-top">
+              <span class="kicker">03 / GENERATORS</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
+            </div>
+            <h3>Create unpredictable passwords and test data.</h3>
+            <p>Generate high-entropy strings, random numbers, names, and Lorem Ipsum text offline using cryptographic randomness.</p>
+            <div class="spec-stamp">Java SecureRandom / Custom Length &amp; Character Sets / Instant Strength Readout</div>
+          </article>
+
+          <article class="ledger-cell">
+            <div class="ledger-top">
+              <span class="kicker">04 / TRIVIA &amp; QUIZ</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-trivia"></use></svg>
+            </div>
+            <h3>Learn the history behind the math.</h3>
+            <p>Swipe through bite-sized cryptography facts and test your knowledge with multiple-choice quizzes built for quick study sessions.</p>
+            <div class="spec-stamp">Swipeable Fact Deck / Interactive MCQ Quiz / Light &amp; Dark Instant Feedback</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen Gallery (Exact Verified Mapping) -->
+    <section id="screens" class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker" data-scramble>03 / SCREENS</p>
+            <h2>Built for Light and OLED Dark.</h2>
           </div>
+          <div class="gallery-controls">
+            <button id="galleryPrev" class="icon-btn" type="button" aria-label="Scroll screenshots left">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-left"></use></svg>
+            </button>
+            <button id="galleryNext" class="icon-btn" type="button" aria-label="Scroll screenshots right">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="galleryTrack" class="gallery-track reveal">
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-1.webp" alt="CryptoX Home Hub dual theme" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">01 / HOME HUB</span>
+              <h3>Four tools at a glance</h3>
+              <p>Clean Light and OLED Dark polarity across every screen.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-2.webp" alt="CryptoX LSB Steganography screen" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">02 / LSB STEGANOGRAPHY</span>
+              <h3>Live PSNR quality score</h3>
+              <p>Hide text in image pixels and verify quality (50.97 dB).</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-3.webp" alt="CryptoX Steganography modes menu" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">03 / STEGO MODES</span>
+              <h3>Text, files, and DES layers</h3>
+              <p>Choose plain LSB or pair it with DES encryption.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-4.webp" alt="CryptoX DES encryption screen" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">04 / DES CIPHER</span>
+              <h3>Encrypt and decrypt together</h3>
+              <p>Generate 8-character keys and test round-trips in one view.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-5.webp" alt="CryptoX Password Generator in dark mode" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">05 / PASSWORD GENERATOR</span>
+              <h3>24+ chars in OLED Dark</h3>
+              <p>Cryptographic randomness with one-tap clipboard copy.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="/assets/screen-6.webp" alt="CryptoX Facts card in dark mode" class="zoomable" loading="lazy" />
+            <figcaption class="shot-meta">
+              <span class="kicker">06 / FACTS &amp; QUIZ</span>
+              <h3>Study cryptography history</h3>
+              <p>Swipe through concise facts and test yourself with MCQs.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust, Open Source & Support -->
+    <section id="trust" class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker" data-scramble>04 / PRINCIPLES</p>
+            <h2>Transparent by design.</h2>
+          </div>
+          <p>Free forever, zero tracking, and open for anyone to inspect or improve.</p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <div class="pillar-cell">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-wifi-off"></use></svg>
+            <h3>Built for Privacy</h3>
+            <p>CryptoX runs completely offline on your device. No accounts, zero ads, zero analytics, and Android's system file picker means no broad photo library permissions.</p>
+            <a class="pillar-link" href="/privacy">Read Privacy Policy <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></a>
+          </div>
+          <div class="pillar-cell">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-terminal"></use></svg>
+            <h3>Open Source Kotlin</h3>
+            <p>Inspect every cipher, bounds-checked LSB encoder, and SecureRandom call directly on GitHub. Updated for Android API 36 with fixed mod 26 One-Time Pad math in v1.2.0. Reach out on Discord before opening large PRs.</p>
+            <a class="pillar-link" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">Browse Source <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></a>
+          </div>
+          <div class="pillar-cell">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-coffee"></use></svg>
+            <h3>Community Supported</h3>
+            <p>Built independently by Omar Abbas for students and curious minds. No subscriptions or locked features. Supporters are added manually to our supporters wall and receive the Supporter role on Discord.</p>
+            <a class="pillar-link" href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener">Buy Me a Coffee <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Inverted CTA Band -->
+    <section class="cta-band">
+      <div class="container cta-grid">
+        <div>
+          <p class="kicker">GET STARTED / ANDROID</p>
+          <h2>Ready to explore cryptography offline?</h2>
+          <a class="btn btn-inverted" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play"></use></svg>
+            <span>Download on Google Play</span>
+          </a>
+        </div>
+        <div class="qr-box">
+          <div class="qr-frame">
+            <img src="/assets/play-qr.svg" alt="QR code for CryptoX on Google Play" width="128" height="128" />
+          </div>
+          <span>Scan with your Android camera to install.</span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container footer-row">
-      <span>&copy; 2026 CryptoX &middot; Part of the AmeerJoy Ecosystem</span>
+      <span class="mono">CryptoX v1.2.0 / Created by Omar Abbas</span>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">Google Play</a>
         <a href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">GitHub</a>
         <a href="/privacy">Privacy Policy</a>
-        <a href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener">Support</a>
-        <a href="mailto:tryomarabbas@gmail.com">Contact</a>
+        <a href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        <a href="mailto:tryomarabbas@gmail.com">tryomarabbas@gmail.com</a>
       </div>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div id="lightbox" class="lightbox" aria-hidden="true">
     <img id="lightboxImg" src="" alt="Enlarged screenshot" />
   </div>
 
-  <script>
-    (function () {
-      const steps = Array.from(document.querySelectorAll('.step-item'));
-      const preview = document.getElementById('stickyPreview');
-      const setActive = (el) => {
-        steps.forEach((s) => s.classList.toggle('active', s === el));
-        const img = el.getAttribute('data-img');
-        if (preview && img && preview.getAttribute('src') !== img) {
-          preview.style.opacity = '0.35';
-          setTimeout(() => {
-            preview.setAttribute('src', img);
-            preview.style.opacity = '1';
-          }, 120);
-        }
-      };
+  <script type="module">
+    import { initThemeToggle, initMotion } from '/js/motion.js';
+    import { initOtpDemo } from '/js/demos/otp.js';
+    import { initStegoDemo } from '/js/demos/stego.js';
+    import { initPasswordDemo } from '/js/demos/password.js';
 
-      steps.forEach((step) => {
-        step.addEventListener('click', (e) => {
-          if (e.target.classList.contains('zoomable')) return;
-          setActive(step);
-        });
-      });
-
-      if ('IntersectionObserver' in window && window.innerWidth > 860) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) setActive(entry.target);
-          });
-        }, { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 });
-        steps.forEach((s) => io.observe(s));
-      }
-
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      document.querySelectorAll('.zoomable').forEach((img) => {
-        img.addEventListener('click', () => {
-          lightboxImg.src = img.getAttribute('src');
-          lightbox.classList.add('open');
-          lightbox.setAttribute('aria-hidden', 'false');
-        });
-      });
-      lightbox.addEventListener('click', () => {
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden', 'true');
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') lightbox.click();
-      });
-    })();
+    initThemeToggle();
+    initMotion();
+    initOtpDemo();
+    initStegoDemo();
+    initPasswordDemo();
   </script>
 </body>
 </html>
