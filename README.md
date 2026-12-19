@@ -82,7 +82,7 @@ dependencies {
 ### Installation
 1. Clone the repository
 ```bash
-git clone https://github.com/Omar7001-B/CryptoX.git
+git clone https://github.com/TryOmar/CryptoX.git
 ```
 2. Open in Android Studio
 3. Sync project with Gradle files

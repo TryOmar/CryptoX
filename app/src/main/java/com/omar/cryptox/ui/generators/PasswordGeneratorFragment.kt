@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.slider.Slider
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.databinding.FragmentPasswordGeneratorBinding
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class PasswordGeneratorFragment : Fragment() {
     private var _binding: FragmentPasswordGeneratorBinding? = null
@@ -98,19 +98,24 @@ class PasswordGeneratorFragment : Fragment() {
             if (checkNumbers.isChecked) availableChars.addAll(numberChars)
             if (checkSpecial.isChecked) availableChars.addAll(specialChars)
 
-            // Generate password ensuring at least one character from each selected type
-            val password = buildString {
-                // First, add one character from each selected type
-                if (checkUppercase.isChecked) append(uppercaseChars.random())
-                if (checkLowercase.isChecked) append(lowercaseChars.random())
-                if (checkNumbers.isChecked) append(numberChars.random())
-                if (checkSpecial.isChecked) append(specialChars.random())
+            // Generate cryptographically secure password respecting exact requested length
+            val secureRandom = SecureRandom()
+            val chars = mutableListOf<Char>()
+            if (checkUppercase.isChecked && chars.size < length) chars.add(uppercaseChars[secureRandom.nextInt(uppercaseChars.size)])
+            if (checkLowercase.isChecked && chars.size < length) chars.add(lowercaseChars[secureRandom.nextInt(lowercaseChars.size)])
+            if (checkNumbers.isChecked && chars.size < length) chars.add(numberChars[secureRandom.nextInt(numberChars.size)])
+            if (checkSpecial.isChecked && chars.size < length) chars.add(specialChars[secureRandom.nextInt(specialChars.size)])
 
-                // Fill the rest randomly
-                while (length > this.length) {
-                    append(availableChars.random())
-                }
-            }.toList().shuffled().joinToString("") // Shuffle the final password
+            while (chars.size < length) {
+                chars.add(availableChars[secureRandom.nextInt(availableChars.size)])
+            }
+            for (i in chars.lastIndex downTo 1) {
+                val j = secureRandom.nextInt(i + 1)
+                val tmp = chars[i]
+                chars[i] = chars[j]
+                chars[j] = tmp
+            }
+            val password = chars.joinToString("")
 
             tvGeneratedPassword.text = password
             updatePasswordStrength(password)

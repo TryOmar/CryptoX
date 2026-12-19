@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentOneTimePadBinding
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class OneTimePadFragment : Fragment() {
     private var _binding: FragmentOneTimePadBinding? = null
@@ -103,44 +103,53 @@ class OneTimePadFragment : Fragment() {
     }
 
     private fun generateRandomKey(length: Int): String {
+        val secureRandom = SecureRandom()
         return buildString {
             repeat(length) {
-                append((Random.nextInt(26) + 'A'.code).toChar())
+                append((secureRandom.nextInt(26) + 'A'.code).toChar())
             }
         }
     }
 
     private fun encryptText() {
         val plaintext = binding.etPlaintext.text?.toString() ?: ""
-        val key = binding.etKey.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString()?.trim()?.uppercase() ?: ""
 
         if (!validateKey(key) || !validateKeyLength(plaintext, key)) {
             return
         }
 
-        val encryptedText = xorOperation(plaintext, key)
+        val encryptedText = encryptMod26(plaintext, key)
         binding.etEncryptionResult.setText(encryptedText)
     }
 
     private fun decryptText() {
         val ciphertext = binding.etCiphertext.text?.toString() ?: ""
-        val key = binding.etKey.text?.toString() ?: ""
+        val key = binding.etKey.text?.toString()?.trim()?.uppercase() ?: ""
 
         if (!validateKey(key) || !validateKeyLength(ciphertext, key)) {
             return
         }
 
-        val decryptedText = xorOperation(ciphertext, key)
+        val decryptedText = decryptMod26(ciphertext, key)
         binding.etDecryptionResult.setText(decryptedText)
     }
 
-    private fun xorOperation(text: String, key: String): String {
+    private fun encryptMod26(text: String, key: String): String {
         val processedText = text.uppercase().filter { it.isLetter() }
         return processedText.mapIndexed { index, char ->
-            val textByte = char.code - 'A'.code
-            val keyByte = key[index].code - 'A'.code
-            val xorResult = textByte xor keyByte
-            ((xorResult + 'A'.code) % 26 + 'A'.code).toChar()
+            val p = char.code - 'A'.code
+            val k = key[index].code - 'A'.code
+            (((p + k).mod(26)) + 'A'.code).toChar()
+        }.joinToString("")
+    }
+
+    private fun decryptMod26(text: String, key: String): String {
+        val processedText = text.uppercase().filter { it.isLetter() }
+        return processedText.mapIndexed { index, char ->
+            val c = char.code - 'A'.code
+            val k = key[index].code - 'A'.code
+            (((c - k).mod(26)) + 'A'.code).toChar()
         }.joinToString("")
     }
 

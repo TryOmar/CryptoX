@@ -14,7 +14,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentNumberGeneratorBinding
 import kotlin.math.pow
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class NumberGeneratorFragment : Fragment() {
     private var _binding: FragmentNumberGeneratorBinding? = null
@@ -106,8 +106,9 @@ class NumberGeneratorFragment : Fragment() {
         isDecimal: Boolean,
         decimalPlaces: Int
     ): List<String> {
+        val secureRandom = SecureRandom()
         return List(count) {
-            val randomValue = Random.nextDouble(min, max)
+            val randomValue = min + secureRandom.nextDouble() * (max - min)
             if (isDecimal) {
                 // Format decimal number with specified decimal places
                 "%.${decimalPlaces}f".format(randomValue)

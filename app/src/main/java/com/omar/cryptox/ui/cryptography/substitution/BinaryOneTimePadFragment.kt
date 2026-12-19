@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentBinaryOneTimePadBinding
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class BinaryOneTimePadFragment : Fragment() {
     private var _binding: FragmentBinaryOneTimePadBinding? = null
@@ -119,9 +119,10 @@ class BinaryOneTimePadFragment : Fragment() {
     }
 
     private fun generateRandomBinaryKey(length: Int): String {
+        val secureRandom = SecureRandom()
         return buildString {
             repeat(length) {
-                append(Random.nextInt(2))
+                append(secureRandom.nextInt(2))
             }
         }
     }

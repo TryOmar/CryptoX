@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentPolyalphabeticCipherBinding
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class PolyalphabeticCipherFragment : Fragment() {
     private var _binding: FragmentPolyalphabeticCipherBinding? = null
@@ -106,7 +106,7 @@ class PolyalphabeticCipherFragment : Fragment() {
             if (char.isLetter()) {
                 val shift = shifts[index % shifts.size]
                 val base = 'A'
-                val shifted = (char.code - base.code + shift) % 26
+                val shifted = (char.code - base.code + shift).mod(26)
                 (base.code + shifted).toChar()
             } else char
         }.joinToString("")
@@ -117,7 +117,7 @@ class PolyalphabeticCipherFragment : Fragment() {
             if (char.isLetter()) {
                 val shift = shifts[index % shifts.size]
                 val base = 'A'
-                val shifted = (char.code - base.code - shift + 26) % 26
+                val shifted = (char.code - base.code - shift).mod(26)
                 (base.code + shifted).toChar()
             } else char
         }.joinToString("")
@@ -126,7 +126,8 @@ class PolyalphabeticCipherFragment : Fragment() {
     private fun generateRandomShifts() {
         val plaintext = binding.etPlaintext.text?.toString() ?: ""
         val length = if (plaintext.isEmpty()) 5 else plaintext.count { it.isLetter() }
-        val shifts = (0 until length).map { Random.nextInt(0, 26) }
+        val secureRandom = SecureRandom()
+        val shifts = (0 until length).map { secureRandom.nextInt(26) }
         binding.etShifts.setText(shifts.joinToString(","))
         showMessage(getString(R.string.shifts_generated))
     }

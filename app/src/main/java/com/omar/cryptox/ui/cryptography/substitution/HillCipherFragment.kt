@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.omar.cryptox.R
 import com.omar.cryptox.databinding.FragmentHillCipherBinding
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class HillCipherFragment : Fragment() {
     private var _binding: FragmentHillCipherBinding? = null
@@ -108,8 +108,9 @@ class HillCipherFragment : Fragment() {
     }
 
     private fun generateRandomInvertibleMatrix(): Array<IntArray> {
+        val secureRandom = SecureRandom()
         while (true) {
-            val matrix = Array(2) { IntArray(2) { Random.nextInt(26) } }
+            val matrix = Array(2) { IntArray(2) { secureRandom.nextInt(26) } }
             if (isInvertible(matrix)) return matrix
         }
     }
