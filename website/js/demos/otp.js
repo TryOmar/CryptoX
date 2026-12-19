@@ -1,4 +1,4 @@
-import { copyWithFeedback } from '../motion.js';
+import { copyWithFeedback, spinRefresh } from '../motion.js';
 
 function lettersOnly(str) {
   return (str || '').toUpperCase().replace(/[^A-Z]/g, '');
@@ -131,6 +131,7 @@ export function initOtpDemo() {
     render();
   });
   genBtn?.addEventListener('click', () => {
+    spinRefresh(genBtn);
     const len = Math.max(lettersOnly(plainEl.value).length, 12);
     keyEl.value = generateOtpKey(len);
     render();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <meta name="description" content="Encrypt messages with 11 classic algorithms, hide secret data inside photos with live PSNR checks, and generate strong passwords offline on Android." />
   <meta property="og:title" content="CryptoX | Classical Cryptography & Image Steganography" />
   <meta property="og:description" content="Free, ad-free, 100% offline Android toolkit for ciphers, LSB steganography, secure random generators, and cryptography trivia." />
-  <meta property="og:image" content="https://cryptox-x.vercel.app/assets/screen-1.webp" />
+  <meta property="og:image" content="https://cryptox-x.vercel.app/assets/icon.png" />
   <link rel="icon" type="image/png" href="/assets/icon.png" />
 
   <!-- Zero-FOUC Theme Initialization -->
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="/">
-        <svg class="logo-mark" aria-hidden="true"><use href="/assets/icons.svg#ic-brand"></use></svg>
+        <img class="brand-logo" src="/assets/icon.png" alt="CryptoX logo" width="30" height="30" />
         <span>CryptoX</span>
         <span class="version-pill">v1.2.0</span>
       </a>
@@ -45,8 +45,8 @@
       </nav>
 
       <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch theme" aria-pressed="false">
-          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-moon"></use></svg>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch theme" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-sun"></use></svg>
         </button>
         <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">
           <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play"></use></svg>
@@ -63,7 +63,7 @@
   <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu">
     <div class="mobile-drawer-head">
       <span class="brand">
-        <svg class="logo-mark" aria-hidden="true"><use href="/assets/icons.svg#ic-brand"></use></svg>
+        <img class="brand-logo" src="/assets/icon.png" alt="CryptoX logo" width="30" height="30" />
         <span>CryptoX</span>
       </span>
       <button id="menuClose" class="icon-btn" type="button" aria-label="Close menu">
@@ -86,23 +86,23 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div>
-            <p class="kicker" data-scramble>ANDROID v1.2.0 / 100% OFFLINE / OPEN SOURCE</p>
-            <h1>Classical cryptography and image steganography in your pocket.</h1>
-            <p class="hero-lead">Encrypt messages with 11 algorithms, hide secret data inside photos with live PSNR quality checks, and generate strong passwords without ads, accounts, or internet access.</p>
-            <div class="hero-ctas">
+            <p class="kicker hero-stagger" data-scramble>ANDROID v1.2.0 / 100% OFFLINE / OPEN SOURCE</p>
+            <h1 class="hero-stagger">Cryptography and steganography, right offline.</h1>
+            <p class="hero-lead hero-stagger">Encrypt messages with 11 algorithms, hide secret data inside photos with live PSNR checks, and generate strong passwords without ads, accounts, or internet access.</p>
+            <div class="hero-ctas hero-stagger">
               <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play"></use></svg>
                 <span>Download on Google Play</span>
               </a>
               <a class="btn btn-outline" href="#lab">Try the Live Lab</a>
             </div>
-            <a class="hero-sublink" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">
+            <a class="hero-sublink hero-stagger" href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">
               <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-github"></use></svg>
               <span>View Kotlin Source on GitHub</span>
             </a>
           </div>
 
-          <div class="trust-strip">
+          <div class="trust-strip hero-stagger">
             <div class="trust-cell"><strong>0</strong><span>Ads</span></div>
             <div class="trust-cell"><strong>0</strong><span>Tracking</span></div>
             <div class="trust-cell"><strong>0</strong><span>Broad Perms</span></div>
@@ -111,10 +111,18 @@
         </div>
 
         <div class="hero-stage">
-          <div class="phone-bezel">
-            <img id="heroStageImg" src="/assets/screen-2.webp" alt="CryptoX LSB Steganography in Light mode" class="zoomable" fetchpriority="high" />
+          <div class="stage-wrap">
+            <span class="callout-tag callout-1">PSNR: 83.98 dB</span>
+            <span class="callout-tag callout-2">MOD 26 OTP</span>
+            <span class="callout-tag callout-3">0 PERMISSIONS</span>
+
+            <div class="device-frame">
+              <div class="device-notch" aria-hidden="true"></div>
+              <div id="heroScreen" class="device-screen"></div>
+            </div>
           </div>
-          <p id="heroStageCap" class="stage-caption">Light Mode: LSB Steganography (PSNR 50.97 dB)</p>
+          <div id="heroDots" class="stage-dots" aria-label="Hero showcase slides"></div>
+          <p id="heroStageCap" class="stage-caption"></p>
         </div>
       </div>
     </section>
@@ -131,20 +139,22 @@
         </div>
 
         <div class="lab-shell reveal">
-          <div class="lab-tabs" role="tablist" aria-label="Interactive crypto tools">
-            <div class="tab-indicator" aria-hidden="true"></div>
-            <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-otp" type="button">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
-              <span>01. One-Time Pad &amp; Caesar</span>
-            </button>
-            <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-stego" type="button">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
-              <span>02. LSB Steganography</span>
-            </button>
-            <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-pw" type="button">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
-              <span>03. Password Generator</span>
-            </button>
+          <div class="lab-tabs-wrap">
+            <div class="lab-tabs" role="tablist" aria-label="Interactive crypto tools">
+              <div class="tab-indicator" aria-hidden="true"></div>
+              <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-otp" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
+                <span>01. One-Time Pad &amp; Caesar</span>
+              </button>
+              <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-stego" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
+                <span>02. LSB Steganography</span>
+              </button>
+              <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-pw" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
+                <span>03. Password Generator</span>
+              </button>
+            </div>
           </div>
 
           <!-- Panel 1: OTP & Caesar -->
@@ -233,22 +243,28 @@
                   <span class="stego-badge stego-badge-left">Encoded</span>
                   <span class="stego-badge stego-badge-right">LSB Bit-Plane</span>
                 </div>
-                <p class="stage-caption" style="text-align:left;margin-top:8px;">Drag the handle left and right to compare the stego image with its least-significant bits.</p>
+                <p class="stage-caption" style="text-align:left;margin-top:8px;">Drag the handle left and right to compare the encoded image with its least-significant bits.</p>
               </div>
             </div>
           </div>
 
           <!-- Panel 3: Password Generator -->
           <div id="panel-pw" class="lab-panel" role="tabpanel">
-            <div class="output-box" style="margin-bottom:8px;">
+            <div class="output-box" style="margin-bottom:4px;">
               <span id="pwOutput" class="pw-output"></span>
               <button id="pwCopyBtn" class="btn btn-outline btn-sm" type="button">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-copy"></use></svg>
                 <span class="copy-label">Copy</span>
               </button>
             </div>
-            <div class="strength-bar"><div id="pwStrengthFill" class="strength-fill"></div></div>
-            <div class="metric-row" style="margin:0 0 20px;">
+
+            <div class="entropy-meter" aria-label="Password strength meter">
+              <div class="entropy-seg"></div>
+              <div class="entropy-seg"></div>
+              <div class="entropy-seg"></div>
+              <div class="entropy-seg"></div>
+            </div>
+            <div class="metric-row" style="margin:0 0 22px;justify-content:space-between;">
               <span id="pwStrength" class="status-pass">Very Strong</span>
               <span id="pwEntropy" class="mono"></span>
             </div>
@@ -268,10 +284,19 @@
               <label class="check-item"><input id="pwSyms" type="checkbox" checked /> #$&amp; (Symbols)</label>
             </div>
 
-            <button id="pwGenBtn" class="btn btn-primary" type="button">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
-              <span>Generate Password</span>
-            </button>
+            <div class="pw-action-row">
+              <button id="pwGenBtn" class="btn btn-primary" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+                <span>Generate Password</span>
+              </button>
+              <div class="preset-group" aria-label="Quick password length presets">
+                <span class="preset-label">Length</span>
+                <button class="preset-chip" type="button" data-len="12">12</button>
+                <button class="preset-chip" type="button" data-len="16">16</button>
+                <button class="preset-chip active" type="button" data-len="24">24</button>
+                <button class="preset-chip" type="button" data-len="32">32</button>
+              </div>
+            </div>
           </div>
 
           <div class="lab-footer">
@@ -311,7 +336,7 @@
             </div>
             <h3>Hide secret text and files inside ordinary images.</h3>
             <p>Embed data into the least significant bits of each pixel, add an optional DES layer, and verify visual integrity with a live PSNR readout.</p>
-            <div class="spec-stamp">LSB Pixel Encoding / Optional DES Layer / Live PSNR Metric (e.g., 50.97 dB) / System File Picker Only</div>
+            <div class="spec-stamp">LSB Pixel Encoding / Optional DES Layer / Live PSNR Metric (e.g., 83.98 dB) / System File Picker Only</div>
           </article>
 
           <article class="ledger-cell">
@@ -337,7 +362,7 @@
       </div>
     </section>
 
-    <!-- Screen Gallery (Exact Verified Mapping) -->
+    <!-- Studio-Grade Raw Screens Carousel -->
     <section id="screens" class="band">
       <div class="container">
         <div class="section-head reveal">
@@ -357,53 +382,37 @@
 
         <div id="galleryTrack" class="gallery-track reveal">
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-1.webp" alt="CryptoX Home Hub dual theme" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">01 / HOME HUB</span>
-              <h3>Four tools at a glance</h3>
-              <p>Clean Light and OLED Dark polarity across every screen.</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/home-dark.webp" alt="CryptoX Home Hub in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">01 / HOME (DARK)</span><h3>OLED Home Hub</h3><p>True #000000 black with crisp hairline navigation.</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-2.webp" alt="CryptoX LSB Steganography screen" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">02 / LSB STEGANOGRAPHY</span>
-              <h3>Live PSNR quality score</h3>
-              <p>Hide text in image pixels and verify quality (50.97 dB).</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/sub-dark.webp" alt="8 Substitution Ciphers in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">02 / CIPHERS (DARK)</span><h3>8 Substitution Tools</h3><p>Caesar, OTP, Hill, DES, and more in one view.</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-3.webp" alt="CryptoX Steganography modes menu" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">03 / STEGO MODES</span>
-              <h3>Text, files, and DES layers</h3>
-              <p>Choose plain LSB or pair it with DES encryption.</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/password-dark.webp" alt="Password Generator in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">03 / GENERATOR (DARK)</span><h3>Secure Passwords</h3><p>27-char random output with one-tap copy.</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-4.webp" alt="CryptoX DES encryption screen" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">04 / DES CIPHER</span>
-              <h3>Encrypt and decrypt together</h3>
-              <p>Generate 8-character keys and test round-trips in one view.</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/lsb-light.webp" alt="LSB with DES Steganography in Light mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">04 / STEGO (LIGHT)</span><h3>LSB with DES</h3><p>Hide encrypted text inside photos (83.98 dB).</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-5.webp" alt="CryptoX Password Generator in dark mode" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">05 / PASSWORD GENERATOR</span>
-              <h3>24+ chars in OLED Dark</h3>
-              <p>Cryptographic randomness with one-tap clipboard copy.</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/hill-light.webp" alt="Hill 2x2 Matrix Cipher in Light mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">05 / HILL (LIGHT)</span><h3>2x2 Matrix Cipher</h3><p>Auto-generated invertible keys and instant round-trip.</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <img src="/assets/screen-6.webp" alt="CryptoX Facts card in dark mode" class="zoomable" loading="lazy" />
-            <figcaption class="shot-meta">
-              <span class="kicker">06 / FACTS &amp; QUIZ</span>
-              <h3>Study cryptography history</h3>
-              <p>Swipe through concise facts and test yourself with MCQs.</p>
-            </figcaption>
+            <div class="shot-device"><img src="/assets/screens/facts-dark.webp" alt="CryptoX Facts card in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">06 / TRIVIA (DARK)</span><h3>Swipeable Facts</h3><p>Bite-sized cryptography history built for study.</p></figcaption>
           </figure>
+          <figure class="shot-card" style="margin:0;">
+            <div class="shot-device"><img src="/assets/screens/home-light.webp" alt="CryptoX Home Hub in Light mode" class="zoomable" loading="lazy" /></div>
+            <figcaption class="shot-meta"><span class="kicker">07 / HOME (LIGHT)</span><h3>Clean Day Polarity</h3><p>Crisp #FFFFFF and #F0F0F0 surfaces with pill buttons.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="carousel-progress" aria-hidden="true">
+          <div id="carouselThumb" class="carousel-thumb"></div>
         </div>
       </div>
     </section>
@@ -465,7 +474,10 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <span class="mono">CryptoX v1.2.0 / Created by Omar Abbas</span>
+      <span class="footer-brand">
+        <img class="brand-logo" src="/assets/icon.png" alt="CryptoX logo" width="26" height="26" style="width:26px;height:26px;" />
+        <span class="mono">CryptoX v1.2.0 / Created by Omar Abbas</span>
+      </span>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=com.omar.cryptox" target="_blank" rel="noopener">Google Play</a>
         <a href="https://github.com/TryOmar/CryptoX" target="_blank" rel="noopener">GitHub</a>
