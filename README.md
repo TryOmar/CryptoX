@@ -3,6 +3,9 @@
 Classical cryptography, LSB image steganography, secure random generators, and cryptography trivia for Android.
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download-10B981?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.omar.cryptox)
+[![Watch Demo](https://img.shields.io/badge/YouTube-Watch%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/sdryW-rBB_4)
+[![Website](https://img.shields.io/badge/Website-Live%20Lab-111111?style=for-the-badge)](https://cryptox-x.vercel.app/)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/p7ccrzb8jM)
 [![License](https://img.shields.io/badge/Open%20Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TryOmar/CryptoX)
 
 ![CryptoX interactive demo](marketing/cryptox-demo.gif)
@@ -46,7 +49,7 @@ cryptox/
 
 ## Contributing & Support
 
-- **Contributions:** Pull requests are welcome! Please align on scope in Discord before opening large PRs.
+- **Contributions:** Pull requests are welcome! Please align on scope in [Discord](https://discord.gg/p7ccrzb8jM) before opening large PRs.
 - **Support:** Help keep CryptoX free and maintained on [Buy Me a Coffee](https://buymeacoffee.com/tryomar). Supporters are added manually to the supporters wall and Discord `Supporter` role.
 
 ---

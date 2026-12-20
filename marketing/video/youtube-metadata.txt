@@ -1,0 +1,36 @@
+Title:
+Hide Secret Messages Inside Photos & 11 Offline Ciphers | CryptoX Android App (Free & No Ads)
+
+Description:
+Want to hide secret messages inside ordinary photos, encrypt text with 11 real cryptography algorithms, or generate strong passwords completely offline with zero ads? Meet CryptoX v1.2.0, a free and open source Android app built for students, developers, cybersecurity learners, and privacy-focused users.
+
+Download Free on Google Play:
+https://play.google.com/store/apps/details?id=com.omar.cryptox
+
+Try the Interactive Web Lab (LSB Steganography, Caesar Shift, Rail Fence & Password Lab):
+https://cryptox-x.vercel.app/
+
+Inspect the Open Source Kotlin Code on GitHub:
+https://github.com/TryOmar/CryptoX
+
+What you can do inside CryptoX:
+- Hide Secret Messages & Files in Photos (LSB Image Steganography): Embed text or files inside the least significant bits of any image, add optional DES encryption, and check image quality with live PSNR scores (e.g. 83.98 dB). Uses Android's system file picker with zero broad photo permissions.
+- Encrypt & Decrypt with 11 Real Ciphers: Caesar Cipher, Monoalphabetic Cipher, Simple Substitution, Polyalphabetic (Vigenere), Hill 2x2 Matrix Cipher, DES Encryption, Binary One-Time Pad, Alphabetical One-Time Pad (mod 26 fixed in v1.2.0), Simple Transposition, Rail Fence Cipher, and Row-Column Transposition.
+- Offline Password & Random Data Generator: Generate high-entropy passwords, random numbers, names, and sample text offline using Java SecureRandom.
+- Learn Cryptography History & Test Yourself: Swipeable facts deck and interactive multiple-choice quiz with instant feedback.
+- Pure Monochrome Light Mode & OLED Dark Mode (#000000).
+- 100% Free, Zero Ads, Zero Tracking, Zero Accounts, 100% Offline.
+
+Chapters:
+0:00 Meet CryptoX (100% Offline, 0 Ads)
+0:05 11 Real Ciphers & Fixed One-Time Pad (mod 26)
+0:12 Hide Secret Messages Inside Photos (LSB + DES, PSNR 83.98 dB)
+0:22 Offline SecureRandom Password Generator
+0:30 OLED Dark, Light Mode & Cryptography Quiz
+0:36 Download Free on Google Play
+
+Popular searches this app helps with:
+hide secret text in image android, lsb image steganography app, encrypt messages offline, classical cryptography app for students, one time pad calculator android, hill cipher 2x2 calculator, rail fence cipher solver, des encryption android app, free offline password generator no ads, computer science cybersecurity toolkit, open source kotlin android app.
+
+Tags:
+cryptox, steganography, hide secret message in photo, image steganography android, lsb steganography, cryptography app, offline password generator, one time pad cipher, caesar cipher, hill cipher, rail fence cipher, des encryption, row column transposition, polyalphabetic cipher, android security app, cybersecurity app, open source android app, kotlin android, computer science project, no ads android app, psnr image quality, secret text in image, learn cryptography
