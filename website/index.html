@@ -145,103 +145,69 @@
         <div class="section-head reveal">
           <div>
             <p class="kicker" data-scramble>01 / INTERACTIVE LAB</p>
-            <h2>Test the math right here.</h2>
+            <h2>See how it works, live.</h2>
           </div>
-          <p>Three core tools from the Android codebase, running strictly locally in your browser with zero uploads.</p>
+          <p>Hide a secret inside pixels, slide a Caesar alphabet, draw a Rail Fence zig-zag, or test password strength right here in your browser.</p>
         </div>
 
         <div class="lab-shell reveal">
           <div class="lab-tabs-wrap">
             <div class="lab-tabs" role="tablist" aria-label="Interactive crypto tools">
               <div class="tab-indicator" aria-hidden="true"></div>
-              <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-otp" type="button">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
-                <span>01. One-Time Pad &amp; Caesar</span>
-              </button>
-              <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-stego" type="button">
+              <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-stego" type="button">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
-                <span>02. LSB Steganography</span>
+                <span>01. Hide in Pixels (LSB)</span>
+              </button>
+              <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-otp" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
+                <span>02. Visual Ciphers</span>
               </button>
               <button class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-pw" type="button">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
-                <span>03. Password Generator</span>
+                <span>03. Password Lab</span>
               </button>
             </div>
           </div>
 
-          <!-- Panel 1: OTP & Caesar -->
-          <div id="panel-otp" class="lab-panel active" role="tabpanel">
-            <div class="inline-controls">
-              <div class="seg-toggle" role="group" aria-label="Cipher algorithm">
-                <button id="cipherModeOtp" class="seg-btn active" type="button">One-Time Pad (mod 26)</button>
-                <button id="cipherModeCaesar" class="seg-btn" type="button">Caesar Shift</button>
-              </div>
-              <div class="seg-toggle" role="group" aria-label="Operation">
-                <button id="cipherOpEnc" class="seg-btn active" type="button">Encrypt</button>
-                <button id="cipherOpDec" class="seg-btn" type="button">Decrypt</button>
-              </div>
-            </div>
-
-            <div class="lab-grid-2">
-              <div class="field">
-                <label for="otpInput"><span>Input Text (A-Z)</span></label>
-                <input id="otpInput" class="input" type="text" value="HELLO CRYPTOX" autocomplete="off" />
-              </div>
-
-              <div id="otpKeyField" class="field">
-                <label for="otpKey">
-                  <span>Key (A-Z)</span>
-                  <button id="otpGenKey" class="btn btn-outline btn-sm" type="button" style="min-height:28px;padding:0 10px;font-size:11px;">
-                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
-                    <span>Random Key</span>
-                  </button>
-                </label>
-                <input id="otpKey" class="input" type="text" autocomplete="off" />
-              </div>
-
-              <div id="caesarShiftField" class="field" style="display:none;">
-                <label for="caesarShift">
-                  <span>Shift Value</span>
-                  <span id="caesarShiftVal" class="mono">3</span>
-                </label>
-                <input id="caesarShift" type="range" min="0" max="25" value="3" />
-              </div>
-            </div>
-
-            <div class="field" style="margin-bottom:0;">
-              <label><span>Result</span></label>
-              <div class="output-box">
-                <span id="otpOutput"></span>
-                <button id="otpCopyBtn" class="btn btn-outline btn-sm" type="button">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-copy"></use></svg>
-                  <span class="copy-label">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="otpTape" class="math-tape" aria-label="Character modular math tape"></div>
-          </div>
-
-          <!-- Panel 2: LSB Steganography -->
-          <div id="panel-stego" class="lab-panel" role="tabpanel">
+          <!-- Panel 1 (Default): Interactive LSB Steganography -->
+          <div id="panel-stego" class="lab-panel active" role="tabpanel">
             <div class="lab-grid-2" style="align-items:start;">
               <div>
                 <div class="field">
-                  <label for="stegoMessage"><span>Secret Message</span></label>
+                  <label for="stegoMessage"><span>Secret Message to Hide</span></label>
                   <textarea id="stegoMessage" class="textarea">Hidden inside pixel bits with CryptoX</textarea>
                 </div>
-                <div class="inline-controls">
-                  <button id="stegoEmbedBtn" class="btn btn-primary btn-sm" type="button">Embed in Pixels</button>
-                  <label class="btn btn-outline btn-sm" for="stegoFile" style="margin:0;">
-                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-upload"></use></svg>
-                    <span>Test Your Photo</span>
+
+                <div class="cover-row" role="group" aria-label="Choose a sample photo">
+                  <span class="preset-label">Cover</span>
+                  <button class="preset-chip active" type="button" data-cover="aperture">Aperture</button>
+                  <button class="preset-chip" type="button" data-cover="city">Skyline</button>
+                  <button class="preset-chip" type="button" data-cover="bars">Spectrum</button>
+                  <label class="preset-chip upload-chip" for="stegoFile">
+                    <svg class="icon icon-sm" aria-hidden="true" style="width:13px;height:13px;"><use href="/assets/icons.svg#ic-upload"></use></svg>
+                    <span>Your Photo</span>
                   </label>
                   <input id="stegoFile" type="file" accept="image/*" hidden />
                 </div>
-                <p class="stage-caption" style="text-align:left;margin-top:6px;">Local file only: images never leave your browser.</p>
-                <div class="metric-row">
-                  <span id="stegoPsnr" class="status-pass">PSNR: --</span>
-                  <span id="stegoBits" class="mono"></span>
+
+                <div class="inline-controls" style="margin-top:14px;">
+                  <button id="stegoEmbedBtn" class="btn btn-primary btn-sm" type="button">Embed in Pixels</button>
+                  <button id="stegoDecodeBtn" class="btn btn-outline btn-sm" type="button">Reveal Secret</button>
+                </div>
+
+                <div id="stegoDecodedBox" class="decoded-box" aria-live="polite">
+                  <span class="kicker" style="display:block;margin-bottom:4px;">EXTRACTED FROM PIXELS</span>
+                  <strong id="stegoDecodedOut"></strong>
+                </div>
+
+                <div class="cap-block">
+                  <div class="cap-meta">
+                    <span id="stegoPsnr" class="status-pass">PSNR: --</span>
+                    <span id="stegoCapText" class="mono"></span>
+                  </div>
+                  <div class="cap-track"><div id="stegoCapFill" class="cap-fill"></div></div>
+                  <div id="stegoPixelDiff" class="pixel-diff" aria-label="Example single pixel binary change"></div>
+                  <p id="stegoBits" class="stage-caption" style="text-align:left;margin-top:4px;"></p>
                 </div>
               </div>
 
@@ -255,12 +221,75 @@
                   <span class="stego-badge stego-badge-left">Encoded</span>
                   <span class="stego-badge stego-badge-right">LSB Bit-Plane</span>
                 </div>
-                <p class="stage-caption" style="text-align:left;margin-top:8px;">Drag the handle left and right to compare the encoded image with its least-significant bits.</p>
+                <p class="stage-caption" style="text-align:left;margin-top:8px;">Drag the handle left and right. Only the tiny top strip of the bit-plane changes, leaving the photo invisible to the human eye. Images stay local in your browser.</p>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: Password Generator -->
+          <!-- Panel 2: Visual Ciphers (Caesar Strip + Rail Fence Zig-Zag + OTP) -->
+          <div id="panel-otp" class="lab-panel" role="tabpanel">
+            <div class="inline-controls">
+              <div class="seg-toggle" role="group" aria-label="Cipher algorithm">
+                <button id="cipherModeCaesar" class="seg-btn active" type="button">Caesar Shift</button>
+                <button id="cipherModeRail" class="seg-btn" type="button">Rail Fence Zig-Zag</button>
+                <button id="cipherModeOtp" class="seg-btn" type="button">One-Time Pad</button>
+              </div>
+              <div class="seg-toggle" role="group" aria-label="Operation">
+                <button id="cipherOpEnc" class="seg-btn active" type="button">Encrypt</button>
+                <button id="cipherOpDec" class="seg-btn" type="button">Decrypt</button>
+              </div>
+            </div>
+
+            <div class="lab-grid-2" style="align-items:start;">
+              <div class="field">
+                <label for="otpInput"><span>Input Text (A-Z)</span></label>
+                <input id="otpInput" class="input" type="text" value="HELLO CRYPTOX" autocomplete="off" />
+              </div>
+
+              <div id="caesarShiftField" class="field">
+                <label for="caesarShift">
+                  <span>Alphabet Shift</span>
+                  <span id="caesarShiftVal" class="mono">3 spots</span>
+                </label>
+                <input id="caesarShift" type="range" min="0" max="25" value="3" />
+              </div>
+
+              <div id="railCountField" class="field" style="display:none;">
+                <label for="railCount">
+                  <span>Number of Rails</span>
+                  <span id="railCountVal" class="mono">3 rails</span>
+                </label>
+                <input id="railCount" type="range" min="2" max="5" value="3" />
+              </div>
+
+              <div id="otpKeyField" class="field" style="display:none;">
+                <label for="otpKey">
+                  <span>Key (A-Z)</span>
+                  <button id="otpGenKey" class="btn btn-outline btn-sm" type="button" style="min-height:28px;padding:0 10px;font-size:11px;">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+                    <span>Random Key</span>
+                  </button>
+                </label>
+                <input id="otpKey" class="input" type="text" autocomplete="off" />
+              </div>
+            </div>
+
+            <div id="cipherVisual" class="cipher-visual" aria-label="Live cipher visualization"></div>
+            <p id="cipherExplain" class="cipher-explain"></p>
+
+            <div class="field" style="margin-bottom:0;margin-top:14px;">
+              <label><span>Result</span></label>
+              <div class="output-box">
+                <span id="otpOutput"></span>
+                <button id="otpCopyBtn" class="btn btn-outline btn-sm" type="button">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-copy"></use></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Password Lab -->
           <div id="panel-pw" class="lab-panel" role="tabpanel">
             <div class="output-box" style="margin-bottom:4px;">
               <span id="pwOutput" class="pw-output"></span>
@@ -278,6 +307,7 @@
             </div>
             <div class="metric-row" style="margin:0 0 22px;justify-content:space-between;">
               <span id="pwStrength" class="status-pass">Very Strong</span>
+              <span id="pwCrackTime" class="mono" style="color:var(--muted);"></span>
               <span id="pwEntropy" class="mono"></span>
             </div>
 

@@ -11,8 +11,34 @@
     </style>
 
     <style name="Widget.App.Button.LSB" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="iconTint">?attr/colorOnSurface</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+        <item name="iconTint">?attr/colorOnBackground</item>
+        <item name="strokeColor">?attr/colorOnBackground</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.App.Button.LSB.Toggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/lsb_toggle_bg</item>
+        <item name="android:textColor">@color/lsb_toggle_fg</item>
+        <item name="strokeColor">?attr/colorOnBackground</item>
+        <item name="strokeWidth">1.25dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.App.Button.LSB.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">?attr/colorOnBackground</item>
+        <item name="android:textColor">?android:colorBackground</item>
+        <item name="iconTint">?android:colorBackground</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="Widget.App.Button.Gradient" parent="Widget.Material3.Button">

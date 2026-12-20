@@ -84,6 +84,20 @@ export function initPasswordDemo() {
     }
 
     const entropy = length * Math.log2(pool.length);
+    const crackEl = document.getElementById('pwCrackTime');
+    if (crackEl) {
+      // Offline GPU rate assumption: 100 billion guesses/sec
+      const sec = Math.pow(2, entropy) / 1e11;
+      let txt = 'Instantly';
+      if (sec >= 3.15e16) txt = 'Millions of centuries';
+      else if (sec >= 3.15e13) txt = `${Math.round(sec / 3.15e13)} thousand centuries`;
+      else if (sec >= 3.15e7) txt = `${Math.round(sec / 3.15e7).toLocaleString()} years`;
+      else if (sec >= 86400) txt = `${Math.round(sec / 86400)} days`;
+      else if (sec >= 3600) txt = `${Math.round(sec / 3600)} hours`;
+      else if (sec >= 60) txt = `${Math.round(sec / 60)} minutes`;
+      else if (sec >= 1) txt = `${Math.round(sec)} seconds`;
+      crackEl.textContent = `Est. crack time: ${txt}`;
+    }
     entropyEl.textContent = `${entropy.toFixed(0)} bits`;
     if (entropy >= 80) {
       strengthEl.textContent = 'Very Strong';

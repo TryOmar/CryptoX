@@ -37,7 +37,7 @@ function getTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
-const CLIP_VERSION = '2';
+const CLIP_VERSION = '3';
 
 function clipUrl(clipId, theme = getTheme()) {
   const ver = clipId === 'clip-stego-flow' ? `?v=${CLIP_VERSION}` : '';

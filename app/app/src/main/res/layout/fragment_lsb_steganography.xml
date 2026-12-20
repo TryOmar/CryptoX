@@ -28,7 +28,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/hide_data"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.App.Button.LSB.Toggle"
                 android:checked="true" />
 
             <com.google.android.material.button.MaterialButton
@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/extract_data"
-                style="@style/Widget.Material3.Button.OutlinedButton" />
+                style="@style/Widget.App.Button.LSB.Toggle" />
 
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -176,20 +176,20 @@
                     android:id="@+id/btnSave"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:text="@string/save_image"
-                    style="@style/Widget.App.Button.Cipher"
+                    style="@style/Widget.App.Button.LSB"
                     app:icon="@drawable/ic_save" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnShare"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:text="@string/share_image"
-                    style="@style/Widget.App.Button.Cipher"
+                    style="@style/Widget.App.Button.LSB"
                     app:icon="@drawable/ic_share" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
