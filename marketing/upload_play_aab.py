@@ -4,6 +4,8 @@ Upload a signed Android App Bundle (AAB) for CryptoX (com.omar.cryptox) to Googl
 Usage:
   python upload_play_aab.py --aab path/to/app-release.aab --dry-run
   python upload_play_aab.py --aab path/to/app-release.aab --track production --status draft
+  python upload_play_aab.py --aab path/to/app-release.aab --all-active-tracks --status draft
+  python upload_play_aab.py --aab path/to/app-release.aab --tracks production,beta,alpha,internal,CryptoX_Track --status draft
 """
 
 import argparse
@@ -11,6 +13,7 @@ import pathlib
 import sys
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 DEFAULT_SA = r"D:\Projects\Products\chess-speed-ecosystem\tools\play-store\play-service-account.json"
@@ -31,7 +34,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--aab", default=DEFAULT_AAB, help="Path to signed release .aab")
     parser.add_argument("--sa", default=DEFAULT_SA, help="Path to Play service account JSON")
-    parser.add_argument("--track", default="production", choices=["internal", "alpha", "beta", "production"])
+    parser.add_argument("--track", default="production", help="Single target track (default: production)")
+    parser.add_argument("--tracks", default="", help="Comma-separated list of target tracks (overrides --track)")
+    parser.add_argument(
+        "--all-active-tracks",
+        action="store_true",
+        help="Update every track that currently has an active release (clears old versionCodes across all tracks)",
+    )
     parser.add_argument("--status", default="draft", choices=["draft", "completed", "inProgress", "halted"])
     parser.add_argument("--release-name", default="4 (1.2.0)")
     parser.add_argument("--notes", default=DEFAULT_RELEASE_NOTES)
@@ -50,7 +59,6 @@ def main():
 
     size_mb = aab_path.stat().st_size / (1024 * 1024)
     print(f"AAB: {aab_path} ({size_mb:.2f} MB)")
-    print(f"TARGET: pkg={PKG} track={args.track} status={args.status} name='{args.release_name}'")
 
     creds = service_account.Credentials.from_service_account_file(
         str(sa_path), scopes=["https://www.googleapis.com/auth/androidpublisher"]
@@ -60,13 +68,29 @@ def main():
     eid = edit["id"]
 
     try:
-        tracks = pub.edits().tracks().list(packageName=PKG, editId=eid).execute()
-        live_codes = []
-        for t in tracks.get("tracks", []):
-            if t.get("track") == args.track:
-                for rel in t.get("releases", []):
-                    live_codes.extend(rel.get("versionCodes", []))
-        print(f"CURRENT_TRACK_VERSION_CODES ({args.track}): {live_codes}")
+        tracks_resp = pub.edits().tracks().list(packageName=PKG, editId=eid).execute()
+        all_tracks = {}
+        for t in tracks_resp.get("tracks", []):
+            name = t.get("track")
+            codes = []
+            for rel in t.get("releases", []):
+                codes.extend(rel.get("versionCodes", []))
+            if name:
+                all_tracks[name] = codes
+
+        if args.all_active_tracks:
+            target_tracks = [name for name, codes in all_tracks.items() if codes]
+        elif args.tracks.strip():
+            target_tracks = [t.strip() for t in args.tracks.split(",") if t.strip()]
+        else:
+            target_tracks = [args.track]
+
+        if not target_tracks:
+            raise RuntimeError("No target tracks selected.")
+
+        print(f"TARGET: pkg={PKG} tracks={target_tracks} status={args.status} name='{args.release_name}'")
+        for name in target_tracks:
+            print(f"CURRENT_TRACK_VERSION_CODES ({name}): {all_tracks.get(name, [])}")
 
         if args.dry_run:
             print("DRY_RUN_OK: Auth and edit access verified. No bundle uploaded.")
@@ -86,21 +110,36 @@ def main():
         vc = str(bundle["versionCode"])
         print(f"UPLOADED_BUNDLE: versionCode={vc} sha256={bundle.get('sha256', '')[:16]}...")
 
+        release_name = args.release_name
         release_body = {
-            "name": args.release_name,
+            "name": release_name,
             "versionCodes": [vc],
             "status": args.status,
             "releaseNotes": [{"language": "en-US", "text": args.notes}],
         }
-        pub.edits().tracks().update(
-            packageName=PKG,
-            editId=eid,
-            track=args.track,
-            body={"track": args.track, "releases": [release_body]},
-        ).execute()
+        for track_name in target_tracks:
+            pub.edits().tracks().update(
+                packageName=PKG,
+                editId=eid,
+                track=track_name,
+                body={"track": track_name, "releases": [release_body]},
+            ).execute()
+            print(f"TRACK_STAGED: {track_name} -> versionCode={vc} ({args.status})")
 
         committed = pub.edits().commit(packageName=PKG, editId=eid).execute()
         print("PLAY_UPLOAD_COMMIT_OK:", committed)
+    except HttpError as e:
+        detail = e.content.decode("utf-8", errors="replace")
+        if "recently reset" in detail:
+            print(
+                "UPLOAD_KEY_PENDING: Your new upload certificate is still in Google Play's 48-hour activation window.",
+                file=sys.stderr,
+            )
+        try:
+            pub.edits().delete(packageName=PKG, editId=eid).execute()
+        except Exception:
+            pass
+        raise
     except Exception:
         try:
             pub.edits().delete(packageName=PKG, editId=eid).execute()

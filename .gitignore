@@ -44,6 +44,7 @@ Thumbs.db
 *tester*
 *testers*
 marketing/raw/
+marketing/video/*.mp4
 *.mov
 *.mkv
 *.avi
