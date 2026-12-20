@@ -143,6 +143,22 @@ export function createClipStage(rootEl, options = {}) {
     get chapterIdx() { return chapterIdx; },
     get isPlaying() { return isPlaying; },
 
+    setPoster(clipId, theme = getTheme()) {
+      ++reqToken;
+      currentClipId = clipId;
+      chapterEnd = null;
+      chapterIdx = 0;
+      rootEl.classList.remove('is-ended');
+      setPoster(clipId, theme);
+      activeSlot.classList.remove('is-active');
+      standbySlot.classList.remove('is-active');
+      activeSlot.pause();
+      standbySlot.pause();
+      isPlaying = false;
+      stopRaf();
+      rootEl.classList.remove('is-playing');
+    },
+
     loadClip(clipId, opts = {}) {
       const {
         startTime = 0,
