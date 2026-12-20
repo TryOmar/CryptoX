@@ -29,8 +29,5 @@ Chapters:
 0:30 OLED Dark, Light Mode & Cryptography Quiz
 0:36 Download Free on Google Play
 
-Popular searches this app helps with:
-hide secret text in image android, lsb image steganography app, encrypt messages offline, classical cryptography app for students, one time pad calculator android, hill cipher 2x2 calculator, rail fence cipher solver, des encryption android app, free offline password generator no ads, computer science cybersecurity toolkit, open source kotlin android app.
-
 Tags:
 cryptox, steganography, hide secret message in photo, image steganography android, lsb steganography, cryptography app, offline password generator, one time pad cipher, caesar cipher, hill cipher, rail fence cipher, des encryption, row column transposition, polyalphabetic cipher, android security app, cybersecurity app, open source android app, kotlin android, computer science project, no ads android app, psnr image quality, secret text in image, learn cryptography

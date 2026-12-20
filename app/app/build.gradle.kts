@@ -1,6 +1,24 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+}
+
+val keyPropsFile = (findProperty("cryptoxKeyProps") as String?)
+    ?.takeIf { it.isNotBlank() }
+    ?.let { file(it) }
+    ?: System.getenv("CRYPTOX_KEY_PROPS")
+        ?.takeIf { it.isNotBlank() }
+        ?.let { file(it) }
+    ?: rootProject.file("key.properties")
+
+val keyProps = Properties()
+val hasReleaseSigning = keyPropsFile.exists().also { exists ->
+    if (exists) {
+        keyPropsFile.inputStream().use { keyProps.load(it) }
+    }
 }
 
 android {
@@ -17,8 +35,28 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                val rawStoreFile = keyProps.getProperty("storeFile").trim()
+                val rawFile = File(rawStoreFile)
+                storeFile = if (rawFile.isAbsolute) {
+                    rawFile
+                } else {
+                    File(keyPropsFile.parentFile, rawStoreFile)
+                }
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
