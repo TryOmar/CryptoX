@@ -161,9 +161,7 @@ export function createClipStage(rootEl, options = {}) {
       if (sIdx >= 0) seqIdx = sIdx;
 
       rootEl.classList.remove('is-ended');
-      if (startTime === 0 || forcePosterOnly) {
-        setPoster(clipId, theme);
-      }
+      setPoster(clipId, theme);
 
       if (forcePosterOnly || (reducedMotion && opts.userInitiated !== true)) {
         activeSlot.classList.remove('is-active');
@@ -221,7 +219,7 @@ export function createClipStage(rootEl, options = {}) {
             clearTimeout(timer);
             doShow();
           };
-          const timer = setTimeout(settle, 400);
+          const timer = setTimeout(settle, 1200);
           nextVid.addEventListener('seeked', settle, { once: true });
           try {
             const safeDur = Number.isFinite(nextVid.duration) && nextVid.duration > 0
