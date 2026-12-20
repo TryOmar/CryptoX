@@ -183,7 +183,7 @@ section { scroll-margin-top: 72px; }
 .hero { border-bottom: 1px solid var(--border); }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.32fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: stretch;
 }
 .hero-copy {
@@ -259,7 +259,7 @@ section { scroll-margin-top: 72px; }
 
 /* Single Realistic Hardware Device Stage */
 .hero-stage {
-  padding: 44px 16px 44px 48px;
+  padding: 44px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -272,11 +272,11 @@ section { scroll-margin-top: 72px; }
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 390px;
+  max-width: 540px;
 }
 .device-frame {
   position: relative;
-  width: 268px;
+  width: 256px;
   aspect-ratio: 9 / 20;
   border-radius: 36px;
   padding: 9px;
@@ -345,9 +345,9 @@ section { scroll-margin-top: 72px; }
   pointer-events: none;
   will-change: transform;
 }
-.callout-1 { top: 14%; left: -12px; }
-.callout-2 { top: 48%; right: -16px; }
-.callout-3 { bottom: 16%; left: -14px; }
+.callout-1 { top: 14%; right: calc(50% + 140px); }
+.callout-2 { top: 48%; left: calc(50% + 140px); }
+.callout-3 { bottom: 16%; right: calc(50% + 140px); }
 
 .stage-dots {
   display: flex;
@@ -848,6 +848,9 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 32px; curso
   .tab-indicator { transition: none; }
 }
 
+@media (max-width: 1180px) {
+  .callout-tag { display: none; }
+}
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
