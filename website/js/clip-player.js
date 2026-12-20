@@ -158,7 +158,9 @@ export function createClipStage(rootEl, options = {}) {
       if (sIdx >= 0) seqIdx = sIdx;
 
       rootEl.classList.remove('is-ended');
-      setPoster(clipId, theme);
+      if (startTime === 0 || forcePosterOnly) {
+        setPoster(clipId, theme);
+      }
 
       if (forcePosterOnly || (reducedMotion && opts.userInitiated !== true)) {
         activeSlot.classList.remove('is-active');

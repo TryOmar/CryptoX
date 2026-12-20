@@ -148,10 +148,13 @@ function initHeroInteractiveStage() {
   const fills = dots.map((d) => d.querySelector('.stage-dot-fill'));
 
   const syncPlayBtn = (playing) => {
-    const use = playToggle?.querySelector('use');
-    if (use) use.setAttribute('href', playing ? '/assets/icons.svg#ic-pause' : '/assets/icons.svg#ic-play-solid');
-    playToggle?.setAttribute('aria-label', playing ? 'Pause showcase' : 'Play showcase');
-    playToggle?.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (playToggle) {
+      playToggle.innerHTML = playing
+        ? '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>'
+        : '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg>';
+      playToggle.setAttribute('aria-label', playing ? 'Pause showcase' : 'Play showcase');
+      playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
     stageEl.classList.toggle('show-paused', !playing);
   };
 
