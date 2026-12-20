@@ -5,6 +5,8 @@ Classical cryptography, LSB image steganography, secure random generators, and c
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download-10B981?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.omar.cryptox)
 [![License](https://img.shields.io/badge/Open%20Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TryOmar/CryptoX)
 
+![CryptoX interactive demo](marketing/cryptox-demo.gif)
+
 ---
 
 ## Monorepo Layout

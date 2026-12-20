@@ -112,17 +112,29 @@
 
         <div class="hero-stage">
           <div class="stage-wrap">
-            <span class="callout-tag callout-1">PSNR: 83.98 dB</span>
-            <span class="callout-tag callout-2">MOD 26 OTP</span>
-            <span class="callout-tag callout-3">0 PERMISSIONS</span>
+            <button class="callout-tag callout-1" type="button" data-jump-clip="clip-stego-flow" data-jump-time="6.0" aria-pressed="false">PSNR: 83.98 dB</button>
+            <button class="callout-tag callout-2" type="button" data-jump-clip="clip-cipher-otp" data-jump-time="0" aria-pressed="false">MOD 26 OTP</button>
+            <button class="callout-tag callout-3" type="button" data-jump-clip="clip-home-nav" data-jump-time="0" aria-pressed="false">0 PERMISSIONS</button>
 
             <div class="device-frame">
               <div class="device-notch" aria-hidden="true"></div>
-              <div id="heroScreen" class="device-screen"></div>
+              <div id="heroClipStage" class="clip-stage device-screen" data-mode="sequence" role="region" aria-label="Interactive CryptoX app preview. Click to pause or resume.">
+                <img class="clip-poster" src="/assets/clips/clip-home-nav-dark-poster.webp" width="540" height="1200" fetchpriority="high" alt="CryptoX Home Hub" />
+                <video class="clip-video" data-slot="a" muted playsinline preload="none"></video>
+                <video class="clip-video" data-slot="b" muted playsinline preload="none"></video>
+                <span class="clip-pause-badge" aria-hidden="true">
+                  <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                </span>
+              </div>
             </div>
           </div>
-          <div id="heroDots" class="stage-dots" aria-label="Hero showcase slides"></div>
-          <p id="heroStageCap" class="stage-caption"></p>
+          <div id="heroDots" class="stage-dots" aria-label="Hero showcase clips"></div>
+          <div class="stage-caption-row">
+            <button id="heroPlayToggle" class="stage-play-toggle" type="button" aria-label="Play showcase" aria-pressed="false">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+            </button>
+            <p id="heroStageCap" class="stage-caption">Home Hub Navigation</p>
+          </div>
         </div>
       </div>
     </section>
@@ -307,7 +319,7 @@
       </div>
     </section>
 
-    <!-- Toolkit 2x2 Ledger -->
+    <!-- Toolkit Master-Detail Interactive Theater -->
     <section id="toolkit" class="band">
       <div class="container">
         <div class="section-head reveal">
@@ -315,49 +327,114 @@
             <p class="kicker" data-scramble>02 / TOOLKIT</p>
             <h2>Four modules. One quiet workspace.</h2>
           </div>
-          <p>Built straight from classic computer science and modern Android engineering, with zero distractions.</p>
+          <p>Select any module to watch the real Android flow in place, synced to your active Light or OLED Dark theme.</p>
         </div>
 
-        <div class="ledger-grid reveal">
-          <article class="ledger-cell">
-            <div class="ledger-top">
-              <span class="kicker">01 / CRYPTOGRAPHY</span>
-              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
-            </div>
-            <h3>Encrypt and decrypt with 11 real algorithms.</h3>
-            <p>Practice textbook ciphers and block encryption side by side, complete with instant key generation and one-tap copy.</p>
-            <div class="spec-stamp">Substitution (8): Caesar, Monoalphabetic, Simple, Polyalphabetic, Hill 2x2, DES, Binary OTP, Alphabetical OTP (mod 26)<br />Transposition (3): Simple, Rail Fence, Row-Column</div>
-          </article>
+        <div class="toolkit-split reveal">
+          <div class="toolkit-rows" role="list">
+            <article class="toolkit-row active" data-clip="clip-cipher-otp" role="listitem">
+              <button class="toolkit-row-btn" type="button" aria-expanded="true">
+                <div class="ledger-top">
+                  <span class="kicker">01 / CRYPTOGRAPHY</span>
+                  <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-cipher"></use></svg>
+                </div>
+                <h3>Encrypt and decrypt with 11 real algorithms.</h3>
+                <p>Practice textbook ciphers and block encryption side by side, complete with instant key generation and one-tap copy.</p>
+                <div class="toolkit-row-meta">
+                  <span class="spec-stamp">Substitution (8) + Transposition (3) / OTP mod 26 fixed</span>
+                  <span class="watch-cue">Watch flow <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></span>
+                </div>
+              </button>
+              <div class="toolkit-accordion-slot"></div>
+            </article>
 
-          <article class="ledger-cell">
-            <div class="ledger-top">
-              <span class="kicker">02 / STEGANOGRAPHY</span>
-              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
-            </div>
-            <h3>Hide secret text and files inside ordinary images.</h3>
-            <p>Embed data into the least significant bits of each pixel, add an optional DES layer, and verify visual integrity with a live PSNR readout.</p>
-            <div class="spec-stamp">LSB Pixel Encoding / Optional DES Layer / Live PSNR Metric (e.g., 83.98 dB) / System File Picker Only</div>
-          </article>
+            <article class="toolkit-row" data-clip="clip-stego-flow" role="listitem">
+              <button class="toolkit-row-btn" type="button" aria-expanded="false">
+                <div class="ledger-top">
+                  <span class="kicker">02 / STEGANOGRAPHY</span>
+                  <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-stego"></use></svg>
+                </div>
+                <h3>Hide secret text and files inside ordinary images.</h3>
+                <p>Embed data into the least significant bits of each pixel, add an optional DES layer, and verify visual integrity with a live PSNR readout.</p>
+                <div class="toolkit-row-meta">
+                  <span class="spec-stamp">4-step interactive walkthrough / PSNR 83.98 dB</span>
+                  <span class="watch-cue">Step through <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></span>
+                </div>
+              </button>
+              <div class="toolkit-accordion-slot"></div>
+            </article>
 
-          <article class="ledger-cell">
-            <div class="ledger-top">
-              <span class="kicker">03 / GENERATORS</span>
-              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
-            </div>
-            <h3>Create unpredictable passwords and test data.</h3>
-            <p>Generate high-entropy strings, random numbers, names, and Lorem Ipsum text offline using cryptographic randomness.</p>
-            <div class="spec-stamp">Java SecureRandom / Custom Length &amp; Character Sets / Instant Strength Readout</div>
-          </article>
+            <article class="toolkit-row" data-clip="clip-password-gen" role="listitem">
+              <button class="toolkit-row-btn" type="button" aria-expanded="false">
+                <div class="ledger-top">
+                  <span class="kicker">03 / GENERATORS</span>
+                  <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-entropy"></use></svg>
+                </div>
+                <h3>Create unpredictable passwords and test data.</h3>
+                <p>Generate high-entropy strings, random numbers, names, and Lorem Ipsum text offline using cryptographic randomness.</p>
+                <div class="toolkit-row-meta">
+                  <span class="spec-stamp">Java SecureRandom / Live Strength Readout</span>
+                  <span class="watch-cue">Watch flow <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></span>
+                </div>
+              </button>
+              <div class="toolkit-accordion-slot"></div>
+            </article>
 
-          <article class="ledger-cell">
-            <div class="ledger-top">
-              <span class="kicker">04 / TRIVIA &amp; QUIZ</span>
-              <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-trivia"></use></svg>
+            <article class="toolkit-row" data-clip="clip-trivia-quiz" role="listitem">
+              <button class="toolkit-row-btn" type="button" aria-expanded="false">
+                <div class="ledger-top">
+                  <span class="kicker">04 / TRIVIA &amp; QUIZ</span>
+                  <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons.svg#ic-trivia"></use></svg>
+                </div>
+                <h3>Learn the history behind the math.</h3>
+                <p>Swipe through bite-sized cryptography facts and test your knowledge with multiple-choice quizzes built for quick study sessions.</p>
+                <div class="toolkit-row-meta">
+                  <span class="spec-stamp">Swipeable Fact Deck / Interactive MCQ Quiz</span>
+                  <span class="watch-cue">Watch flow <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></span>
+                </div>
+              </button>
+              <div class="toolkit-accordion-slot"></div>
+            </article>
+          </div>
+
+          <aside class="toolkit-theater" aria-label="Module walkthrough preview">
+            <div class="toolkit-theater-inner">
+              <div class="theater-device">
+                <div id="toolkitClipStage" class="clip-stage" data-mode="oneshot">
+                  <img class="clip-poster" src="/assets/clips/clip-cipher-otp-dark-poster.webp" width="540" height="1200" alt="One-Time Pad (mod 26)" loading="lazy" />
+                  <video class="clip-video" data-slot="a" muted playsinline preload="none"></video>
+                  <video class="clip-video" data-slot="b" muted playsinline preload="none"></video>
+                  <span class="clip-pause-badge" aria-hidden="true">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                  </span>
+                  <button class="clip-replay-btn" type="button">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+                    <span>Replay</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="theater-bar">
+                <p id="toolkitTheaterCap" class="theater-cap">One-Time Pad (mod 26)</p>
+                <button id="toolkitReplayBtn" class="btn btn-outline btn-sm" type="button" style="min-height:32px;padding:0 12px;font-size:11.5px;">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-refresh"></use></svg>
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div id="storyboardBar" class="storyboard-bar" aria-label="Steganography 4-step storyboard">
+                <div class="storyboard-steps">
+                  <button class="story-step-btn active" type="button" aria-pressed="true">01 Pick Photo</button>
+                  <button class="story-step-btn" type="button" aria-pressed="false">02 Hide with DES</button>
+                  <button class="story-step-btn" type="button" aria-pressed="false">03 Verify 83.98 dB</button>
+                  <button class="story-step-btn" type="button" aria-pressed="false">04 Extract Secret</button>
+                </div>
+                <div class="storyboard-next-row">
+                  <button id="storyNextBtn" class="btn btn-primary btn-sm" type="button">Next Step</button>
+                </div>
+              </div>
             </div>
-            <h3>Learn the history behind the math.</h3>
-            <p>Swipe through bite-sized cryptography facts and test your knowledge with multiple-choice quizzes built for quick study sessions.</p>
-            <div class="spec-stamp">Swipeable Fact Deck / Interactive MCQ Quiz / Light &amp; Dark Instant Feedback</div>
-          </article>
+          </aside>
         </div>
       </div>
     </section>
@@ -382,31 +459,63 @@
 
         <div id="galleryTrack" class="gallery-track reveal">
           <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/home-dark.webp" alt="CryptoX Home Hub in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+            <div class="shot-device"><div class="shot-media"><img src="/assets/screens/home-dark.webp" alt="CryptoX Home Hub in OLED Dark mode" class="zoomable" loading="lazy" /></div></div>
             <figcaption class="shot-meta"><span class="kicker">01 / HOME (DARK)</span><h3>OLED Home Hub</h3><p>True #000000 black with crisp hairline navigation.</p></figcaption>
           </figure>
-          <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/sub-dark.webp" alt="8 Substitution Ciphers in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+          <figure class="shot-card" style="margin:0;" data-clip="clip-cipher-otp">
+            <div class="shot-device">
+              <div class="shot-media">
+                <img src="/assets/screens/sub-dark.webp" alt="8 Substitution Ciphers in OLED Dark mode" class="zoomable" loading="lazy" />
+                <button class="shot-play-pill" type="button" aria-label="Play One-Time Pad animation">
+                  <svg class="icon" style="width:11px;height:11px;" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                  <span>Play</span>
+                </button>
+              </div>
+            </div>
             <figcaption class="shot-meta"><span class="kicker">02 / CIPHERS (DARK)</span><h3>8 Substitution Tools</h3><p>Caesar, OTP, Hill, DES, and more in one view.</p></figcaption>
           </figure>
-          <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/password-dark.webp" alt="Password Generator in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+          <figure class="shot-card" style="margin:0;" data-clip="clip-password-gen">
+            <div class="shot-device">
+              <div class="shot-media">
+                <img src="/assets/screens/password-dark.webp" alt="Password Generator in OLED Dark mode" class="zoomable" loading="lazy" />
+                <button class="shot-play-pill" type="button" aria-label="Play Password Generator animation">
+                  <svg class="icon" style="width:11px;height:11px;" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                  <span>Play</span>
+                </button>
+              </div>
+            </div>
             <figcaption class="shot-meta"><span class="kicker">03 / GENERATOR (DARK)</span><h3>Secure Passwords</h3><p>27-char random output with one-tap copy.</p></figcaption>
           </figure>
-          <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/lsb-light.webp" alt="LSB with DES Steganography in Light mode" class="zoomable" loading="lazy" /></div>
+          <figure class="shot-card" style="margin:0;" data-clip="clip-stego-flow">
+            <div class="shot-device">
+              <div class="shot-media">
+                <img src="/assets/screens/lsb-light.webp" alt="LSB with DES Steganography in Light mode" class="zoomable" loading="lazy" />
+                <button class="shot-play-pill" type="button" aria-label="Play LSB Steganography animation">
+                  <svg class="icon" style="width:11px;height:11px;" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                  <span>Play</span>
+                </button>
+              </div>
+            </div>
             <figcaption class="shot-meta"><span class="kicker">04 / STEGO (LIGHT)</span><h3>LSB with DES</h3><p>Hide encrypted text inside photos (83.98 dB).</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/hill-light.webp" alt="Hill 2x2 Matrix Cipher in Light mode" class="zoomable" loading="lazy" /></div>
+            <div class="shot-device"><div class="shot-media"><img src="/assets/screens/hill-light.webp" alt="Hill 2x2 Matrix Cipher in Light mode" class="zoomable" loading="lazy" /></div></div>
             <figcaption class="shot-meta"><span class="kicker">05 / HILL (LIGHT)</span><h3>2x2 Matrix Cipher</h3><p>Auto-generated invertible keys and instant round-trip.</p></figcaption>
           </figure>
-          <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/facts-dark.webp" alt="CryptoX Facts card in OLED Dark mode" class="zoomable" loading="lazy" /></div>
+          <figure class="shot-card" style="margin:0;" data-clip="clip-trivia-quiz">
+            <div class="shot-device">
+              <div class="shot-media">
+                <img src="/assets/screens/facts-dark.webp" alt="CryptoX Facts card in OLED Dark mode" class="zoomable" loading="lazy" />
+                <button class="shot-play-pill" type="button" aria-label="Play Facts and Quiz animation">
+                  <svg class="icon" style="width:11px;height:11px;" aria-hidden="true"><use href="/assets/icons.svg#ic-play-solid"></use></svg>
+                  <span>Play</span>
+                </button>
+              </div>
+            </div>
             <figcaption class="shot-meta"><span class="kicker">06 / TRIVIA (DARK)</span><h3>Swipeable Facts</h3><p>Bite-sized cryptography history built for study.</p></figcaption>
           </figure>
           <figure class="shot-card" style="margin:0;">
-            <div class="shot-device"><img src="/assets/screens/home-light.webp" alt="CryptoX Home Hub in Light mode" class="zoomable" loading="lazy" /></div>
+            <div class="shot-device"><div class="shot-media"><img src="/assets/screens/home-light.webp" alt="CryptoX Home Hub in Light mode" class="zoomable" loading="lazy" /></div></div>
             <figcaption class="shot-meta"><span class="kicker">07 / HOME (LIGHT)</span><h3>Clean Day Polarity</h3><p>Crisp #FFFFFF and #F0F0F0 surfaces with pill buttons.</p></figcaption>
           </figure>
         </div>

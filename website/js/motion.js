@@ -1,3 +1,5 @@
+import { CLIP_MANIFEST, HERO_SEQUENCE, createClipStage } from '/js/clip-player.js';
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
 
@@ -64,76 +66,6 @@ export function scrambleText(el, targetText, duration = 260) {
   requestAnimationFrame(tick);
 }
 
-// Theme-synced Hero auto-cycling raw edge-to-edge screens
-const HERO_SETS = {
-  dark: [
-    { src: '/assets/screens/home-dark.webp', cap: 'OLED Dark: Home Hub (4 Core Modules)' },
-    { src: '/assets/screens/sub-dark.webp', cap: 'OLED Dark: 8 Substitution Ciphers' },
-    { src: '/assets/screens/password-dark.webp', cap: 'OLED Dark: Password Generator (27 chars)' },
-    { src: '/assets/screens/facts-dark.webp', cap: 'OLED Dark: CryptoX Facts Deck' }
-  ],
-  light: [
-    { src: '/assets/screens/home-light.webp', cap: 'Light Mode: Home Hub (4 Core Modules)' },
-    { src: '/assets/screens/hill-light.webp', cap: 'Light Mode: Hill 2x2 Matrix Cipher' },
-    { src: '/assets/screens/lsb-light.webp', cap: 'Light Mode: LSB with DES (PSNR 83.98 dB)' },
-    { src: '/assets/screens/stego-menu-light.webp', cap: 'Light Mode: Steganography Modes' }
-  ]
-};
-
-let heroIdx = 0;
-let heroTimer = null;
-
-function renderHeroStage(theme) {
-  const screen = document.getElementById('heroScreen');
-  const cap = document.getElementById('heroStageCap');
-  const dotsWrap = document.getElementById('heroDots');
-  if (!screen) return;
-
-  const slides = HERO_SETS[theme] || HERO_SETS.dark;
-  screen.innerHTML = slides
-    .map((s, i) => `<img src="${s.src}" alt="${s.cap}" class="zoomable${i === heroIdx ? ' active' : ''}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />`)
-    .join('');
-
-  if (dotsWrap) {
-    dotsWrap.innerHTML = slides
-      .map((_, i) => `<button class="stage-dot${i === heroIdx ? ' active' : ''}" type="button" aria-label="Show screen ${i + 1}"></button>`)
-      .join('');
-    Array.from(dotsWrap.querySelectorAll('.stage-dot')).forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        heroIdx = i;
-        updateHeroSlide(theme);
-        restartHeroCycle();
-      });
-    });
-  }
-
-  screen.querySelectorAll('.zoomable').forEach((img) => {
-    img.addEventListener('click', () => openLightbox(img.src, img.alt));
-  });
-  if (cap) cap.textContent = slides[heroIdx].cap;
-}
-
-function updateHeroSlide(theme) {
-  const screen = document.getElementById('heroScreen');
-  const cap = document.getElementById('heroStageCap');
-  const dotsWrap = document.getElementById('heroDots');
-  if (!screen) return;
-  const slides = HERO_SETS[theme] || HERO_SETS.dark;
-  screen.querySelectorAll('img').forEach((img, i) => img.classList.toggle('active', i === heroIdx));
-  dotsWrap?.querySelectorAll('.stage-dot').forEach((dot, i) => dot.classList.toggle('active', i === heroIdx));
-  if (cap) cap.textContent = slides[heroIdx].cap;
-}
-
-function restartHeroCycle() {
-  if (heroTimer) clearInterval(heroTimer);
-  if (reducedMotion || !document.getElementById('heroScreen')) return;
-  heroTimer = setInterval(() => {
-    const theme = document.documentElement.dataset.theme || 'dark';
-    heroIdx = (heroIdx + 1) % HERO_SETS[theme].length;
-    updateHeroSlide(theme);
-  }, 3600);
-}
-
 function openLightbox(src, alt) {
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -146,19 +78,19 @@ function openLightbox(src, alt) {
 
 export function initThemeToggle() {
   const btn = document.getElementById('themeToggle');
-  const applyTheme = (theme) => {
+  const applyTheme = (theme, emitChange = false) => {
     if (btn) {
       btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       const use = btn.querySelector('use');
       if (use) use.setAttribute('href', theme === 'dark' ? '/assets/icons.svg#ic-sun' : '/assets/icons.svg#ic-moon');
     }
-    heroIdx = 0;
-    renderHeroStage(theme);
-    restartHeroCycle();
+    if (emitChange) {
+      document.dispatchEvent(new CustomEvent('cryptox:themechange', { detail: { theme } }));
+    }
   };
 
-  applyTheme(document.documentElement.dataset.theme || 'dark');
+  applyTheme(document.documentElement.dataset.theme || 'dark', false);
 
   if (!btn) return;
   btn.addEventListener('click', (e) => {
@@ -166,7 +98,7 @@ export function initThemeToggle() {
     const commit = () => {
       document.documentElement.dataset.theme = next;
       localStorage.setItem('cryptox-theme', next);
-      applyTheme(next);
+      applyTheme(next, true);
     };
 
     if (!reducedMotion && document.startViewTransition) {
@@ -188,6 +120,337 @@ export function initThemeToggle() {
       commit();
     }
   });
+}
+
+function initHeroInteractiveStage() {
+  const stageEl = document.getElementById('heroClipStage');
+  const dotsWrap = document.getElementById('heroDots');
+  const capEl = document.getElementById('heroStageCap');
+  const playToggle = document.getElementById('heroPlayToggle');
+  const calloutBtns = Array.from(document.querySelectorAll('.callout-tag[data-jump-clip]'));
+  if (!stageEl) return;
+
+  const ctrl = createClipStage(stageEl, {
+    mode: 'sequence',
+    sequence: HERO_SEQUENCE,
+    initialClip: HERO_SEQUENCE[0],
+  });
+  if (!ctrl) return;
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = HERO_SEQUENCE.map((id, i) => `
+      <button class="stage-dot${i === 0 ? ' active' : ''}" type="button" aria-label="Show ${CLIP_MANIFEST[id].label}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="stage-dot-fill"></span>
+      </button>
+    `).join('');
+  }
+  const dots = Array.from(dotsWrap?.querySelectorAll('.stage-dot') || []);
+  const fills = dots.map((d) => d.querySelector('.stage-dot-fill'));
+
+  const syncPlayBtn = (playing) => {
+    const use = playToggle?.querySelector('use');
+    if (use) use.setAttribute('href', playing ? '/assets/icons.svg#ic-pause' : '/assets/icons.svg#ic-play-solid');
+    playToggle?.setAttribute('aria-label', playing ? 'Pause showcase' : 'Play showcase');
+    playToggle?.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    stageEl.classList.toggle('show-paused', !playing);
+  };
+
+  const syncHeroMeta = (clipId, seqIdx, playing) => {
+    dots.forEach((d, i) => {
+      const active = i === seqIdx;
+      d.classList.toggle('active', active);
+      d.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (!active && fills[i]) fills[i].style.transform = 'scaleX(0)';
+    });
+    calloutBtns.forEach((c) => {
+      const match = c.dataset.jumpClip === clipId;
+      c.classList.toggle('active', match);
+      c.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+    if (capEl) capEl.textContent = CLIP_MANIFEST[clipId]?.label || '';
+    syncPlayBtn(playing);
+  };
+
+  stageEl.addEventListener('cryptox:clipchange', (e) => {
+    syncHeroMeta(e.detail.clipId, e.detail.seqIdx, e.detail.playing);
+  });
+  stageEl.addEventListener('cryptox:playstate', (e) => {
+    syncPlayBtn(e.detail.playing);
+  });
+  stageEl.addEventListener('cryptox:timeupdate', (e) => {
+    const fill = fills[e.detail.seqIdx];
+    if (fill) fill.style.transform = `scaleX(${e.detail.progress.toFixed(4)})`;
+  });
+
+  // Tap phone bezel to pause/play
+  stageEl.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    ctrl.togglePlay();
+  });
+  playToggle?.addEventListener('click', () => ctrl.togglePlay());
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      ctrl.loadClip(HERO_SEQUENCE[i], { startTime: 0, autoplay: true, userInitiated: true });
+    });
+  });
+
+  calloutBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const clipId = btn.dataset.jumpClip;
+      const startTime = Number(btn.dataset.jumpTime || '0');
+      ctrl.loadClip(clipId, { startTime, autoplay: true, userInitiated: true });
+    });
+  });
+
+  // Keep video off the LCP path: hydrate after idle
+  const initialTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const poster = stageEl.querySelector('.clip-poster');
+  if (poster) poster.src = `/assets/clips/${HERO_SEQUENCE[0]}-${initialTheme}-poster.webp`;
+  syncHeroMeta(HERO_SEQUENCE[0], 0, false);
+
+  if (!reducedMotion) {
+    const boot = () => ctrl.loadClip(HERO_SEQUENCE[0], { startTime: 0, autoplay: true });
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(boot, { timeout: 1200 });
+    } else {
+      setTimeout(boot, 250);
+    }
+  }
+}
+
+function initToolkitInteractiveTheater() {
+  const rows = Array.from(document.querySelectorAll('.toolkit-row'));
+  const desktopStageEl = document.getElementById('toolkitClipStage');
+  const capEl = document.getElementById('toolkitTheaterCap');
+  const replayBtn = document.getElementById('toolkitReplayBtn');
+  const storyboardBar = document.getElementById('storyboardBar');
+  const stepBtns = Array.from(document.querySelectorAll('.story-step-btn'));
+  const nextBtn = document.getElementById('storyNextBtn');
+  if (!rows.length || !desktopStageEl) return;
+
+  const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+  let activeClip = 'clip-cipher-otp';
+  let activeChapter = 0;
+
+  const desktopCtrl = createClipStage(desktopStageEl, {
+    mode: 'oneshot',
+    initialClip: activeClip,
+  });
+
+  let mobileCtrl = null;
+  let mobileStageWrap = null;
+
+  const theaterInner = document.querySelector('.toolkit-theater-inner');
+  const activeCtrl = () => (isMobile() ? mobileCtrl : desktopCtrl);
+
+  const syncStoryboardUI = (clipId, chapterIdx = 0) => {
+    const show = clipId === 'clip-stego-flow';
+    storyboardBar?.classList.toggle('visible', show);
+    if (!show) return;
+    stepBtns.forEach((b, i) => {
+      const act = i === chapterIdx;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+    if (nextBtn) {
+      nextBtn.textContent = chapterIdx >= 3 ? 'Replay Flow' : 'Next Step';
+    }
+  };
+
+  const attachEvents = (el) => {
+    el.addEventListener('cryptox:chapterend', (e) => {
+      activeChapter = e.detail.chapterIdx;
+      syncStoryboardUI(e.detail.clipId, activeChapter);
+    });
+    el.addEventListener('cryptox:clipchange', (e) => {
+      if (capEl) capEl.textContent = CLIP_MANIFEST[e.detail.clipId]?.label || '';
+    });
+  };
+  attachEvents(desktopStageEl);
+
+  const activateRow = (row, userClick = true) => {
+    const clipId = row.dataset.clip;
+    if (!clipId) return;
+    activeClip = clipId;
+    activeChapter = 0;
+
+    rows.forEach((r) => {
+      const isAct = r === row;
+      r.classList.toggle('active', isAct);
+      r.querySelector('.toolkit-row-btn')?.setAttribute('aria-expanded', isAct ? 'true' : 'false');
+    });
+
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+    if (isMobile()) {
+      // Tear down previous mobile inline player
+      if (mobileCtrl) {
+        mobileCtrl.teardown();
+        mobileCtrl = null;
+      }
+      if (mobileStageWrap) {
+        mobileStageWrap.remove();
+        mobileStageWrap = null;
+      }
+      const slot = row.querySelector('.toolkit-accordion-slot');
+      if (slot && userClick) {
+        mobileStageWrap = document.createElement('div');
+        mobileStageWrap.className = 'theater-device';
+        mobileStageWrap.innerHTML = `
+          <div class="clip-stage" data-mode="oneshot">
+            <img class="clip-poster" src="/assets/clips/${clipId}-${theme}-poster.webp" width="540" height="1200" alt="${CLIP_MANIFEST[clipId].label}" />
+            <video class="clip-video" data-slot="a" muted playsinline preload="none"></video>
+            <video class="clip-video" data-slot="b" muted playsinline preload="none"></video>
+            <button class="clip-replay-btn" type="button">Replay</button>
+          </div>
+        `;
+        slot.prepend(mobileStageWrap);
+        const mStage = mobileStageWrap.querySelector('.clip-stage');
+        attachEvents(mStage);
+        mobileCtrl = createClipStage(mStage, { mode: 'oneshot', initialClip: clipId });
+        mStage.querySelector('.clip-replay-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mobileCtrl?.replay();
+        });
+        if (clipId === 'clip-stego-flow') {
+          if (storyboardBar) slot.appendChild(storyboardBar);
+          mobileCtrl?.playChapter(clipId, 0);
+        } else {
+          if (storyboardBar && theaterInner) theaterInner.appendChild(storyboardBar);
+          mobileCtrl?.loadClip(clipId, { startTime: 0, autoplay: true, userInitiated: true });
+        }
+      }
+      syncStoryboardUI(clipId, 0);
+    } else {
+      if (storyboardBar && theaterInner) theaterInner.appendChild(storyboardBar);
+      if (userClick) {
+        if (clipId === 'clip-stego-flow') {
+          desktopCtrl?.playChapter(clipId, 0);
+        } else {
+          desktopCtrl?.loadClip(clipId, { startTime: 0, autoplay: true, userInitiated: true });
+        }
+      } else {
+        desktopCtrl?.loadClip(clipId, { startTime: 0, autoplay: false, forcePosterOnly: true });
+      }
+      if (capEl) capEl.textContent = CLIP_MANIFEST[clipId]?.label || '';
+      syncStoryboardUI(clipId, 0);
+    }
+  };
+
+  rows.forEach((row) => {
+    row.querySelector('.toolkit-row-btn')?.addEventListener('click', () => activateRow(row, true));
+  });
+
+  replayBtn?.addEventListener('click', () => activeCtrl()?.replay());
+  desktopStageEl.querySelector('.clip-replay-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    desktopCtrl?.replay();
+  });
+  desktopStageEl.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    desktopCtrl?.togglePlay();
+  });
+
+  stepBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      activeChapter = i;
+      syncStoryboardUI('clip-stego-flow', i);
+      activeCtrl()?.playChapter('clip-stego-flow', i);
+    });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    const nextIdx = activeChapter >= 3 ? 0 : activeChapter + 1;
+    activeChapter = nextIdx;
+    syncStoryboardUI('clip-stego-flow', nextIdx);
+    activeCtrl()?.playChapter('clip-stego-flow', nextIdx);
+  });
+
+  // Initial poster-only state on desktop (0 decoders running before user clicks!)
+  activateRow(rows[0], false);
+}
+
+function initScreensAnimatedCards() {
+  const cards = Array.from(document.querySelectorAll('.shot-card[data-clip]'));
+  if (!cards.length) return;
+
+  let activeCard = null;
+  let activeCardCtrl = null;
+  let activeCardStage = null;
+
+  const teardownCard = () => {
+    if (activeCardCtrl) {
+      activeCardCtrl.teardown();
+      activeCardCtrl = null;
+    }
+    if (activeCardStage) {
+      activeCardStage.remove();
+      activeCardStage = null;
+    }
+    if (activeCard) {
+      activeCard.classList.remove('is-playing-clip');
+      activeCard = null;
+    }
+  };
+
+  cards.forEach((card) => {
+    const playBtn = card.querySelector('.shot-play-pill');
+    playBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const clipId = card.dataset.clip;
+      if (!clipId) return;
+      teardownCard();
+
+      card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      const mediaWrap = card.querySelector('.shot-media');
+      if (!mediaWrap) return;
+
+      const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const stage = document.createElement('div');
+      stage.className = 'clip-stage';
+      stage.dataset.mode = 'oneshot';
+      stage.innerHTML = `
+        <img class="clip-poster" src="/assets/clips/${clipId}-${theme}-poster.webp" width="540" height="1200" alt="${CLIP_MANIFEST[clipId].label}" />
+        <video class="clip-video" data-slot="a" muted playsinline preload="none"></video>
+        <video class="clip-video" data-slot="b" muted playsinline preload="none"></video>
+        <button class="clip-replay-btn" type="button">Replay</button>
+      `;
+      mediaWrap.appendChild(stage);
+      card.classList.add('is-playing-clip');
+
+      const ctrl = createClipStage(stage, { mode: 'oneshot', initialClip: clipId });
+      activeCard = card;
+      activeCardStage = stage;
+      activeCardCtrl = ctrl;
+
+      stage.querySelector('.clip-replay-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        ctrl?.replay();
+      });
+      stage.addEventListener('click', (ev) => {
+        if (ev.target.closest('button')) return;
+        teardownCard();
+      });
+      ctrl?.loadClip(clipId, { startTime: 0, autoplay: true, userInitiated: true });
+    });
+  });
+
+  // Cleanly tear down card video if scrolled offscreen
+  const track = document.getElementById('galleryTrack');
+  if (track && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === activeCard && !entry.isIntersecting) {
+            teardownCard();
+          }
+        }
+      },
+      { root: track, threshold: 0.45 }
+    );
+    cards.forEach((c) => io.observe(c));
+  }
 }
 
 export function initMotion() {
@@ -290,7 +553,7 @@ export function initMotion() {
     let scrollStart = 0;
     let moved = false;
     track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
       isDown = true;
       moved = false;
       startX = e.pageX;
@@ -338,4 +601,9 @@ export function initMotion() {
       drawer?.classList.remove('open');
     }
   });
+
+  // Interactive Clip Stages
+  initHeroInteractiveStage();
+  initToolkitInteractiveTheater();
+  initScreensAnimatedCards();
 }
