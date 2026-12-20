@@ -614,6 +614,15 @@
             <a class="pillar-link" href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener">Buy Me a Coffee <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons.svg#ic-arrow-right"></use></svg></a>
           </div>
         </div>
+
+        <div class="reveal" style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);">
+          <p class="kicker" style="margin-bottom: 4px;">SUPPORTERS</p>
+          <joy-supporters
+            src="https://www.ameerjoy.tech/donors.json"
+            product="cryptox"
+            style="--joy-ink: var(--ink); --joy-muted: var(--muted); --joy-note: var(--muted); --joy-chip-bg: var(--surface); --joy-chip-border: var(--border);"
+          ></joy-supporters>
+        </div>
       </div>
     </section>
 
@@ -660,6 +669,7 @@
     <img id="lightboxImg" src="" alt="Enlarged screenshot" />
   </div>
 
+  <script src="https://www.ameerjoy.tech/joy-supporters.js" defer></script>
   <script type="module">
     import { initThemeToggle, initMotion } from '/js/motion.js';
     import { initScrollShowcase } from '/js/scroll-showcase.js';
