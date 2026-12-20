@@ -6,7 +6,7 @@ Run after Photo & Video Permissions declaration OR Upload Key Reset + v1.2.0 AAB
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-SA = r"D:\Projects\Products\chess-speed-ecosystem\tools\play-store\play-service-account.json"
+SA = r"D:\Projects\Products\_archive\play-store-private\play-service-account.json"
 PKG = "com.omar.cryptox"
 
 FULL_DESC = """CryptoX is a free, ad-free, 100% offline Android toolkit for classical cryptography, LSB image steganography, secure random generators, and cryptography trivia.

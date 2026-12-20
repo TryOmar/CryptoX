@@ -16,7 +16,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-DEFAULT_SA = r"D:\Projects\Products\chess-speed-ecosystem\tools\play-store\play-service-account.json"
+DEFAULT_SA = r"D:\Projects\Products\_archive\play-store-private\play-service-account.json"
 DEFAULT_AAB = r"D:\Projects\Products\cryptox\app\app\build\outputs\bundle\release\app-release.aab"
 PKG = "com.omar.cryptox"
 
