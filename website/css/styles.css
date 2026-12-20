@@ -777,9 +777,22 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 32px; curso
   background: var(--border);
   border: 1px solid var(--border);
 }
-.pillar-cell { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 12px; }
-.pillar-cell h3 { font-family: var(--font-display); font-size: 20px; margin: 0; color: var(--ink); }
-.pillar-cell p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.pillar-cell { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.pillar-head { display: flex; align-items: center; gap: 12px; }
+.pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.pillar-cell h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.pillar-cell p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 .pillar-link {
   margin-top: auto;
   padding-top: 8px;
