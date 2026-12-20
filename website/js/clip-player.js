@@ -37,8 +37,11 @@ function getTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
+const CLIP_VERSION = '2';
+
 function clipUrl(clipId, theme = getTheme()) {
-  return `/assets/clips/${clipId}-${theme}.${EXT}`;
+  const ver = clipId === 'clip-stego-flow' ? `?v=${CLIP_VERSION}` : '';
+  return `/assets/clips/${clipId}-${theme}.${EXT}${ver}`;
 }
 
 function posterUrl(clipId, theme = getTheme()) {
@@ -210,15 +213,23 @@ export function createClipStage(rootEl, options = {}) {
         };
 
         if (startTime > 0 && Math.abs(nextVid.currentTime - startTime) > 0.08) {
-          const onSeeked = () => {
-            nextVid.removeEventListener('seeked', onSeeked);
+          let settled = false;
+          const settle = () => {
+            if (settled) return;
+            settled = true;
+            nextVid.removeEventListener('seeked', settle);
+            clearTimeout(timer);
             doShow();
           };
-          nextVid.addEventListener('seeked', onSeeked, { once: true });
+          const timer = setTimeout(settle, 400);
+          nextVid.addEventListener('seeked', settle, { once: true });
           try {
-            nextVid.currentTime = Math.min(startTime, Math.max(0, (nextVid.duration || 12) - 0.05));
+            const safeDur = Number.isFinite(nextVid.duration) && nextVid.duration > 0
+              ? nextVid.duration
+              : (CLIP_MANIFEST[clipId]?.duration || 12);
+            nextVid.currentTime = Math.min(startTime, Math.max(0, safeDur - 0.05));
           } catch (_) {
-            doShow();
+            settle();
           }
         } else {
           doShow();
@@ -229,11 +240,12 @@ export function createClipStage(rootEl, options = {}) {
       const activeSameClip = prevVid.getAttribute('data-src') === nextUrl && prevVid.readyState >= 2;
 
       if (activeSameClip && !opts.forceSwap) {
-        if (startTime >= 0) {
-          try {
-            prevVid.currentTime = Math.min(startTime, Math.max(0, (prevVid.duration || 12) - 0.05));
-          } catch (_) {}
-        }
+        try {
+          const safeDur = Number.isFinite(prevVid.duration) && prevVid.duration > 0
+            ? prevVid.duration
+            : (CLIP_MANIFEST[clipId]?.duration || 12);
+          prevVid.currentTime = Math.min(Math.max(0, startTime), Math.max(0, safeDur - 0.05));
+        } catch (_) {}
         if (autoplay) {
           prevVid.play().catch(() => {});
           isPlaying = true;
