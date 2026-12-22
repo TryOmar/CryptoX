@@ -45,6 +45,11 @@ def main():
     parser.add_argument("--release-name", default="4 (1.2.0)")
     parser.add_argument("--notes", default=DEFAULT_RELEASE_NOTES)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--changes-not-sent-for-review",
+        action="store_true",
+        help="Commit edit without automatically sending changes for Play review",
+    )
     args = parser.parse_args()
 
     aab_path = pathlib.Path(args.aab)
@@ -126,7 +131,23 @@ def main():
             ).execute()
             print(f"TRACK_STAGED: {track_name} -> versionCode={vc} ({args.status})")
 
-        committed = pub.edits().commit(packageName=PKG, editId=eid).execute()
+        commit_kwargs = {"packageName": PKG, "editId": eid}
+        if args.changes_not_sent_for_review:
+            commit_kwargs["changesNotSentForReview"] = True
+        try:
+            committed = pub.edits().commit(**commit_kwargs).execute()
+        except HttpError as commit_err:
+            commit_detail = commit_err.content.decode("utf-8", errors="replace")
+            if (
+                commit_err.resp.status == 400
+                and "changesNotSentForReview" in commit_detail
+                and not args.changes_not_sent_for_review
+            ):
+                print("COMMIT_RETRY: Retrying commit with changesNotSentForReview=True")
+                commit_kwargs["changesNotSentForReview"] = True
+                committed = pub.edits().commit(**commit_kwargs).execute()
+            else:
+                raise
         print("PLAY_UPLOAD_COMMIT_OK:", committed)
     except HttpError as e:
         detail = e.content.decode("utf-8", errors="replace")
